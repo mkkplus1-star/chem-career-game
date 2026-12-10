@@ -1,2 +1,4 @@
 .DS_Store
 evidence/
+livecheck.py
+preview_cta.py

@@ -72,6 +72,9 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
   .collect-item.locked { opacity:.5; }
   nav.actionbar { position:fixed; bottom:0; left:0; right:0; z-index:40; }
   #actionBar { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  /* 하단 사이트 안내 링크: 좁은 화면에서 단어 중간 줄바꿈 방지 (레이아웃만) */
+  nav.site-foot { word-break:keep-all; }
+  nav.site-foot a { display:inline-block; white-space:nowrap; }
   header.hud { position:sticky; top:0; z-index:40; }
   details summary { cursor:pointer; min-height:36px; display:flex; align-items:center; font-weight:800; }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
