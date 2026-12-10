@@ -2,3 +2,8 @@
 evidence/
 livecheck.py
 preview_cta.py
+adcheck.py
+adcheck_approved.py
+shot.py
+fetchlibs.py
+bootcheck.py

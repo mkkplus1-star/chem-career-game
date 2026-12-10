@@ -31,3 +31,31 @@
 - GA4 `G-NTSP6HP2P4`로 방문·조회수를 집계합니다.
 - 개인정보처리방침·사이트 소개는 `mkkplus1-star.github.io` 루트 문서를 링크합니다.
 - GitHub Pages: `main` 브랜치 루트(`/`) 배포.
+
+## 광고 자리 (AD_CONFIG)
+
+애드센스 승인 전에도 플레이가 막히지 않도록, 배너 슬롯과 보상형 광고 구조만 미리 심어 두었습니다.
+`index.html`의 `AD_CONFIG`만 채우면 코드 수정 없이 실제 광고로 바뀝니다.
+
+```js
+const AD_CONFIG = {
+  adsenseClient: "",                      // 승인 후 "ca-pub-..." 입력
+  adsenseSlots: { top: "", bottom: "" },  // 광고 단위(슬롯) ID
+  h5Rewarded: true,                       // AdSense H5 보상형(adBreak) 사용
+  rewards: {                              // 하루 횟수·쿨다운이 걸린 지원 보상
+    stamina: { ...amount: 25, daily: 2, cooldownSec: 20 },
+    stress:  { ...amount: 15, daily: 2, cooldownSec: 20 },
+    money:   { ...amount: 150, daily: 1, cooldownSec: 60 }
+  }
+};
+```
+
+| 상태 | 배너 | 보상형(🎁 지원 바) |
+| --- | --- | --- |
+| 승인 전 (`adsenseClient: ""`) | `AD · 웹 · 광고 자리(승인 전)` 플레이스홀더 | 안내 후 즉시 지급(데모) |
+| 승인 후 (client·slot 입력) | `adsbygoogle` 스크립트 + `<ins class="adsbygoogle">` 동적 로드 | `adBreak({type:'reward'})` → 광고를 끝까지 봐야 지급, 실패·중도 이탈 시 미지급 |
+
+- 슬롯 위치: `<main>` 상단(HUD 아래)과 하단(사이트 안내 링크 위) — 56px 슬림, 고정 행동바·스토리 카드와 겹치지 않습니다.
+- 보상은 `AD_CONFIG.rewards`에서 금액·횟수·쿨다운을 바꿀 수 있고, 사용량은 `localStorage`(`chemCareerAds.v1`)에 날짜별로 남습니다.
+- GA4 이벤트: `ad_reward_click`, `ad_impression`, `ad_reward_granted`(`reward_type`, `env`, `ad_state=demo|live`).
+- 배포처에서 파일 수정 없이 ID만 주입하려면 `window.CHEM_AD_OVERRIDE = { adsenseClient: "...", adsenseSlots: { top: "...", bottom: "..." } }`를 먼저 선언하세요.
