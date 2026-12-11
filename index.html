@@ -199,7 +199,7 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
         <summary>게임 방법</summary>
         <div class="text-[13.5px] text-slate-300 leading-relaxed space-y-2 mt-1">
           <p>만 19세 화학 전공 신입생으로 시작해 <b class="text-slate-100">만 65세 은퇴</b>까지 이어지는 육성 게임입니다. 대학 4년은 학기당 2턴, 졸업·진로 확정 후에는 1턴이 1년입니다.</p>
-          <p>한 턴에 행동 3회를 쓸 수 있습니다. 공부·연구·업무 같은 행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 토익 공부와 자격증 공부는 따로 나뉘어 있습니다. 행동을 다 쓰면 <b class="text-amber-300">마감</b>을 눌러 다음 기간으로 넘어가세요. 마감 때 연봉·장학금이 들어오고 생활비가 나가며 체력이 회복됩니다. <b class="text-slate-100">체력 단련</b>을 하면 최대 체력이 늘어나고, 최대 체력이 140·180이 되면 한 턴 행동이 4회·5회로 늘어납니다. 시간이 지나도 최대 체력이 조금씩 늘어납니다. 휴식(한 턴 1회)을 하면 체력 +20과 함께 행동이 1회 추가됩니다.</p>
+          <p>한 턴에 행동 3회를 쓸 수 있습니다. 공부·연구·업무 같은 행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 토익 공부와 자격증 공부는 따로 나뉘어 있습니다. 행동을 다 쓰면 <b class="text-amber-300">마감</b>을 눌러 다음 기간으로 넘어가세요. 마감 때 연봉·장학금이 들어오고 생활비가 나가며 체력이 회복됩니다. <b class="text-slate-100">체력 단련</b>을 하면 최대 체력이 늘어나고, 최대 체력이 140·180이 되면 한 턴 행동이 4회·5회로 늘어납니다. 시간이 지나도 최대 체력이 조금씩 늘어납니다. 휴식(한 턴 1회)을 하면 체력 +20과 함께 행동이 1회 추가됩니다. 대기업(석유화학·반도체·디스플레이·배터리)은 기본 연봉도 다르고 시즌마다 성과급이 달라집니다. 공무원·공기업·제약회사·의사·변호사·변리사·교수·연구소·스타트업·해외 등 다른 직업도 각자 맞는 성과급·인센티브가 있습니다. 소비·재테크 버튼으로 내 집·자동차·투자를 할 수 있습니다.</p>
           <p>약사·의사·변호사·변리사는 편입·로스쿨·국가고시 같은 별도 관문 시험이 있고, 기업·제약회사·공무원·공기업·대학원·연구소·창업·해외 진로도 각각 다른 스펙 조건을 요구합니다. 취업 후에는 승진 심사, 이직·스카우트 제안, 창업·특허·구조조정 같은 커리어 이벤트가 이어집니다.</p>
           <p>스트레스가 100에 닿으면 번아웃, 자금이 크게 마이너스가 되면 중도 하차 엔딩입니다. 최고위 엔딩(CEO·석좌교수·명의 등)은 만 62세 이후에야 도전할 수 있고, 요구 실적이 매우 높습니다. 만 40세부터는 매년 최대 체력이 2씩 줄어듭니다(하한 70). 체력 단련으로 상쇄할 수 있습니다. 노벨화학상은 학계 루트에서 논문 36편·연구 480·평판 450을 채우면 만 50세 이후 자동으로 수상합니다.</p>
         </div>
@@ -568,8 +568,37 @@ const SALARY = {
   patent:[4000,5400,7600,10200,13800,18500], academic:[2400,2800,3600,5600,7600,10200],
   institute:[4200,5400,6900,8600,10600,14800], startup:[2400,3600,5600,8800,13500,21000],
   overseas:[5200,6800,8800,11200,14000,19500], unemployed:[0],
-  pharmCorp:[4500,5800,7200,8800,10800,15200]
+  pharmCorp:[4500,5800,7200,8800,10800,15200],
+  /* 대기업 트랙별 기본 연봉 ladder (초봉 기준 corp 대비 ±20% 이내) */
+  petro:[4100,5100,6400,8000,9800,14800], semi:[4900,6200,7800,9600,11800,17500],
+  display:[4500,5700,7100,8800,10800,16200], battery:[4600,5800,7300,9000,11000,16500]
 };
+/* 전 직업 시즌 성과급·인센티브: 재직 연차별 사이클에 따라 연봉의 일정 비율 지급 (대기업 최대 50%, 그 외 최대 35%) */
+const SEASON_BONUS = {
+  petro:  {label:"석유화학", cycle:[0.25,0.15,0.10,0.05], names:["호황","보통","둔화","불황"]},
+  semi:   {label:"반도체",   cycle:[0.50,0.30,0.10,0.00], names:["슈퍼사이클","호황","둔화","불황"]},
+  display:{label:"디스플레이",cycle:[0.35,0.15,0.05],      names:["호황","보통","불황"]},
+  battery:{label:"배터리",   cycle:[0.40,0.20,0.00],      names:["성장 호황","보통","침체"]},
+  pharmCorp:{label:"신약 인센티브", cycle:[0.30,0.15,0.05,0.00], names:["신약 대박","신약 성공","보통","파이프라인 침체"]},
+  civil:  {label:"성과상여금", cycle:[0.06,0.05,0.06,0.08], names:["S등급","A등급","S등급","최우수"]},
+  public: {label:"경영평가 성과급", cycle:[0.20,0.12,0.08,0.05], names:["A등급","B등급","C등급","D등급"]},
+  pharma: {label:"조제·상담 인센티브", cycle:[0.12,0.08,0.05,0.05], names:["호황","보통","보통","보통"]},
+  doctor: {label:"수술·진료 인센티브", cycle:[0.25,0.15,0.10,0.05], names:["다수 수술","보통","보통","휴진 기간"]},
+  lawyer: {label:"수임 인센티브", cycle:[0.35,0.20,0.10,0.00], names:["대형 사건 수임","보통","소강","사건 없음"]},
+  patent: {label:"수임 인센티브", cycle:[0.30,0.18,0.08,0.00], names:["대형 사건 수임","보통","소강","사건 없음"]},
+  profDom:{label:"연구비 성과급", cycle:[0.15,0.10,0.05,0.05], names:["대형 과제 수주","보통","보통","과제 공백"]},
+  profOver:{label:"연구비 성과급", cycle:[0.15,0.10,0.05,0.05], names:["대형 과제 수주","보통","보통","과제 공백"]},
+  institute:{label:"연구 성과급", cycle:[0.15,0.10,0.08,0.05], names:["대형 과제 수주","보통","보통","과제 공백"]},
+  startup:{label:"스톡옵션·이익 공유", cycle:[0.20,0.10,0.00,0.00], names:["이익 공유","보통","적자","적자"]},
+  overseas:{label:"현지 보너스", cycle:[0.30,0.20,0.10,0.05], names:["호황","보통","둔화","불황"]}
+};
+function seasonBonus(){
+  if(S.phase!=="career") return null;
+  const b=SEASON_BONUS[S.track]; if(!b) return null;
+  const idx=S.yearsInTrack % b.cycle.length;
+  const rate=b.cycle[idx];
+  return {amount:Math.round(currentSalary()*rate), rate, season:b.names[idx], label:b.label};
+}
 /* req: gpa toeic cert research papers intern network money knowledge prep patent perf / sem: 최소 학기(대학 중) */
 const TRACKS = {
   petro:{name:"석유화학 대기업",cat:"corp",bank:"chem",exam:[4,3],sem:7,
@@ -642,10 +671,10 @@ const RANK_REQ = {
 const ULTIMATE_REQ = {
   corp:{perf:2550,rep:320,network:150,cert:4}, public:{perf:2550,rep:315,network:150,cert:4},
   pharmCorp:{perf:2530,rep:320,network:155,cert:4},
-  overseas:{perf:2650,rep:330,network:160}, civil:{perf:1925,rep:380,network:185,cert:4},
-  pharma:{perf:2090,rep:380,network:210}, doctor:{perf:2200,rep:380,papers:12,network:190},
-  lawyer:{perf:2200,rep:380,network:240}, patent:{perf:2200,rep:350,patent:20,network:200},
-  academic:{papers:24,research:300,rep:350,perf:1900}, institute:{papers:23,research:280,rep:320,perf:2150},
+  overseas:{perf:2650,rep:330,network:160}, civil:{perf:2440,rep:380,network:185,cert:4},
+  pharma:{perf:2660,rep:380,network:210}, doctor:{perf:2640,rep:380,papers:12,network:190},
+  lawyer:{perf:2720,rep:380,network:240}, patent:{perf:2200,rep:350,patent:20,network:200},
+  academic:{papers:24,research:280,rep:350,perf:1700}, institute:{papers:23,research:280,rep:320,perf:2150},
   startup:{perf:2700,money:56000,network:210,patent:17}
 };
 const CERTS = ["위험물산업기사","화공기사","화학분석기사","산업안전기사","환경기사","품질경영기사",
@@ -805,6 +834,7 @@ function newState(){
     actionsLeft:3, restUsed:false, gpa:3.2, toeic:550, knowledge:0, research:0, papers:0, paperProg:0,
     intern:0, network:0, rep:0, prep:0, perf:0, patent:0, patentProg:0, certs:[], certProg:0,
     track:null, rank:0, yearsInTrack:0, salaryMul:1, ultimate:false, nobel:false, gameOver:false,
+    house:false, car:false, invest:0,
     examCooldown:0, promoCooldown:0, scoutCooldown:0, nobelCooldown:0, achievements:new Set(), log:[] };
 }
 const $ = id => document.getElementById(id);
@@ -828,6 +858,7 @@ function restoreSave(){
   if(!d || !d.S) return false;
   S = d.S; S.achievements = new Set(d.S.achievements || []);
   if(!S.maxStam) S.maxStam = 100; // 이전 저장 파일 호환 (최대 체력 기본값)
+  if(S.house===undefined) S.house=false; if(S.car===undefined) S.car=false; if(S.invest===undefined) S.invest=0; // 이전 저장 파일 호환 (소비·재테크)
   unlockedEndings = new Set(d.unlockedEndings || []);
   recentQ = d.recentQ || {};
   return true;
@@ -869,9 +900,10 @@ function phaseLabel(){
   const t=TRACKS[S.track];
   return {main:t.name+" · "+t.ranks[S.rank], sub:"만 "+Math.floor(S.age)+"세 · "+(S.yearsInTrack+1)+"년차"+(S.ultimate?" · 최고위":"")};
 }
+function salaryArr(){ const t=TRACKS[S.track]; return SALARY[S.track] || SALARY[t.cat]; } // 트랙별 ladder 우선, 없으면 카테고리 ladder
 function currentSalary(){
   if(S.phase==="uni") return 0;
-  const t=TRACKS[S.track]; const arr=SALARY[t.cat];
+  const arr=salaryArr();
   return Math.round((arr[Math.min(S.rank,arr.length-1)]||0)*S.salaryMul);
 }
 </script>
@@ -892,7 +924,7 @@ function getActions(){
     {id:"network", t: ov?"Networking":(uni?"동아리·네트워킹":"네트워킹·이직준비"), s:nSub, cost:30, bank:null},
     {id:"career", t: ov?"Career Development":(uni?"취업·진로 준비":(start?"투자 유치·영업":"특허·창업 준비")), s:qSub, cost:30, bank: ov?"eng":"job"},
     {id:"side", t: ov?"Side Job & Investment":(uni?"알바":"부업·투자"), s: ov?"Money · Stamina -35":"돈 · 체력 -35", cost:35, bank:null},
-    {id:"train", t: ov?"Workout":"체력 단련", s: ov?"Max Stamina +5 · Stamina -20":"최대 체력 +5 · 체력 -20", cost:20, bank:null},
+    {id:"train", t: ov?"Workout":"체력 단련", s: ov?"Max Stamina +2 · Stamina -30":"최대 체력 +2 · 체력 -30", cost:30, bank:null},
     {id:"rest", t: ov?"Rest":"휴식", s: ov?"Stress -30 · Stamina +20 · Action +1":"스트레스 -30 · 체력 +20 · 행동 +1", cost:0, bank:null}
   ];
 }
@@ -902,11 +934,11 @@ function applyAction(id, correct){
   let msg="";
   if(id==="study"){
     if(uni){ S.knowledge+=Math.round(5*m); S.gpa=Math.min(4.5,S.gpa+0.05*m); msg="전공실력 +"+Math.round(5*m)+", 학점 +"+(0.05*m).toFixed(2); }
-    else { S.perf+=Math.round(26*m); S.rep+=Math.round(2*m); msg="실적 +"+Math.round(26*m)+", 평판 +"+Math.round(2*m); }
+    else { S.perf+=Math.round(33*m); S.rep+=Math.round(2*m); msg="실적 +"+Math.round(33*m)+", 평판 +"+Math.round(2*m); }
     S.stress+=7;
   } else if(id==="research"){
     S.research+=Math.round(5*m); S.paperProg+= correct?2:1; S.patentProg+= correct?1:0;
-    if(uni) S.knowledge+=Math.round(2*m); else S.perf+=Math.round(10*m);
+    if(uni) S.knowledge+=Math.round(2*m); else S.perf+=Math.round(14*m);
     msg="연구 +"+Math.round(5*m)+", 논문 진척 +"+(correct?2:1)+(correct?", 특허 진척 +1":"");
     S.stress+=8;
   } else if(id==="toeic"){
@@ -916,7 +948,7 @@ function applyAction(id, correct){
   } else if(id==="cert"){
     if(correct){ S.certProg+=1; msg="자격 진척 +1 (3회마다 자격증 1개)"; }
     else msg="오답이라 자격 진척 없음";
-    if(!uni) S.perf+=Math.round(8*m);
+    if(!uni) S.perf+=Math.round(12*m);
     S.stress+=6;
   } else if(id==="network"){
     S.network+=5; S.rep+= uni?4:5; S.stress+=4;
@@ -927,8 +959,8 @@ function applyAction(id, correct){
       else msg="진로준비 +"+Math.round(5*m);
     } else if(S.track==="startup"){
       const gain=Math.round((correct?700:-300)+Math.random()*400);
-      S.money+=gain; S.perf+=Math.round(21*m); S.network+=3;
-      msg="자금 "+(gain>=0?"+":"")+fmt(gain)+"만원, 실적 +"+Math.round(21*m);
+      S.money+=gain; S.perf+=Math.round(28*m); S.network+=3;
+      msg="자금 "+(gain>=0?"+":"")+fmt(gain)+"만원, 실적 +"+Math.round(28*m);
     } else { S.patentProg+= correct?2:1; S.network+=2; S.prep+=Math.round(4*m);
       msg="특허 진척 +"+(correct?2:1)+", 네트워크 +3"; }
     S.stress+=6;
@@ -941,8 +973,8 @@ function applyAction(id, correct){
     S.actionsLeft=Math.min(5,(S.actionsLeft||0)+1); // 휴식: 행동 +1 (한 턴 1회)
     msg="스트레스 -30, 체력 +20, 행동 +1";
   } else if(id==="train"){
-    S.maxStam=Math.min(220,(S.maxStam||100)+5); S.stress=Math.max(0,S.stress-5);
-    msg="최대 체력 +5 (현재 "+S.maxStam+"), 스트레스 -5";
+    S.maxStam=Math.min(220,(S.maxStam||100)+2); S.stress=Math.max(0,S.stress-5);
+    msg="최대 체력 +2 (현재 "+S.maxStam+"), 스트레스 -5";
   }
   clampStats(); checkAchievements();
   return msg;
@@ -1174,6 +1206,60 @@ function switchAcademic(){
     }});
 }
 
+/* ================= 소비·재테크 ================= */
+const SPEND_ITEMS = [
+  {id:"house", name:"내 집 마련 (전세 보증금)", cost:8000, once:true,
+   fx:"생활비 연 500만원 감소 · 스트레스 -40 · 평판 +15",
+   desc:"전세 보증금 8,000만원을 내고 내 집을 마련합니다. 이후 매년 생활비가 500만원 줄고, 주거 안정으로 스트레스와 평판이 크게 좋아집니다."},
+  {id:"car", name:"자동차 구매", cost:3000, once:true,
+   fx:"스트레스 -25 · 평판 +15 · 네트워크 +10",
+   desc:"신차 3,000만원. 출퇴근이 편해지고 체면이 서서 평판과 네트워크가 크게 오릅니다."},
+  {id:"invest", name:"주식·펀드 투자", cost:1000, once:false,
+   fx:"1,000만원 투자 · 매년 수익률 -20%~+50% 랜덤",
+   desc:"1,000만원을 주식·펀드에 넣습니다. 매년 마감 때 수익률 -20%~+50%가 적용되고, 원할 때 전액 회수할 수 있습니다. 크게 오를 수도, 크게 떨어질 수도 있습니다."}
+];
+function showSpend(){
+  if(S.gameOver) return;
+  const owned = id => (id==="house"&&S.house)||(id==="car"&&S.car);
+  const rows = SPEND_ITEMS.map(it=>{
+    const done = owned(it.id);
+    const afford = S.money>=it.cost;
+    const sub = (done?"구매 완료":(it.id==="invest"?"현재 투자금 "+fmt(S.invest||0)+"만원":""))+
+      (done?"":(afford?" · 보유 자금 "+fmt(S.money)+"만원":" · 자금 부족 (필요 "+fmt(it.cost)+"만원)"));
+    return '<button class="opt-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
+      '<b>'+it.name+' · -'+fmt(it.cost)+'만원</b><br>'+
+      '<span class="text-[12px] text-slate-400">'+it.desc+'</span><br>'+
+      '<span class="text-[12px] text-amber-300 font-bold">'+it.fx+'</span>'+
+      '<span class="text-[12px] text-slate-500">'+sub+'</span></button>';
+  }).join("");
+  const sell = (S.invest>0)
+    ? '<button class="w-full mt-2 py-3 rounded-2xl bg-emerald-700 font-black text-[15px]" onclick="sellInvest()">투자금 전액 회수 (현재 '+fmt(S.invest)+'만원)</button>' : "";
+  showModal('<div class="text-[12px] font-bold text-amber-300">소비·재테크</div>'+
+    '<h3 class="text-[20px] font-black mt-1">모은 돈, 어디에 쓸까?</h3>'+
+    '<p class="text-[14px] text-slate-300 leading-relaxed mt-2">보유 자금 <b class="text-amber-300">'+fmt(S.money)+'만원</b> · 행동을 쓰지 않는 별도 메뉴입니다. 자금이 부족하면 구매할 수 없습니다.</p>'+
+    '<div class="space-y-2 mt-4">'+rows+'</div>'+sell+
+    '<button class="w-full mt-3 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal()">닫기</button>');
+}
+function doSpend(kind){
+  if(S.gameOver) return;
+  const item=SPEND_ITEMS.find(x=>x.id===kind); if(!item) return;
+  if(item.once && ((kind==="house"&&S.house)||(kind==="car"&&S.car))){ toast("이미 구매했습니다."); return; }
+  if(S.money<item.cost){ toast("자금이 부족합니다. (필요 "+fmt(item.cost)+"만원)"); return; }
+  S.money-=item.cost;
+  if(kind==="house"){ S.house=true; S.stress=Math.max(0,S.stress-40); S.rep+=15; }
+  else if(kind==="car"){ S.car=true; S.stress=Math.max(0,S.stress-25); S.rep+=15; S.network+=10; }
+  else if(kind==="invest"){ S.invest=(S.invest||0)+1000; }
+  clampStats(); checkAchievements();
+  addLog("[소비·재테크] "+item.name+" -"+fmt(item.cost)+"만원 ("+item.fx+")","gold");
+  closeModal(); render(); checkBadEnd();
+}
+function sellInvest(){
+  if(S.gameOver || !(S.invest>0)) return;
+  const amt=S.invest; S.money+=amt; S.invest=0;
+  addLog("[소비·재테크] 투자금 회수 +"+fmt(amt)+"만원","gold");
+  closeModal(); render();
+}
+
 /* ================= 마감 ================= */
 function endTurn(){
   if(S.gameOver) return;
@@ -1196,15 +1282,18 @@ function endTurn(){
     }
   } else {
     const salary=currentSalary();
-    const living = S.track==="unemployed" ? 1800 : 2400 + S.rank*350;
+    const living = S.track==="unemployed" ? 1800 : 2400 + S.rank*350 - (S.house?500:0); // 내 집 마련 시 생활비 연 500만원 감소
     S.money += salary - living;
     lines.push((salary>0?"연봉 +"+fmt(salary)+"만원, ":"")+"생활비 -"+fmt(living)+"만원");
+    const sb=seasonBonus(); // 대기업 트랙 시즌 성과급 (연봉의 0~50%)
+    if(sb){ S.money+=sb.amount; lines.push("성과급 +"+fmt(sb.amount)+"만원 ("+sb.label+" "+sb.season+" · 연봉의 "+Math.round(sb.rate*100)+"%)"); }
+    if(S.invest>0){ const ret=Math.round(S.invest*(Math.random()*0.70-0.20)); S.invest+=ret; lines.push(ret>=0?"투자 수익 +"+fmt(ret)+"만원":"투자 손실 "+fmt(ret)+"만원"); }
     if(S.track==="startup" && S.perf>=500){ const bonus=Math.round(S.perf*1.2); S.money+=bonus; lines.push("사업 이익 +"+fmt(bonus)+"만원"); }
     if(S.track==="unemployed") S.stress+=5;
     S.age+=1; S.yearsInTrack+=1;
   }
   if(S.phase==="career" && Math.floor(S.age)>=40){
-    S.maxStam=Math.max(70,(S.maxStam||100)-2); // 노화: 만 40세부터 매년 최대 체력 -2 (하한 70, 체력 단련 +5로 상쇄 가능)
+    S.maxStam=Math.max(70,(S.maxStam||100)-2); // 노화: 만 40세부터 매년 최대 체력 -2 (하한 70, 체력 단련 +2로 상쇄 가능)
     lines.push("노화: 최대 체력 -2 (만 "+Math.floor(S.age)+"세)");
   } else {
     S.maxStam=Math.min(220,(S.maxStam||100)+(S.phase==="uni"?3:2)); // 시간이 지나면 체력도 조금씩 늘어남
@@ -1379,7 +1468,7 @@ function renderStory(){
   } else if(promoReq){
     const list=reqList(promoReq);
     goal='<div class="text-[12px] font-bold text-cyan-300">다음 승진: '+t.ranks[S.rank+1]+' 심사 조건</div>'+
-      '<p class="text-[12.5px] font-bold text-amber-300 mt-1">연봉 '+fmt(currentSalary())+'만원 → '+fmt(Math.round(SALARY[t.cat][S.rank+1]*S.salaryMul))+'만원</p>'+
+      '<p class="text-[12.5px] font-bold text-amber-300 mt-1">연봉 '+fmt(currentSalary())+'만원 → '+fmt(Math.round(salaryArr()[S.rank+1]*S.salaryMul))+'만원</p>'+
       '<div class="flex flex-wrap gap-1.5 mt-2">'+list.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
       (isAcademic(S)?'<p class="text-[12px] text-slate-400 mt-2">노벨화학상: 논문 36편·연구 480·평판 450 + 만 50세 이후 조건 충족 시 자동 수상.</p>':'');
     btns+='<button class="px-4 py-2.5 rounded-2xl font-black '+(promotionReady()?"bg-amber-600":"bg-slate-700")+'" onclick="tryPromotion()">승진 심사 신청</button>';
@@ -1410,6 +1499,9 @@ function renderActions(){
     return '<button class="act-btn" '+(dis?"disabled":"")+' onclick="doAction(\''+a.id+'\')" aria-label="'+a.t+'">'+
       '<span class="t">'+a.t+'</span><span class="s">'+a.s+'</span></button>';
   }).join("");
+  html+='<button class="act-btn" '+(S.gameOver?"disabled":"")+' onclick="showSpend()" aria-label="소비·재테크" '+
+    'style="background:#1e3a5f;border-color:#2563eb;"><span class="t" style="color:#93c5fd;">소비·재테크</span>'+
+    '<span class="s" style="color:#7aa7d9;">내 집·자동차·투자 · 자금 '+fmt(S.money)+'만원</span></button>';
   html+='<button class="act-btn" '+(S.gameOver?"disabled":"")+' onclick="endTurn()" aria-label="마감" '+
     'style="background:#92400e;border-color:#b45309;"><span class="t" style="color:#fde68a;">마감</span>'+
     '<span class="s" style="color:#fcd34d;">'+(S.phase==="uni"?"다음 반학기":"다음 해")+' · 정산</span></button>';
@@ -1424,8 +1516,9 @@ function renderRoutes(){
       '<div class="flex items-start justify-between gap-2"><div class="font-black text-[15px]">'+t.name+'</div>'+
       '<span class="text-[11px] font-bold '+(cur?"text-amber-300":(av.ok?"text-emerald-300":"text-slate-500"))+'">'+(cur?"현재 진로":av.why)+'</span></div>'+
       '<p class="text-[12px] text-slate-400 leading-relaxed mt-1">'+t.desc+'</p>'+
-      '<div class="text-[12.5px] font-bold text-amber-300 mt-1.5">초봉 '+fmt(SALARY[t.cat][0])+'만원</div>'+
-      '<div class="text-[11.5px] text-slate-400 mt-0.5">연봉 '+SALARY[t.cat].map(fmt).join(' → ')+'만원</div>'+
+      '<div class="text-[12.5px] font-bold text-amber-300 mt-1.5">초봉 '+fmt((SALARY[k]||SALARY[t.cat])[0])+'만원</div>'+
+      '<div class="text-[11.5px] text-slate-400 mt-0.5">연봉 '+(SALARY[k]||SALARY[t.cat]).map(fmt).join(' → ')+'만원</div>'+
+      (SEASON_BONUS[k]?'<div class="text-[11.5px] font-bold text-emerald-300 mt-0.5">성과급 연봉의 0~'+Math.round(Math.max.apply(null,SEASON_BONUS[k].cycle)*100)+'% · 시즌마다 변동 ('+SEASON_BONUS[k].label+')</div>':'')+
       '<div class="text-[11.5px] text-slate-500 mt-1.5">'+t.ranks.join(" → ")+' → '+t.ultimate+'</div>'+
       '<div class="flex flex-wrap gap-1 mt-2">'+reqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
       '<button class="w-full mt-3 py-2.5 rounded-xl font-black text-[14px] '+(av.ok?"bg-cyan-700":"bg-slate-800 text-slate-400")+'" '+

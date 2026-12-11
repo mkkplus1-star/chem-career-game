@@ -13,3 +13,5 @@ bootcheck.py
 v3check.py
 tmp-v3/
 playthrough.py
+.tmp/
+v4check.py
