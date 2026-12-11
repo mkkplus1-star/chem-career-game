@@ -10,3 +10,5 @@ adcheck_approved.py
 shot.py
 fetchlibs.py
 bootcheck.py
+v3check.py
+tmp-v3/

@@ -199,9 +199,9 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
         <summary>게임 방법</summary>
         <div class="text-[13.5px] text-slate-300 leading-relaxed space-y-2 mt-1">
           <p>만 19세 화학 전공 신입생으로 시작해 <b class="text-slate-100">만 65세 은퇴</b>까지 이어지는 육성 게임입니다. 대학 4년은 학기당 2턴, 졸업·진로 확정 후에는 1턴이 1년입니다.</p>
-          <p>한 턴에 행동 3회를 쓸 수 있습니다. 공부·연구·업무 같은 행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 토익 공부와 자격증 공부는 따로 나뉘어 있습니다. 행동을 다 쓰면 <b class="text-amber-300">마감</b>을 눌러 다음 기간으로 넘어가세요. 마감 때 연봉·장학금이 들어오고 생활비가 나가며 체력이 회복됩니다. <b class="text-slate-100">체력 단련</b>을 하면 최대 체력이 늘어나고, 최대 체력이 140·180이 되면 한 턴 행동이 4회·5회로 늘어납니다. 시간이 지나도 최대 체력이 조금씩 늘어납니다.</p>
+          <p>한 턴에 행동 3회를 쓸 수 있습니다. 공부·연구·업무 같은 행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 토익 공부와 자격증 공부는 따로 나뉘어 있습니다. 행동을 다 쓰면 <b class="text-amber-300">마감</b>을 눌러 다음 기간으로 넘어가세요. 마감 때 연봉·장학금이 들어오고 생활비가 나가며 체력이 회복됩니다. <b class="text-slate-100">체력 단련</b>을 하면 최대 체력이 늘어나고, 최대 체력이 140·180이 되면 한 턴 행동이 4회·5회로 늘어납니다. 시간이 지나도 최대 체력이 조금씩 늘어납니다. 휴식(한 턴 1회)을 하면 체력 +20과 함께 행동이 1회 추가됩니다.</p>
           <p>약사·의사·변호사·변리사는 편입·로스쿨·국가고시 같은 별도 관문 시험이 있고, 기업·제약회사·공무원·공기업·대학원·연구소·창업·해외 진로도 각각 다른 스펙 조건을 요구합니다. 취업 후에는 승진 심사, 이직·스카우트 제안, 창업·특허·구조조정 같은 커리어 이벤트가 이어집니다.</p>
-          <p>스트레스가 100에 닿으면 번아웃, 자금이 크게 마이너스가 되면 중도 하차 엔딩입니다. 최고위 엔딩(CEO·석좌교수·명의 등)은 만 63세 이후에야 도전할 수 있고, 요구 실적이 매우 높습니다. 노벨화학상은 학계 루트에서 논문 24편·연구 300·평판 300을 채우고 만 62세 이후 도전 퀴즈(7문항 전 문항 정답)를 통과해야 확정됩니다.</p>
+          <p>스트레스가 100에 닿으면 번아웃, 자금이 크게 마이너스가 되면 중도 하차 엔딩입니다. 최고위 엔딩(CEO·석좌교수·명의 등)은 만 62세 이후에야 도전할 수 있고, 요구 실적이 매우 높습니다. 만 40세부터는 매년 최대 체력이 2씩 줄어듭니다(하한 70). 체력 단련으로 상쇄할 수 있습니다. 노벨화학상은 학계 루트에서 논문 36편·연구 480·평판 450을 채우면 만 50세 이후 자동으로 수상합니다.</p>
         </div>
       </details>
     </section>
@@ -355,7 +355,55 @@ const Q_CHEM = [
 ["반응공학","회분식 반응기에서 반응 시간이 길어지면 전환율은 일반적으로 어떻게 되는가?",["감소한다","증가한다(가역 반응은 평형까지)","변하지 않는다","0이 된다"],1,"시간이 길수록 반응이 진행되어 전환율이 오르고, 가역 반응은 평형 전환율에 수렴한다."],
 ["반응공학","연속 반응 A→B→C에서 중간체 B의 수율을 높이는 방법으로 옳은 것은?",["체류시간을 최적화한다","체류시간을 무한히 늘린다","온도를 무조건 높인다","촉매를 제거한다"],0,"B는 생성과 동시에 소모되므로 체류시간을 적절히 조절해야 수율이 최대가 된다."],
 ["반응공학","기체-고체 촉매 반응에서 내부 확산 저항을 줄이는 방법으로 옳은 것은?",["촉매 입자를 작게 만든다","촉매 입자를 크게 만든다","온도를 낮춘다","압력을 낮춘다"],0,"입자가 작을수록 내부 확산 거리가 짧아져 확산 저항이 줄어든다."],
-["반응공학","반응기 설계에서 공간속도(space velocity)가 클수록 체류시간은?",["길어진다","짧아진다","변하지 않는다","무한대가 된다"],1,"공간속도는 단위 시간당 처리 부피의 비로, 클수록 유체가 반응기에 머무는 시간이 짧다."]
+["반응공학","반응기 설계에서 공간속도(space velocity)가 클수록 체류시간은?",["길어진다","짧아진다","변하지 않는다","무한대가 된다"],1,"공간속도는 단위 시간당 처리 부피의 비로, 클수록 유체가 반응기에 머무는 시간이 짧다."],
+["일반화학","0.1 M 수산화나트륨(NaOH) 수용액의 pH는? (완전 해리 가정)",["11","12","13","14"],2,"[OH-]=0.1 M이므로 pOH=1, pH=14-1=13이다."],
+["일반화학","다음 중 몰수가 가장 큰 것은?",["물 18 g","이산화탄소 44 g","산소 32 g","수소 4 g"],3,"H2O 1 mol, CO2 1 mol, O2 1 mol, H2 2 mol이므로 수소 4 g이 가장 많다."],
+["일반화학","구리(Cu, 원자번호 29)의 바닥상태 전자배치로 옳은 것은?",["[Ar] 3d^9 4s^2","[Ar] 3d^10 4s^1","[Ar] 3d^8 4s^2","[Ar] 3d^10 4s^2"],1,"Cu는 반쯤 찬 껍질의 안정성 때문에 [Ar] 3d^10 4s^1 배치를 가진다."],
+["일반화학","이온 결합을 하는 물질은?",["NaCl","HCl","CO2","H2O"],0,"NaCl은 금속 양이온과 비금속 음이온 사이의 이온 결합 물질이다."],
+["일반화학","탄소-14(14C) 원자의 중성자 수는?",["6","7","8","14"],2,"탄소의 원자번호는 6이므로 중성자 수는 14-6=8이다."],
+["일반화학","강전해질인 것은?",["아세트산","염화나트륨","포도당","메탄올"],1,"NaCl은 물에서 완전히 해리하는 강전해질이다."],
+["일반화학","K2Cr2O7에서 크로뮴(Cr)의 산화수는?",["+3","+4","+5","+6"],3,"K는 +1, O는 -2이므로 2(+1)+2x+7(-2)=0에서 x=+6이다."],
+["일반화학","같은 온도와 압력에서 확산 속도가 가장 빠른 기체는? (그레이엄 법칙)",["H2","N2","O2","CO2"],0,"그레이엄 법칙에 따라 확산 속도는 분자량의 제곱근에 반비례하므로 가장 가벼운 H2가 가장 빠르다."],
+["유기화학","에탄올을 강한 산화제(KMnO4)로 산화하면 최종 생성물은?",["아세트알데하이드","아세트산","다이에틸 에터","에틸렌"],1,"에탄올은 아세트알데하이드를 거쳐 아세트산까지 산화된다."],
+["유기화학","과산화물이 있는 조건에서 프로펜에 HBr을 첨가하면 주생성물은?",["2-브로모프로페인","1-브로모프로페인","프로판올","프로펜 다이머"],1,"과산화물 효과로 라디칼 첨가가 일어나 마르코니코프 규칙과 반대로 1-브로모프로페인이 된다."],
+["유기화학","시스-트랜스 이성질체를 가지는 것은?",["2-뷰텐","1-뷰텐","에텐","프로펜"],0,"2-뷰텐은 이중결합 양쪽 탄소에 서로 다른 치환기가 있어 시스-트랜스 이성질체가 존재한다."],
+["유기화학","아세트알데하이드의 알돌 축합 반응 생성물은?",["3-하이드록시뷰탄알","뷰탄올","아세트산","크로톤알데하이드"],0,"아세트알데하이드 2분자가 축합해 3-하이드록시뷰탄알(알돌)이 된다."],
+["유기화학","다음 중 산성이 가장 강한 것은?",["페놀","에탄올","아세트산","물"],2,"아세트산의 pKa는 약 4.8로 페놀(10), 물(15.7), 에탄올(16)보다 훨씬 작다."],
+["유기화학","뷰타다이엔과 에텐의 딜스-알더 반응 생성물은?",["벤젠","사이클로헥센","헥세인","뷰텐"],1,"다이엔과 친다이엔체가 고리화 첨가해 사이클로헥센을 만든다."],
+["유기화학","케톤을 2차 알코올로 환원하지만 카복실산을 환원하지 않는 시약은?",["LiAlH4","NaBH4","H2/Pt","KMnO4"],1,"NaBH4는 알데하이드·케톤을 선택적으로 환원하고 카복실산은 환원하지 않는다."],
+["유기화학","벤젠에 염화메틸(CH3Cl)과 AlCl3를 반응시키면 생성되는 것은?",["클로로벤젠","톨루엔","자일렌","에틸벤젠"],1,"프리델-크래프츠 알킬화 반응으로 메틸기가 붙은 톨루엔이 생성된다."],
+["물리화학","이상기체가 등온 팽창할 때 엔트로피 변화는?",["0이다","감소한다","증가한다","온도에 따라 부호가 바뀐다"],2,"등온 팽창에서는 ΔS = nR ln(V2/V1) > 0으로 엔트로피가 증가한다."],
+["물리화학","반트호프(van't Hoff) 식이 나타내는 관계는?",["ln K와 1/T의 관계","속도상수와 압력의 관계","엔트로피와 부피의 관계","전위와 농도의 관계"],0,"반트호프 식 d(ln K)/d(1/T) = -ΔH°/R은 평형상수의 온도 의존성을 나타낸다."],
+["물리화학","같은 물질량일 때 엔트로피가 가장 큰 상태는?",["고체","액체","기체","세 상태가 같다"],2,"기체는 분자의 무질서도가 가장 커 엔트로피가 가장 크다."],
+["물리화학","이상기체를 단열 자유 팽창(줄-톰슨 팽창)시킬 때 온도 변화는?",["올라간다","내려간다","변하지 않는다","압력에 따라 달라진다"],2,"이상기체는 줄-톰슨 계수가 0이므로 스로틀링 과정에서 온도가 변하지 않는다."],
+["물리화학","네른스트(Nernst) 식으로 옳은 것은?",["E = E° - (RT/nF) ln Q","E = E° + (RT/nF) ln Q","E = E° - nF/RT","E = E° + kT ln n"],0,"네른스트 식은 E = E° - (RT/nF) ln Q로 전위를 반응지수와 연결한다."],
+["물리화학","맥스웰-볼츠만 분포에서 온도가 오르면 최빈 속도(가장 잦은 속도)는?",["작아진다","커진다","변하지 않는다","0이 된다"],1,"최빈 속도는 √T에 비례하므로 온도가 오르면 커진다."],
+["물리화학","데바이-휘켈 극한 법칙이 설명하는 것은?",["활동도 계수와 이온 강도의 관계","용해도와 온도의 관계","증기압과 조성의 관계","반응속도와 촉매의 관계"],0,"데바이-휘켈 극한 법칙은 묽은 전해질에서 활동도 계수가 이온 강도의 제곱근에 따라 감소함을 나타낸다."],
+["물리화학","삼투압을 나타내는 식으로 옳은 것은?",["π = MRT","π = nRT/V2","π = ΔH/T","π = kT ln C"],0,"반트호프 식에 따라 삼투압 π = MRT(몰농도 × 기체상수 × 절대온도)이다."],
+["분석화학","원자흡광분광법(AAS)에서 사용하는 광원으로 옳은 것은?",["수소 램프","중공 음극 램프","텅스텐 램프","레이저"],1,"AAS는 분석 원소와 같은 원소로 만든 중공 음극 램프를 광원으로 쓴다."],
+["분석화학","크로마토그래피 분리도(Rs)를 나타내는 식으로 옳은 것은?",["Rs = 2(tR2-tR1)/(W1+W2)","Rs = (tR2-tR1)/tR1","Rs = W1/W2","Rs = k2/k1"],0,"분리도는 두 피크의 머무름 시간 차이와 피크 너비로 Rs = 2(tR2-tR1)/(W1+W2)로 계산한다."],
+["분석화학","GC 분석에서 유기 화합물 검출에 가장 감도가 높은 검출기는?",["열전도도 검출기(TCD)","불꽃 이온화 검출기(FID)","전자포획 검출기(ECD)","질량분석기(MS)"],1,"FID는 유기 화합물을 불꽃에서 이온화해 검출하므로 감도가 높고 범용적이다."],
+["분석화학","산-염기 적정에서 반당량점의 pH는?",["7","pKa와 같다","pKb와 같다","당량점 pH의 절반"],1,"반당량점에서는 [산]=[짝염기]이므로 핸더슨-하셀바흐 식에서 pH = pKa가 된다."],
+["분석화학","EDTA 적정이 주로 쓰이는 대상은?",["강산","금속 이온","알코올","탄화수소"],1,"EDTA는 금속 이온과 안정한 착물을 만들어 착물 적정(킬레이트 적정)에 쓰인다."],
+["분석화학","반복 측정을 여러 번 하는 것이 줄이는 오차는?",["계통 오차","우연 오차","방법 오차","개인 오차"],1,"우연 오차는 무작위적이므로 반복 측정의 평균을 내면 줄어든다."],
+["분석화학","적외선(IR) 스펙트럼에서 O-H 신축 진동이 나타나는 영역은 대략?",["500~800 cm-1","1600~1800 cm-1","3200~3600 cm-1","2100~2300 cm-1"],2,"O-H 신축 진동은 3200~3600 cm-1 부근의 넓은 흡수 띠로 나타난다."],
+["분석화학","표준물 첨가법(standard addition)을 쓰는 주된 이유는?",["분석 시간을 줄이기 위해","시료 매트릭스(기질) 효과를 보정하기 위해","검출기를 보호하기 위해","용매를 절약하기 위해"],1,"표준물 첨가법은 시료 자체에 표준물을 더해 매트릭스 효과를 상쇄한다."],
+["화공양론","재순환비(recycle ratio)의 정의로 옳은 것은?",["재순환 유량 / 신규 공급 유량","생성물 유량 / 공급 유량","퍼지 유량 / 재순환 유량","반응기 부피 / 공급 유량"],0,"재순환비는 재순환되는 흐름의 유량을 새로운 공급 유량으로 나눈 값이다."],
+["화공양론","건기준(dry basis) 몰분율의 특징으로 옳은 것은?",["물을 포함한 전체 성분을 기준으로 한다","물을 제외한 성분만으로 몰분율을 계산한다","질량 기준으로만 계산한다","증기상만 대상으로 한다"],1,"건기준은 수분을 제외하고 나머지 성분들의 몰분율 합이 1이 되도록 계산한다."],
+["화공양론","혼합물의 평균 분자량을 구하는 식으로 옳은 것은?",["Σ yi·Mi (yi: 몰분율, Mi: 분자량)","Σ wi·Mi (wi: 질량분율)","Σ Mi/yi","Σ yi/Mi"],0,"평균 분자량은 각 성분의 몰분율에 분자량을 곱해 합한 값이다."],
+["화공양론","플래시 드럼에서 기액 평형 관계식으로 옳은 것은?",["y = Kx (K: 평형비)","y = x","y = 1/x","y = K + x"],0,"플래시 계산에서는 각 성분의 기상 몰분율 y와 액상 몰분율 x가 y = Kx 관계를 만족한다."],
+["화공양론","자유도(degree of freedom) 분석에서 자유도가 0이라는 것은?",["공정을 풀 수 있는 정보가 부족하다","미지수와 독립식이 같아 해가 유일하게 정해진다","미지수가 식보다 많다","공정이 정상상태가 아니다"],1,"자유도가 0이면 미지수 수와 독립 방정식 수가 같아 해를 유일하게 구할 수 있다."],
+["화공양론","프로페인(C3H8) 1 mol을 완전 연소하는 데 필요한 산소 몰수는?",["3 mol","4 mol","5 mol","6 mol"],2,"C3H8 + 5O2 → 3CO2 + 4H2O이므로 산소 5 mol이 필요하다."],
+["화공양론","2H2 + O2 → 2H2O 반응에 수소 4 mol, 산소 1 mol을 넣으면 제한반응물은?",["수소","산소","둘 다 제한반응물이 아니다","물"],1,"수소 4 mol은 산소 2 mol이 필요하지만 산소가 1 mol뿐이므로 산소가 제한반응물이다."],
+["화공양론","상변화가 없는 열교환기에서 열전달량을 구하는 식으로 옳은 것은?",["Q = m·Cp·ΔT","Q = m·ΔHvap","Q = UA·ΔP","Q = k·A·ΔC"],0,"현열만 변하는 경우 열량은 질량유량 × 비열 × 온도차로 계산한다."],
+["반응공학","같은 부피에서 1차 반응의 전환율이 더 높은 반응기는?",["CSTR","PFR","회분식 반응기","유동층 반응기"],1,"같은 부피에서는 반응속도가 높은 PFR이 CSTR보다 전환율이 높다."],
+["반응공학","2차 반응의 속도상수 단위로 옳은 것은?",["1/s","L/(mol·s)","mol/(L·s)","무차원"],1,"2차 반응 속도식 r = k·C^2에서 k의 단위는 L/(mol·s)이다."],
+["반응공학","자가촉매 반응에서 전환율에 따른 반응속도 곡선의 특징은?",["전환율이 오를수록 계속 감소한다","전환율 중간에서 최대를 보인다","전환율과 무관하게 일정하다","전환율이 오를수록 계속 증가한다"],1,"자가촉매 반응은 생성물이 촉매 역할을 해 속도가 오르다 반응물 고갈로 다시 떨어진다."],
+["반응공학","발열량이 큰 반응에 유리한 반응기 운전 방식으로 옳은 것은?",["단열 PFR","온도 제어가 쉬운 CSTR","단열 회분식 반응기","냉각 없이 운전하는 반응기"],1,"CSTR은 혼합이 잘 되고 냉각 면적 확보가 쉬워 발열 반응의 온도 제어에 유리하다."],
+["반응공학","기공 확산 저항이 매우 클 때 유효계수(η)는 대략 어떻게 되는가?",["η ≈ 1","η ≈ 1/φ (φ: 틸레 모듈러스)","η ≈ φ","η ≈ 0.5"],1,"확산 제한이 심하면 유효계수는 틸레 모듈러스의 역수에 가까워진다."],
+["반응공학","회분식 반응기에서 1차 반응의 전환율 X에 도달하는 시간은?",["t = -ln(1-X)/k","t = X/k","t = k·X","t = ln(X)/k"],0,"1차 반응의 회분식 설계식에서 t = -ln(1-X)/k이다."],
+["반응공학","병렬 반응에서 순간 선택도(instantaneous selectivity)의 정의는?",["원하는 반응 속도 / 원하지 않는 반응 속도","원하는 생성물 몰수 / 전체 생성물 몰수","전환율 / 수율","반응속도 상수의 비"],0,"순간 선택도는 원하는 반응의 속도를 원하지 않는 반응의 속도로 나눈 값이다."],
+["반응공학","촉매 비활성화 원인 중 소결(sintering)이란?",["탄소 침적으로 기공이 막히는 것","고온에서 금속 입자가 뭉쳐 표면적이 줄어드는 것","황 화합물에 중독되는 것","기계적 마모로 촉매가 부서지는 것"],1,"소결은 고온에서 촉매 금속 입자가 응집해 활성 표면적이 감소하는 현상이다."],
 ];
 const Q_PHARMA = [
 ["약학 기초","아세트아미노펜 과량 복용 시 가장 우려되는 장기 손상은?",["신장 손상","간 손상","폐 손상","심장 손상"],1,"대사산물 NAPQI가 쌓이면 간세포 손상이 일어난다."],
@@ -483,7 +531,33 @@ const Q_TOEIC = [
 ["토익 독해","다음 청구서 안내를 읽고 답하세요. 'Please note that payment is due within 30 days of the invoice date. A 2% discount applies if paid within 10 days.' 10일 안에 결제하면 어떻게 되는가?",["2% 할인이 적용된다","청구서가 취소된다","연체료가 부과된다","가격이 오른다"],0,"A 2% discount applies if paid within 10 days라고 명시되어 있다."],
 ["토익 독해","다음 구인 광고를 읽고 답하세요. 'We are looking for a marketing assistant with strong communication skills and at least one year of experience. The position is full-time and based in Seoul.' 이 직무에 필요한 것은?",["소통 능력과 1년 이상의 경력","석사 학위","5년 이상의 경력","3개 국어 구사 능력"],0,"strong communication skills and at least one year of experience라고 명시되어 있다."]
 ];
-const BANKS = { chem:Q_CHEM, pharma:Q_PHARMA, med:Q_MED, law:Q_LAW, patent:Q_PATENT, civil:Q_CIVIL, job:Q_JOB, toeic:Q_TOEIC };
+const Q_ENG = [
+["General Chemistry","What is the pH of a 0.01 M HCl solution? (Assume complete dissociation)",["1","2","3","4"],1,"[H+] = 0.01 M, so pH = -log(0.01) = 2."],
+["General Chemistry","Which value is closest to Avogadro's number?",["6.022×10^22 /mol","6.022×10^23 /mol","1.602×10^-19 /mol","3.011×10^23 /mol"],1,"Avogadro's number is approximately 6.022×10^23 /mol."],
+["General Chemistry","What is the oxidation number of sulfur in H2SO4?",["+2","+4","+6","-2"],2,"H is +1 and O is -2, so 2(+1) + x + 4(-2) = 0 gives x = +6."],
+["General Chemistry","At constant pressure, if the absolute temperature of an ideal gas is doubled, its volume...",["is halved","stays the same","doubles","quadruples"],2,"By Charles's law, V ∝ T, so doubling T doubles V."],
+["General Chemistry","For an exothermic reaction at equilibrium, raising the temperature shifts the equilibrium toward...",["the forward reaction","the reverse reaction","neither side","the forward reaction only with a catalyst"],1,"Adding heat favors the endothermic direction, the reverse reaction (Le Chatelier's principle)."],
+["Organic Chemistry","Which functional group characterizes an alcohol?",["-COOH","-OH","-NH2","-CHO"],1,"The hydroxyl group -OH defines alcohols."],
+["Organic Chemistry","What is the product of the complete combustion of methane (CH4)?",["CO + H2","CO2 + H2O","C + 2H2O","CH3OH + H2"],1,"Complete combustion of CH4 gives CO2 + 2H2O."],
+["Organic Chemistry","Which compound is an aromatic hydrocarbon?",["Cyclohexane","Benzene","Hexane","Ethene"],1,"Benzene has a delocalized pi-electron ring and is aromatic."],
+["Organic Chemistry","In an SN2 reaction, the nucleophile attacks the substrate from...",["the same side as the leaving group","the side opposite the leaving group","either side with equal probability","the carbonyl carbon only"],1,"SN2 proceeds by backside attack, inverting the stereocenter."],
+["Physical Chemistry","The unit of the gas constant R in SI units is...",["J/(mol·K)","J/mol","kJ/K","Pa·m3"],0,"R = 8.314 J/(mol·K)."],
+["Physical Chemistry","Which law relates the partial pressure of a gas to its mole fraction in a mixture?",["Boyle's law","Dalton's law","Henry's law","Raoult's law"],1,"Dalton's law states that the total pressure is the sum of the partial pressures."],
+["Physical Chemistry","A catalyst increases a reaction rate by...",["raising the reaction enthalpy","lowering the activation energy","increasing the equilibrium constant","lowering the energy of the products"],1,"A catalyst lowers activation energy without changing ΔH or the equilibrium constant."],
+["Analytical Chemistry","In chromatography, the retention factor (Rf) is defined as...",["distance moved by solute / distance moved by solvent front","distance moved by solvent / distance moved by solute","peak area / peak height","concentration / volume"],0,"Rf = distance traveled by the compound divided by distance traveled by the solvent front."],
+["Analytical Chemistry","Which technique measures light absorption to determine concentration?",["NMR","UV-Vis spectrophotometry","Mass spectrometry","X-ray diffraction"],1,"UV-Vis spectrophotometry applies the Beer-Lambert law to relate absorbance to concentration."],
+["Analytical Chemistry","A titration endpoint is best detected with...",["a catalyst","an indicator or pH meter","a filter paper","a reflux condenser"],1,"An indicator changes color near the equivalence point, or a pH meter tracks the titration curve."],
+["Chemical Engineering","In a distillation column, the reflux ratio is defined as...",["liquid returned to the column / distillate withdrawn","feed rate / bottoms rate","vapor rate / liquid rate","boilup / feed rate"],0,"Reflux ratio = L/D, the liquid returned divided by the distillate product."],
+["Chemical Engineering","Which dimensionless number compares inertial forces to viscous forces?",["Prandtl number","Reynolds number","Nusselt number","Schmidt number"],1,"Reynolds number Re = ρvD/μ compares inertial to viscous forces."],
+["Chemical Engineering","For a continuous stirred-tank reactor (CSTR), the composition inside the reactor is...",["the same as the feed","uniform and equal to the outlet composition","the same as a plug-flow reactor","always at equilibrium"],1,"A CSTR is perfectly mixed, so the outlet composition equals the composition everywhere inside."],
+["Lab Safety","What is the first action when a small flammable solvent spill occurs in the lab?",["Mop it up with paper towels","Alert others, ventilate, and use the proper absorbent away from ignition sources","Wash it down the sink with water","Cover it with a cloth and continue working"],1,"Alert others, remove ignition sources, ventilate, and clean up with the correct absorbent per the SDS."],
+["Quality Control","What does GMP primarily ensure in pharmaceutical manufacturing?",["Lowest production cost","Consistent product quality and safety through controlled processes","Fastest time to market","Maximum production volume"],1,"Good Manufacturing Practice ensures products are consistently produced and controlled to quality standards."],
+["Quality Control","In a QC lab, a control chart shows a point beyond the 3-sigma limit. What should you do?",["Ignore it as normal variation","Repeat the measurement and investigate the cause before releasing results","Delete the point and redraw the chart","Release the batch immediately"],1,"A point beyond 3 sigma signals an out-of-control process; investigate and repeat before release."],
+["Process Safety","What is the purpose of a HAZOP study?",["To estimate project cost","To systematically identify hazards and operability problems in a process","To design the plant layout","To calculate reaction yields"],1,"HAZOP (Hazard and Operability Study) systematically reviews process deviations to find hazards."],
+["Research & Development","When scaling up a reaction from lab to pilot plant, the most critical factor is...",["The color of the product","Heat and mass transfer behavior at larger scale","The brand of glassware used","The number of researchers"],1,"Heat removal and mixing change with scale, so transfer behavior must be re-evaluated for safe scale-up."],
+["Workplace Practice","A colleague reports a near-miss incident. The best response is to...",["Keep it quiet to avoid paperwork","Record it, investigate the root cause, and share the lesson","Blame the person who caused it","Wait until a real accident happens"],1,"Near-miss reporting and root-cause analysis prevent future accidents and are a core safety practice."]
+];
+const BANKS = { chem:Q_CHEM, pharma:Q_PHARMA, med:Q_MED, law:Q_LAW, patent:Q_PATENT, civil:Q_CIVIL, job:Q_JOB, toeic:Q_TOEIC, eng:Q_ENG };
 </script>
 <script>
 /* ================= 진로 정의 ================= */
@@ -566,13 +640,13 @@ const RANK_REQ = {
 };
 /* 최고위(궁극) 도전 요구치: 만 62세 이상 + 아래 스펙 */
 const ULTIMATE_REQ = {
-  corp:{perf:2800,rep:320,network:150,cert:4}, public:{perf:2800,rep:315,network:150,cert:4},
-  pharmCorp:{perf:2780,rep:320,network:155,cert:4},
-  overseas:{perf:2900,rep:330,network:160}, civil:{perf:1925,rep:380,network:185,cert:4},
+  corp:{perf:2550,rep:320,network:150,cert:4}, public:{perf:2550,rep:315,network:150,cert:4},
+  pharmCorp:{perf:2530,rep:320,network:155,cert:4},
+  overseas:{perf:2650,rep:330,network:160}, civil:{perf:1925,rep:380,network:185,cert:4},
   pharma:{perf:2090,rep:380,network:210}, doctor:{perf:2200,rep:380,papers:12,network:190},
   lawyer:{perf:2200,rep:380,network:240}, patent:{perf:2200,rep:350,patent:20,network:200},
-  academic:{papers:24,research:300,rep:350,perf:2000}, institute:{papers:23,research:280,rep:320,perf:2430},
-  startup:{perf:2970,money:56000,network:210,patent:17}
+  academic:{papers:24,research:300,rep:350,perf:1900}, institute:{papers:23,research:280,rep:320,perf:2150},
+  startup:{perf:2700,money:56000,network:210,patent:17}
 };
 const CERTS = ["위험물산업기사","화공기사","화학분석기사","산업안전기사","환경기사","품질경영기사",
   "가스기사","에너지관리기사","대기환경기사","수질환경기사","소방설비기사","데이터분석 준전문가"];
@@ -639,6 +713,7 @@ const ENDINGS = {
 const isUni = s => s.phase === "uni";
 const isWork = s => s.phase === "career" && !!s.track && s.track !== "unemployed";
 const isAcademic = s => !!s.track && ["academic","institute"].includes(TRACKS[s.track].cat);
+const isOverseas = s => !!s.track && (s.track==="profOver" || s.track==="overseas"); // 해외 루트: 문제·업무를 영어로 표시
 const EVENTS = [
  {title:"장학금 심사",when:s=>isUni(s)&&s.gpa>=3.6,text:"성적 우수 장학금 심사 대상에 올랐습니다.",
   choices:[{label:"신청한다",fx:"장학금 +250만원",apply:s=>{s.money+=250;}},
@@ -670,13 +745,13 @@ const EVENTS = [
  {title:"기술이전 제안",when:s=>s.patent>=2,text:"기업이 보유 특허의 기술이전을 제안했습니다.",
   choices:[{label:"라이선스 계약을 맺는다",fx:"자금 +900만원, 평판 +10",apply:s=>{s.money+=900;s.rep+=10;}},
            {label:"직접 사업화를 노린다",fx:"네트워크 +10, 특허 진척 +2, 스트레스 +10",apply:s=>{s.network+=10;s.patentProg+=2;s.stress+=10;}}]},
- {title:"해외 학회 발표",when:s=>s.papers>=1,text:"해외 학회에서 구두 발표 기회가 왔습니다.",
+ {title:"해외 학회 발표",when:s=>s.papers>=1,text:"해외 학회에서 구두 발표 기회가 왔습니다.",enTitle:"Presenting at an International Conference",enText:"You have been invited to give a talk at an overseas conference.",enChoices:[{label:"Go and present",fx:"Reputation +14, Network +10, Funds -200, Stress +6"},{label:"Focus on local work",fx:"Performance +25"}],
   choices:[{label:"발표하러 간다",fx:"평판 +14, 네트워크 +10, 자금 -200만원, 스트레스 +6",apply:s=>{s.rep+=14;s.network+=10;s.money-=200;s.stress+=6;}},
            {label:"국내 일정에 집중한다",fx:"실적 +25",apply:s=>{s.perf+=25;}}]},
  {title:"창업 투자 유치",when:s=>s.track==="startup",text:"벤처캐피털이 투자 의향을 밝혔습니다.",
   choices:[{label:"투자를 받는다",fx:"자금 +2,500만원, 실적 +40, 스트레스 +12",apply:s=>{s.money+=2500;s.perf+=40;s.stress+=12;}},
            {label:"지분 희석을 피해 거절한다",fx:"평판 +10, 네트워크 +8",apply:s=>{s.rep+=10;s.network+=8;}}]},
- {title:"구조조정 바람",when:s=>isWork(s)&&["corp","public","overseas","pharmCorp"].includes(TRACKS[s.track].cat),text:"업계 불황으로 구조조정 소문이 돕니다.",
+ {title:"구조조정 바람",when:s=>isWork(s)&&["corp","public","overseas","pharmCorp"].includes(TRACKS[s.track].cat),text:"업계 불황으로 구조조정 소문이 돕니다.",enTitle:"Restructuring Rumors",enText:"Rumors of restructuring spread as the industry slows down.",enChoices:[{label:"Take on a core project and hold on",fx:"Performance +35, Stress +16"},{label:"Prepare a move while staying",fx:"Network +10, Career Prep +10, Stress +8"}],
   choices:[{label:"핵심 프로젝트를 맡아 버틴다",fx:"실적 +35, 스트레스 +16",apply:s=>{s.perf+=35;s.stress+=16;}},
            {label:"이직 준비를 병행한다",fx:"네트워크 +10, 진로준비 +10, 스트레스 +8",apply:s=>{s.network+=10;s.prep+=10;s.stress+=8;}}]},
  {title:"신약 임상 3상 결과",when:s=>s.track==="pharmCorp",text:"담당하던 신약 후보의 임상 3상 결과가 나왔습니다. 효과는 확인됐지만 경미한 부작용 신호가 보입니다.",
@@ -685,28 +760,28 @@ const EVENTS = [
  {title:"GMP 실사",when:s=>s.track==="pharmCorp",text:"식약처 GMP 실사단이 생산 현장을 방문했습니다. 문서 한 건이 미비하다는 지적이 나왔습니다.",
   choices:[{label:"즉시 시정하고 재발 방지책을 낸다",fx:"평판 +12, 실적 +20, 스트레스 +10",apply:s=>{s.rep+=12;s.perf+=20;s.stress+=10;}},
            {label:"다음 실사까지 미뤄둔다",fx:"평판 -10, 스트레스 +6",apply:s=>{s.rep=Math.max(0,s.rep-10);s.stress+=6;}}]},
- {title:"명예퇴직 제안",when:s=>isWork(s)&&s.age>=50,text:"회사에서 명예퇴직 패키지를 제안했습니다.",
+ {title:"명예퇴직 제안",when:s=>isWork(s)&&s.age>=50,text:"회사에서 명예퇴직 패키지를 제안했습니다.",enTitle:"Early Retirement Offer",enText:"The company has offered you an early retirement package.",enChoices:[{label:"Decline and stay",fx:"Reputation +10, Stress +8"},{label:"Negotiate: take the package but keep working",fx:"Funds +1,500, Reputation -8"}],
   choices:[{label:"거절하고 자리를 지킨다",fx:"평판 +10, 스트레스 +8",apply:s=>{s.rep+=10;s.stress+=8;}},
            {label:"위로금만 받고 계속 다닌다며 협상한다",fx:"자금 +1,500만원, 평판 -8",apply:s=>{s.money+=1500;s.rep=Math.max(0,s.rep-8);}}]},
- {title:"육아·워라밸 선택",when:s=>isWork(s)&&s.age>=30&&s.age<=45,text:"가정과 일 사이에서 균형이 필요한 시기입니다.",
+ {title:"육아·워라밸 선택",when:s=>isWork(s)&&s.age>=30&&s.age<=45,text:"가정과 일 사이에서 균형이 필요한 시기입니다.",enTitle:"Work-Life Balance",enText:"It is time to find a balance between family and work.",enChoices:[{label:"Protect your work-life balance",fx:"Stress -25, Performance +10"},{label:"Go all in on promotion",fx:"Performance +45, Stress +18"}],
   choices:[{label:"워라밸을 챙긴다",fx:"스트레스 -25, 실적 +10",apply:s=>{s.stress=Math.max(0,s.stress-25);s.perf+=10;}},
            {label:"승진에 올인한다",fx:"실적 +45, 스트레스 +18",apply:s=>{s.perf+=45;s.stress+=18;}}]},
- {title:"프로젝트 대박",when:s=>isWork(s),text:"맡은 프로젝트가 기대 이상의 성과를 냈습니다.",
+ {title:"프로젝트 대박",when:s=>isWork(s),text:"맡은 프로젝트가 기대 이상의 성과를 냈습니다.",enTitle:"Breakthrough Project",enText:"A project you led delivered far better results than expected.",enChoices:[{label:"Announce the results officially",fx:"Performance +40, Reputation +12, Bonus +400"},{label:"Credit the team",fx:"Network +12, Reputation +8, Performance +20"}],
   choices:[{label:"성과를 공식 발표한다",fx:"실적 +40, 평판 +12, 성과급 +400만원",apply:s=>{s.perf+=40;s.rep+=12;s.money+=400;}},
            {label:"팀원들에게 공을 돌린다",fx:"네트워크 +12, 평판 +8, 실적 +20",apply:s=>{s.network+=12;s.rep+=8;s.perf+=20;}}]},
- {title:"동료와의 갈등",when:s=>isWork(s),text:"협업 방식 문제로 동료와 부딪혔습니다.",
+ {title:"동료와의 갈등",when:s=>isWork(s),text:"협업 방식 문제로 동료와 부딪혔습니다.",enTitle:"Conflict with a Colleague",enText:"You clashed with a colleague over how to collaborate.",enChoices:[{label:"Talk it out first",fx:"Network +8, Stress +5"},{label:"Let the manager decide",fx:"Performance +15, Reputation -5, Stress +8"}],
   choices:[{label:"먼저 대화로 푼다",fx:"네트워크 +8, 스트레스 +5",apply:s=>{s.network+=8;s.stress+=5;}},
            {label:"상사에게 판단을 맡긴다",fx:"실적 +15, 평판 -5, 스트레스 +8",apply:s=>{s.perf+=15;s.rep=Math.max(0,s.rep-5);s.stress+=8;}}]},
  {title:"자격증 가산점",when:s=>s.certs.length>=2,text:"보유 자격증 덕분에 사내 평가에서 가산점을 받았습니다.",
   choices:[{label:"다음 자격증도 노린다",fx:"자격 진척 +2, 스트레스 +6",apply:s=>{s.certProg+=2;s.stress+=6;}},
            {label:"실무에 집중한다",fx:"실적 +30",apply:s=>{s.perf+=30;}}]},
- {title:"연구실 스캔들",when:s=>isAcademic(s),text:"소속 연구실의 연구비 사용 문제가 언론에 오르내립니다.",
+ {title:"연구실 스캔들",when:s=>isAcademic(s),text:"소속 연구실의 연구비 사용 문제가 언론에 오르내립니다.",enTitle:"Lab Funding Scandal",enText:"Questions about your lab's use of research funds are in the news.",enChoices:[{label:"Disclose the records transparently",fx:"Reputation +10, Stress +14"},{label:"Stay silent",fx:"Reputation -10, Stress +10"}],
   choices:[{label:"투명하게 자료를 공개한다",fx:"평판 +10, 스트레스 +14",apply:s=>{s.rep+=10;s.stress+=14;}},
            {label:"침묵을 지킨다",fx:"평판 -10, 스트레스 +10",apply:s=>{s.rep=Math.max(0,s.rep-10);s.stress+=10;}}]},
- {title:"노벨상급 성과 조짐",when:s=>isAcademic(s)&&s.papers>=10,text:"연구 결과가 세계 학계의 주목을 받기 시작했습니다.",
+ {title:"노벨상급 성과 조짐",when:s=>isAcademic(s)&&s.papers>=10,text:"연구 결과가 세계 학계의 주목을 받기 시작했습니다.",enTitle:"A Nobel-Level Breakthrough?",enText:"Your research results are starting to attract worldwide attention.",enChoices:[{label:"Focus on follow-up research",fx:"Research +12, Paper Progress +4, Stress +14"},{label:"Combine lectures and outreach",fx:"Reputation +25, Network +12, Stress +10"}],
   choices:[{label:"후속 연구에 전념한다",fx:"연구 +12, 논문 진척 +4, 스트레스 +14",apply:s=>{s.research+=12;s.paperProg+=4;s.stress+=14;}},
            {label:"강연·홍보를 병행한다",fx:"평판 +25, 네트워크 +12, 스트레스 +10",apply:s=>{s.rep+=25;s.network+=12;s.stress+=10;}}]},
- {title:"번아웃 징후",when:s=>s.stress>=60,text:"몸과 마음이 지쳐 있다는 신호가 옵니다.",
+ {title:"번아웃 징후",when:s=>s.stress>=60,text:"몸과 마음이 지쳐 있다는 신호가 옵니다.",enTitle:"Signs of Burnout",enText:"Your body and mind are showing signs of exhaustion.",enChoices:[{label:"Take a vacation",fx:"Stress -35, Funds -150"},{label:"Push through",fx:"Performance +30, Stress +12"}],
   choices:[{label:"휴가를 다녀온다",fx:"스트레스 -35, 자금 -150만원",apply:s=>{s.stress=Math.max(0,s.stress-35);s.money-=150;}},
            {label:"버티며 일한다",fx:"실적 +30, 스트레스 +12",apply:s=>{s.perf+=30;s.stress+=12;}}]},
  {title:"면접·심사 후일담",when:s=>s.track==="unemployed",text:"서류 탈락 소식이 또 왔습니다. 방향을 바꿔볼까요?",
@@ -715,7 +790,7 @@ const EVENTS = [
  {title:"대학원 진학 권유",when:s=>isUni(s)&&s.semester>=6&&s.research>=10,text:"교수님이 대학원 진학을 권유합니다.",
   choices:[{label:"연구 계획을 세운다",fx:"연구 +6, 논문 진척 +2",apply:s=>{s.research+=6;s.paperProg+=2;}},
            {label:"취업 쪽으로 마음을 정한다",fx:"진로준비 +10",apply:s=>{s.prep+=10;}}]},
- {title:"해외 연수 기회",when:s=>isWork(s)&&s.toeic>=800,text:"해외 연수·파견 기회가 왔습니다.",
+ {title:"해외 연수 기회",when:s=>isWork(s)&&s.toeic>=800,text:"해외 연수·파견 기회가 왔습니다.",enTitle:"Overseas Training Opportunity",enText:"An overseas training and secondment opportunity has opened up.",enChoices:[{label:"Go on the program",fx:"Network +12, Reputation +10, TOEIC +20, Stress +8"},{label:"Stay with the local project",fx:"Performance +35"}],
   choices:[{label:"다녀온다",fx:"네트워크 +12, 평판 +10, 토익 +20, 스트레스 +8",apply:s=>{s.network+=12;s.rep+=10;s.toeic=Math.min(990,s.toeic+20);s.stress+=8;}},
            {label:"국내 프로젝트를 지킨다",fx:"실적 +35",apply:s=>{s.perf+=35;}}]}
 ];
@@ -806,16 +881,19 @@ function getActions(){
   const uni = S.phase==="uni";
   const acad = !uni && isAcademic(S);
   const start = !uni && S.track==="startup";
+  const ov=isOverseas(S); // 해외 루트: 문제·업무 표시를 영어로
+  const qSub = ov?"Quiz · Stamina -30":"퀴즈 · 체력 -30";
+  const nSub = ov?"Stamina -30":"체력 -30";
   return [
-    {id:"study", t: uni?"수업·전공공부":(acad?"강의·연구지도":(start?"제품 개발":"업무·실적")), s:"퀴즈 · 체력 -30", cost:30, bank:"chem"},
-    {id:"research", t: uni?"연구실":(acad?"논문 연구":"연구·특허"), s:"퀴즈 · 체력 -30", cost:30, bank:"chem"},
-    {id:"toeic", t:"토익 공부", s:"퀴즈 · 체력 -30", cost:30, bank:"toeic"},
-    {id:"cert", t:"자격증 공부", s:"퀴즈 · 체력 -30", cost:30, bank: uni?"chem":"job"},
-    {id:"network", t: uni?"동아리·네트워킹":"네트워킹·이직준비", s:"체력 -30", cost:30, bank:null},
-    {id:"career", t: uni?"취업·진로 준비":(start?"투자 유치·영업":"특허·창업 준비"), s:"퀴즈 · 체력 -30", cost:30, bank: uni?"job":"job"},
-    {id:"side", t: uni?"알바":"부업·투자", s:"돈 · 체력 -35", cost:35, bank:null},
-    {id:"train", t:"체력 단련", s:"최대 체력 +5 · 체력 -20", cost:20, bank:null},
-    {id:"rest", t:"휴식", s:"스트레스 -30", cost:0, bank:null}
+    {id:"study", t: ov?"Work & Performance":(uni?"수업·전공공부":(acad?"강의·연구지도":(start?"제품 개발":"업무·실적"))), s:qSub, cost:30, bank:ov?"eng":"chem"},
+    {id:"research", t: ov?"Research & Patents":(uni?"연구실":(acad?"논문 연구":"연구·특허")), s:qSub, cost:30, bank:ov?"eng":"chem"},
+    {id:"toeic", t: ov?"TOEIC Study":"토익 공부", s:qSub, cost:30, bank:"toeic"},
+    {id:"cert", t: ov?"Certification Study":"자격증 공부", s:qSub, cost:30, bank: ov?"eng":(uni?"chem":"job")},
+    {id:"network", t: ov?"Networking":(uni?"동아리·네트워킹":"네트워킹·이직준비"), s:nSub, cost:30, bank:null},
+    {id:"career", t: ov?"Career Development":(uni?"취업·진로 준비":(start?"투자 유치·영업":"특허·창업 준비")), s:qSub, cost:30, bank: ov?"eng":"job"},
+    {id:"side", t: ov?"Side Job & Investment":(uni?"알바":"부업·투자"), s: ov?"Money · Stamina -35":"돈 · 체력 -35", cost:35, bank:null},
+    {id:"train", t: ov?"Workout":"체력 단련", s: ov?"Max Stamina +5 · Stamina -20":"최대 체력 +5 · 체력 -20", cost:20, bank:null},
+    {id:"rest", t: ov?"Rest":"휴식", s: ov?"Stress -30 · Stamina +20 · Action +1":"스트레스 -30 · 체력 +20 · 행동 +1", cost:0, bank:null}
   ];
 }
 function applyAction(id, correct){
@@ -823,8 +901,8 @@ function applyAction(id, correct){
   const uni = S.phase==="uni";
   let msg="";
   if(id==="study"){
-    if(uni){ S.knowledge+=Math.round(7*m); S.gpa=Math.min(4.5,S.gpa+0.07*m); msg="전공실력 +"+Math.round(7*m)+", 학점 +"+(0.07*m).toFixed(2); }
-    else { S.perf+=Math.round(30*m); S.rep+=Math.round(3*m); msg="실적 +"+Math.round(30*m)+", 평판 +"+Math.round(3*m); }
+    if(uni){ S.knowledge+=Math.round(5*m); S.gpa=Math.min(4.5,S.gpa+0.05*m); msg="전공실력 +"+Math.round(5*m)+", 학점 +"+(0.05*m).toFixed(2); }
+    else { S.perf+=Math.round(26*m); S.rep+=Math.round(2*m); msg="실적 +"+Math.round(26*m)+", 평판 +"+Math.round(2*m); }
     S.stress+=7;
   } else if(id==="research"){
     S.research+=Math.round(5*m); S.paperProg+= correct?2:1; S.patentProg+= correct?1:0;
@@ -832,8 +910,8 @@ function applyAction(id, correct){
     msg="연구 +"+Math.round(5*m)+", 논문 진척 +"+(correct?2:1)+(correct?", 특허 진척 +1":"");
     S.stress+=8;
   } else if(id==="toeic"){
-    S.toeic=Math.min(990,S.toeic+Math.round(60*m));
-    msg="토익 +"+Math.round(60*m);
+    S.toeic=Math.min(990,S.toeic+Math.round(45*m));
+    msg="토익 +"+Math.round(45*m);
     S.stress+=6;
   } else if(id==="cert"){
     if(correct){ S.certProg+=1; msg="자격 진척 +1 (3회마다 자격증 1개)"; }
@@ -841,17 +919,17 @@ function applyAction(id, correct){
     if(!uni) S.perf+=Math.round(8*m);
     S.stress+=6;
   } else if(id==="network"){
-    S.network+=7; S.rep+= uni?5:6; S.stress+=4;
-    msg="네트워크 +7, 평판 +"+(uni?5:6)+(uni?"":" · 스카우트 기회가 열릴 수 있습니다");
+    S.network+=5; S.rep+= uni?4:5; S.stress+=4;
+    msg="네트워크 +5, 평판 +"+(uni?4:5)+(uni?"":" · 스카우트 기회가 열릴 수 있습니다");
   } else if(id==="career"){
-    if(uni){ S.prep+=Math.round(7*m); S.rep+=2;
-      if(correct && S.semester>=5 && Math.random()<0.45){ S.intern+=1; msg="진로준비 +"+Math.round(7*m)+", 인턴 경험 +1"; }
-      else msg="진로준비 +"+Math.round(7*m);
+    if(uni){ S.prep+=Math.round(5*m); S.rep+=2;
+      if(correct && S.semester>=5 && Math.random()<0.45){ S.intern+=1; msg="진로준비 +"+Math.round(5*m)+", 인턴 경험 +1"; }
+      else msg="진로준비 +"+Math.round(5*m);
     } else if(S.track==="startup"){
       const gain=Math.round((correct?700:-300)+Math.random()*400);
-      S.money+=gain; S.perf+=Math.round(22*m); S.network+=3;
-      msg="자금 "+(gain>=0?"+":"")+fmt(gain)+"만원, 실적 +"+Math.round(22*m);
-    } else { S.patentProg+= correct?2:1; S.network+=3; S.prep+=Math.round(5*m);
+      S.money+=gain; S.perf+=Math.round(21*m); S.network+=3;
+      msg="자금 "+(gain>=0?"+":"")+fmt(gain)+"만원, 실적 +"+Math.round(21*m);
+    } else { S.patentProg+= correct?2:1; S.network+=2; S.prep+=Math.round(4*m);
       msg="특허 진척 +"+(correct?2:1)+", 네트워크 +3"; }
     S.stress+=6;
   } else if(id==="side"){
@@ -860,7 +938,8 @@ function applyAction(id, correct){
     S.stress+=9;
   } else if(id==="rest"){
     S.stress=Math.max(0,S.stress-30); S.stamina=Math.min(S.maxStam||100,S.stamina+20);
-    msg="스트레스 -30, 체력 +20";
+    S.actionsLeft=Math.min(5,(S.actionsLeft||0)+1); // 휴식: 행동 +1 (한 턴 1회)
+    msg="스트레스 -30, 체력 +20, 행동 +1";
   } else if(id==="train"){
     S.maxStam=Math.min(220,(S.maxStam||100)+5); S.stress=Math.max(0,S.stress-5);
     msg="최대 체력 +5 (현재 "+S.maxStam+"), 스트레스 -5";
@@ -987,7 +1066,7 @@ function challengeRoute(key){
   if(S.gameOver) return;
   const t=TRACKS[key]; const av=routeAvailable(key);
   if(!av.ok){ toast(av.why+" 상태입니다. 조건을 먼저 채워주세요."); return; }
-  startQuiz({title:t.name+" 관문 시험", bank:t.bank, count:t.exam[0], pass:t.exam[1],
+  startQuiz({title:t.name+" 관문 시험", bank:(key==="profOver"||key==="overseas")?"eng":t.bank, count:t.exam[0], pass:t.exam[1],
     subtitle:t.exam[0]+"문항 중 "+t.exam[1]+"문항 이상 맞히면 합격합니다.",
     onDone:(correct,total,passed)=>{
       if(passed){
@@ -1024,7 +1103,7 @@ function tryPromotion(){
   if(!req) return;
   if(S.promoCooldown>0){ toast("승진 심사는 다음 해부터 다시 볼 수 있습니다."); return; }
   if(!reqMet(req)){ toast("승진 조건이 아직 부족합니다. 목표 칸에서 부족한 항목을 확인하세요."); return; }
-  const bank = isAcademic(S)?"chem":(t.cat==="pharma"?"pharma":t.cat==="pharmCorp"?"pharma":t.cat==="doctor"?"med":t.cat==="lawyer"?"law":t.cat==="patent"?"patent":t.cat==="civil"?"civil":"job");
+  const bank = isOverseas(S)?"eng":(isAcademic(S)?"chem":(t.cat==="pharma"?"pharma":t.cat==="pharmCorp"?"pharma":t.cat==="doctor"?"med":t.cat==="lawyer"?"law":t.cat==="patent"?"patent":t.cat==="civil"?"civil":"job"));
   startQuiz({title:t.ranks[S.rank+1]+" 승진 심사", bank:bank, count:3, pass:2,
     subtitle:"3문항 중 2문항 이상 맞히면 승진합니다.",
     onDone:(correct,total,passed)=>{
@@ -1043,13 +1122,13 @@ function ultimateReq(){
   const t=TRACKS[S.track];
   if(S.rank<t.ranks.length-1) return null;
   const base=ULTIMATE_REQ[t.cat]; if(!base) return null;
-  return Object.assign({age:63}, base);
+  return Object.assign({age:62}, base);
 }
 function tryUltimate(){
   const t=TRACKS[S.track]; const req=ultimateReq();
   if(!req) return;
-  if(!reqMet(req)){ toast("최고위 도전 조건이 부족합니다. 만 63세 이후, 높은 실적·평판이 필요합니다."); return; }
-  startQuiz({title:t.ultimate+" 도전", bank:isAcademic(S)?"chem":(t.cat==="pharmCorp"?"pharma":"job"), count:5, pass:4,
+  if(!reqMet(req)){ toast("최고위 도전 조건이 부족합니다. 만 62세 이후, 높은 실적·평판이 필요합니다."); return; }
+  startQuiz({title:t.ultimate+" 도전", bank:isOverseas(S)?"eng":(isAcademic(S)?"chem":(t.cat==="pharmCorp"?"pharma":"job")), count:5, pass:4,
     subtitle:"5문항 중 4문항 이상 맞히면 최고위 자리에 오릅니다.",
     onDone:(correct,total,passed)=>{
       if(passed){ S.ultimate=true; S.rep+=30; S.salaryMul*=1.4;
@@ -1061,40 +1140,31 @@ function tryUltimate(){
       return "아쉽게 실패했습니다. 스트레스 +14";
     }});
 }
-/* 노벨화학상 도전: 학계 루트 전용. 만 62세 이후, 논문 24편·연구 300·평판 300 충족 시
-   화학 퀴즈 7문항 전 문항 통과해야 확정. 실패 시 1년 쿨다운. */
+/* 노벨화학상 자동 수여: 학계 루트 전용. 만 50세 이후, 논문 36편·연구 480·평판 450을
+   모두 충족하면 도전 퀴즈 없이 자동으로 수상 확정 (현실처럼 요건 충족 시 수여). */
 function nobelReq(){
   if(S.phase!=="career"||!S.track||S.nobel) return null;
   if(!isAcademic(S)) return null;
-  return {age:62, papers:24, research:300, rep:300};
+  return {age:50, papers:36, research:480, rep:450};
 }
 function nobelReady(){
   const req=nobelReq();
-  return req && reqMet(req) && S.nobelCooldown<=0;
+  return req && reqMet(req);
 }
-function tryNobel(){
+function checkNobelAuto(){
+  if(S.nobel) return;
   const req=nobelReq();
-  if(!req) return;
-  if(S.nobelCooldown>0){ toast("노벨화학상 도전은 다음 해부터 다시 할 수 있습니다."); return; }
-  if(!reqMet(req)){ toast("노벨화학상 도전 조건이 부족합니다. 만 62세 이후, 논문 24편·연구 300·평판 300이 필요합니다."); return; }
-  startQuiz({title:"노벨화학상 도전", bank:"chem", count:7, pass:7,
-    subtitle:"7문항 전 문항을 맞히면 노벨화학상 수상자로 확정됩니다.",
-    onDone:(correct,total,passed)=>{
-      if(passed){ S.nobel=true; S.rep+=30;
-        addLog("노벨화학상 수상 확정! 세계가 당신의 연구를 인정했습니다.","gold"); render();
-        return "노벨화학상 수상 확정! 은퇴 시 최고 엔딩이 확정됩니다.";
-      }
-      S.stress+=14; S.nobelCooldown=1; clampStats();
-      addLog("노벨화학상 도전 실패. 내년에 다시 도전할 수 있습니다.","bad"); render(); checkBadEnd();
-      return "아쉽게 실패했습니다. 스트레스 +14";
-    }});
+  if(req && reqMet(req)){
+    S.nobel=true; S.rep+=30; clampStats();
+    addLog("노벨화학상 수상 확정! 세계가 당신의 연구를 인정했습니다. (논문 "+S.papers+"편 · 연구 "+S.research+" · 평판 "+Math.round(S.rep)+")","gold");
+  }
 }
 /* 교수 루트 임용지 전환 (국내 ↔ 해외) */
 function switchAcademic(){
   const target = S.track==="profDom" ? "profOver" : "profDom";
   const t=TRACKS[target];
   if(S.examCooldown>0){ toast("다음 턴부터 도전할 수 있습니다."); return; }
-  startQuiz({title:t.name+" 임용 심사", bank:"chem", count:4, pass:3,
+  startQuiz({title:t.name+" 임용 심사", bank:target==="profOver"?"eng":"chem", count:4, pass:3,
     subtitle:"4문항 중 3문항 이상 맞히면 임용지가 바뀝니다. 직급은 유지됩니다.",
     onDone:(correct,total,passed)=>{
       if(passed){ S.track=target; addLog("임용지 전환 성공: "+t.name+" · "+t.ranks[S.rank],"gold"); render();
@@ -1133,13 +1203,17 @@ function endTurn(){
     if(S.track==="unemployed") S.stress+=5;
     S.age+=1; S.yearsInTrack+=1;
   }
-  S.maxStam=Math.min(220,(S.maxStam||100)+(S.phase==="uni"?3:2)); // 시간이 지나면 체력도 조금씩 늘어남
+  if(S.phase==="career" && Math.floor(S.age)>=40){
+    S.maxStam=Math.max(70,(S.maxStam||100)-2); // 노화: 만 40세부터 매년 최대 체력 -2 (하한 70, 체력 단련 +5로 상쇄 가능)
+    lines.push("노화: 최대 체력 -2 (만 "+Math.floor(S.age)+"세)");
+  } else {
+    S.maxStam=Math.min(220,(S.maxStam||100)+(S.phase==="uni"?3:2)); // 시간이 지나면 체력도 조금씩 늘어남
+  }
   S.stamina=S.maxStam; S.actionsLeft=Math.min(5,3+Math.floor((S.maxStam-100)/40)); S.restUsed=false;
   S.stress=Math.max(0,S.stress-12);
   if(S.examCooldown>0) S.examCooldown-=1;
   if(S.promoCooldown>0) S.promoCooldown-=1;
   if(S.scoutCooldown>0) S.scoutCooldown-=1;
-  if(S.nobelCooldown>0) S.nobelCooldown-=1;
   clampStats(); checkAchievements();
   addLog("마감: "+lines.join(" · ")+" · 체력 회복, 스트레스 -12");
   render();
@@ -1161,23 +1235,24 @@ function scoutEligible(){
 function showScout(){
   S.scoutCooldown=5;
   const cat=TRACKS[S.track].cat;
+  const ov=isOverseas(S); // 해외 루트: 스카우트 제안을 영어로 표시
   const offers=[];
   if(["corp","public","pharmCorp"].includes(cat)){
     const others=["petro","semi","display","battery","public","pharmCorp"].filter(k=>k!==S.track);
-    offers.push({label:"경쟁사 스카우트 수락",fx:"진로 이동 · 연봉 배율 +25% · 평판 +10 · 스트레스 +10",
+    offers.push({label:ov?"Accept a rival company's offer":"경쟁사 스카우트 수락",fx:ov?"Change career · Salary x1.25 · Reputation +10 · Stress +10":"진로 이동 · 연봉 배율 +25% · 평판 +10 · 스트레스 +10",
       apply:()=>{ S.track=others[Math.floor(Math.random()*others.length)]; S.salaryMul+=0.25; S.rep+=10; S.stress+=10; }});
   }
   if(S.toeic>=850 && S.track!=="overseas"){
-    offers.push({label:"해외 기업 오퍼 수락",fx:"해외 취업·연구로 이동 · 연봉 배율 +30% · 스트레스 +12",
+    offers.push({label:ov?"Accept an overseas offer":"해외 기업 오퍼 수락",fx:ov?"Move to overseas work · Salary x1.3 · Stress +12":"해외 취업·연구로 이동 · 연봉 배율 +30% · 스트레스 +12",
       apply:()=>{ S.track="overseas"; S.salaryMul+=0.3; S.stress+=12; S.yearsInTrack=Math.max(0,S.yearsInTrack-2); }});
   }
-  offers.push({label:"헤드헌터 제안으로 협상만 한다",fx:"자금 +800만원 · 평판 +8",
+  offers.push({label:ov?"Negotiate only":"헤드헌터 제안으로 협상만 한다",fx:ov?"Funds +800 · Reputation +8":"자금 +800만원 · 평판 +8",
     apply:()=>{ S.money+=800; S.rep+=8; }});
-  offers.push({label:"거절하고 현재 자리에 남는다",fx:"평판 +6 · 스트레스 -8",
+  offers.push({label:ov?"Decline and stay":"거절하고 현재 자리에 남는다",fx:ov?"Reputation +6 · Stress -8":"평판 +6 · 스트레스 -8",
     apply:()=>{ S.rep+=6; S.stress=Math.max(0,S.stress-8); }});
-  showModal('<div class="text-[12px] font-bold text-amber-300">스카우트 제안</div>'+
-    '<h3 class="text-[20px] font-black mt-1">헤드헌터의 연락</h3>'+
-    '<p class="text-[14px] text-slate-300 leading-relaxed mt-2">평판과 네트워크를 보고 제안이 들어왔습니다. 수락하면 직급은 유지되지만 새 환경에 적응해야 합니다.</p>'+
+  showModal('<div class="text-[12px] font-bold text-amber-300">'+(ov?"Headhunter Offer":"스카우트 제안")+'</div>'+
+    '<h3 class="text-[20px] font-black mt-1">'+(ov?"A Call from a Headhunter":"헤드헌터의 연락")+'</h3>'+
+    '<p class="text-[14px] text-slate-300 leading-relaxed mt-2">'+(ov?"An offer came in based on your reputation and network. Accepting keeps your rank, but you will need to adapt to a new environment.":"평판과 네트워크를 보고 제안이 들어왔습니다. 수락하면 직급은 유지되지만 새 환경에 적응해야 합니다.")+'</p>'+
     '<div class="space-y-2 mt-4">'+offers.map((o,i)=>
       '<button class="opt-btn" onclick="pickScout('+i+')"><b>'+o.label+'</b><br><span class="text-[12px] text-slate-400">'+o.fx+'</span></button>').join("")+'</div>');
   window._scoutOffers=offers;
@@ -1188,6 +1263,9 @@ function pickScout(i){
   closeModal(); render(); checkBadEnd();
 }
 function showEvent(ev){
+  const ov = isOverseas(S) && ev.enTitle && ev.enChoices;
+  const disp = ov ? {title:ev.enTitle, text:ev.enText, choices:ev.choices.map((c,i)=>({label:ev.enChoices[i].label, fx:ev.enChoices[i].fx, apply:c.apply}))} : ev;
+  ev = disp;
   showModal('<div class="text-[12px] font-bold text-cyan-300">이벤트</div>'+
     '<h3 class="text-[20px] font-black mt-1">'+ev.title+'</h3>'+
     '<p class="text-[14px] text-slate-300 leading-relaxed mt-2">'+ev.text+'</p>'+
@@ -1212,7 +1290,7 @@ function checkBadEnd(){
 }
 function finalEndingKey(){
   const t=TRACKS[S.track], cat=t.cat;
-  if(S.nobel) return "nobel"; // 노벨은 도전 퀴즈를 통과해야만 확정됨 (자동 확정 아님)
+  if(S.nobel) return "nobel"; // 노벨은 요건 충족 시 자동 수여됨
   if(S.ultimate){
     return {corp:"ceo",public:"publicTop",overseas:"overseasTop",civil:"civilTop",pharma:"pharmaTop",
       doctor:"doctorTop",lawyer:"lawyerTop",patent:"patentTop",startup:"startupTop",pharmCorp:"pharmTop",
@@ -1258,6 +1336,7 @@ function endWith(key){
 
 /* ================= 렌더링 ================= */
 function render(){
+  checkNobelAuto(); // 요건 충족 시 노벨화학상 자동 수여
   const ph=phaseLabel();
   $("hudPhase").textContent=ph.main;
   $("hudSub").textContent=ph.sub;
@@ -1300,14 +1379,16 @@ function renderStory(){
   } else if(promoReq){
     const list=reqList(promoReq);
     goal='<div class="text-[12px] font-bold text-cyan-300">다음 승진: '+t.ranks[S.rank+1]+' 심사 조건</div>'+
+      '<p class="text-[12.5px] font-bold text-amber-300 mt-1">연봉 '+fmt(currentSalary())+'만원 → '+fmt(Math.round(SALARY[t.cat][S.rank+1]*S.salaryMul))+'만원</p>'+
       '<div class="flex flex-wrap gap-1.5 mt-2">'+list.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
-      (isAcademic(S)?'<p class="text-[12px] text-slate-400 mt-2">노벨화학상: 논문 24편·연구 300·평판 300 + 만 62세 이후 도전(퀴즈 7문항 전 문항).</p>':'');
+      (isAcademic(S)?'<p class="text-[12px] text-slate-400 mt-2">노벨화학상: 논문 36편·연구 480·평판 450 + 만 50세 이후 조건 충족 시 자동 수상.</p>':'');
     btns+='<button class="px-4 py-2.5 rounded-2xl font-black '+(promotionReady()?"bg-amber-600":"bg-slate-700")+'" onclick="tryPromotion()">승진 심사 신청</button>';
   } else if(ultReq){
     const list=reqList(ultReq);
     goal='<div class="text-[12px] font-bold text-amber-300">최고위 도전: '+t.ultimate+'</div>'+
+      '<p class="text-[12.5px] font-bold text-amber-300 mt-1">연봉 '+fmt(currentSalary())+'만원 → '+fmt(Math.round(currentSalary()*1.4))+'만원</p>'+
       '<div class="flex flex-wrap gap-1.5 mt-2">'+list.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
-      (isAcademic(S)?'<p class="text-[12px] text-slate-400 mt-2">노벨화학상: 논문 24편·연구 300·평판 300을 채우고 만 62세 이후 도전 퀴즈(7문항 전 문항)에 통과하면 확정됩니다.</p>':'');
+      (isAcademic(S)?'<p class="text-[12px] text-slate-400 mt-2">노벨화학상: 논문 36편·연구 480·평판 450을 채우면 만 50세 이후 자동으로 수상합니다.</p>':'');
     btns+='<button class="px-4 py-2.5 rounded-2xl font-black '+(reqMet(ultReq)?"bg-amber-600":"bg-slate-700")+'" onclick="tryUltimate()">최고위 도전</button>';
   } else if(S.ultimate){
     goal='<div class="text-[12px] font-bold text-amber-300">최고위 달성 완료</div><p class="text-[13.5px] text-slate-200 mt-1">만 65세 은퇴까지 자리를 지키면 최고 엔딩으로 마무리됩니다.</p>';
@@ -1316,8 +1397,8 @@ function renderStory(){
     btns+='<button class="px-4 py-2.5 rounded-2xl font-bold bg-cyan-800" onclick="switchAcademic()">'+
       (S.track==="profDom"?"해외대 임용 도전":"국내대 임용 도전")+'</button>';
   }
-  if(nobelReady()){
-    btns+='<button class="px-4 py-2.5 rounded-2xl font-black bg-amber-600" onclick="tryNobel()">노벨화학상 도전</button>';
+  if(S.nobel){
+    btns+='<span class="px-4 py-2.5 rounded-2xl font-black bg-amber-500 text-white">노벨화학상 수상 확정</span>';
   }
   $("goalBox").innerHTML=goal;
   $("storyBtns").innerHTML=btns;
@@ -1343,6 +1424,8 @@ function renderRoutes(){
       '<div class="flex items-start justify-between gap-2"><div class="font-black text-[15px]">'+t.name+'</div>'+
       '<span class="text-[11px] font-bold '+(cur?"text-amber-300":(av.ok?"text-emerald-300":"text-slate-500"))+'">'+(cur?"현재 진로":av.why)+'</span></div>'+
       '<p class="text-[12px] text-slate-400 leading-relaxed mt-1">'+t.desc+'</p>'+
+      '<div class="text-[12.5px] font-bold text-amber-300 mt-1.5">초봉 '+fmt(SALARY[t.cat][0])+'만원</div>'+
+      '<div class="text-[11.5px] text-slate-400 mt-0.5">연봉 '+SALARY[t.cat].map(fmt).join(' → ')+'만원</div>'+
       '<div class="text-[11.5px] text-slate-500 mt-1.5">'+t.ranks.join(" → ")+' → '+t.ultimate+'</div>'+
       '<div class="flex flex-wrap gap-1 mt-2">'+reqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
       '<button class="w-full mt-3 py-2.5 rounded-xl font-black text-[14px] '+(av.ok?"bg-cyan-700":"bg-slate-800 text-slate-400")+'" '+
@@ -1632,7 +1715,7 @@ showModal('<div class="text-center">'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+totalQ+'</div><div class="text-[11px] text-slate-400">퀴즈 문항</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+(Object.keys(TRACKS).length-1)+'</div><div class="text-[11px] text-slate-400">진로 루트</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+Object.keys(ENDINGS).length+'</div><div class="text-[11px] text-slate-400">엔딩</div></div></div>'+
-  '<p class="text-[12.5px] text-slate-400 leading-relaxed mt-3 text-left">한 턴 행동 3회 → 마감 정산. 대학은 학기당 2턴, 진로 확정 후에는 1턴이 1년입니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p>'+
+  '<p class="text-[12.5px] text-slate-400 leading-relaxed mt-3 text-left">한 턴 행동 3회(휴식 시 +1회) → 마감 정산. 대학은 학기당 2턴, 진로 확정 후에는 1턴이 1년입니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p>'+
   '<button class="w-full mt-5 py-4 rounded-2xl bg-cyan-700 font-black text-[17px]" onclick="closeModal()">입학하기</button></div>');
 }
 </script>
