@@ -59,3 +59,12 @@ const AD_CONFIG = {
 - 보상은 `AD_CONFIG.rewards`에서 금액·횟수·쿨다운을 바꿀 수 있고, 사용량은 `localStorage`(`chemCareerAds.v1`)에 날짜별로 남습니다.
 - GA4 이벤트: `ad_reward_click`, `ad_impression`, `ad_reward_granted`(`reward_type`, `env`, `ad_state=demo|live`).
 - 배포처에서 파일 수정 없이 ID만 주입하려면 `window.CHEM_AD_OVERRIDE = { adsenseClient: "...", adsenseSlots: { top: "...", bottom: "..." } }`를 먼저 선언하세요.
+
+## PWA · MS 스토어 출시 준비
+
+- `manifest.webmanifest` · `sw.js` · `icons/` · `privacy.html` — MS 스토어(PWA 게임) 등록용 자산. 라이브: https://mkkplus1-star.github.io/chem-career-game/
+- `index.html` 의 PWA 배선(manifest 링크·서비스 워커 등록)은 `ms-store/inject_pwa.py` 가 마커 블록으로 삽입한다. 게임 본문은 건드리지 않으며 여러 번 실행해도 안전하다.
+- 아이콘·스토어 로고 재생성: `python3 ms-store/make_icons.py` (원본 아트를 코드로 그린다)
+- 스토어 스크린샷(1920×1080) 재생성: `python3 ms-store/shots.py` → `screenshots/`
+- MSIX 패키지: `bash ms-store/make-msix.sh` (PWABuilder 생성 API, Product Identity 입력값은 `ms-store/product-identity.md`)
+- 제출 진행 상황: `ms-store/STATUS.md`
