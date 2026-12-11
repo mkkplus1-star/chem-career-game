@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "화학 전공 커리어 키우기",
+  "short_name": "화학 커리어",
+  "description": "화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 진로 시뮬레이션 게임. 일반화학·유기화학·물리화학·화공양론 퀴즈로 학점과 자격을 쌓습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080c15",
+  "theme_color": "#0a101d",
+  "categories": ["games", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/screenshot-01-main-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "메인 화면 — 학기 진행과 진로 루트"
+    },
+    {
+      "src": "./screenshots/screenshot-02-quiz-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "화학 퀴즈 — 일반·유기·물리화학·화공양론"
+    },
+    {
+      "src": "./screenshots/screenshot-03-career-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "진로 선택 — 취업·대학원·전문직·교수"
+    }
+  ],
+  "prefer_related_applications": false
+}

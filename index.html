@@ -93,6 +93,15 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
   details summary { cursor:pointer; min-height:36px; display:flex; align-items:center; font-weight:800; }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
+<!-- PWA-STORE-HEAD:BEGIN (ms-store/inject_pwa.py 자동 삽입. 손으로 고치지 말 것) -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="화학 커리어">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <!-- PWA-STORE-HEAD:END -->
 </head>
 <body>
 <div class="wrap max-w-2xl mx-auto px-3 sm:px-4">
@@ -1627,5 +1636,14 @@ showModal('<div class="text-center">'+
   '<button class="w-full mt-5 py-4 rounded-2xl bg-cyan-700 font-black text-[17px]" onclick="closeModal()">입학하기</button></div>');
 }
 </script>
+    <!-- PWA-STORE:BEGIN (MS 스토어 PWA — 서비스 워커 등록, 자동 삽입) -->
+    <script>
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js').catch(function () {});
+            });
+        }
+    </script>
+    <!-- PWA-STORE:END -->
 </body>
 </html>
