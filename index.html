@@ -1566,6 +1566,15 @@ async function claimAdReward(type){
 }
 if(typeof window !== "undefined"){ window.claimAdReward = claimAdReward; }
 
+/* 하단 안내 문구가 고정 행동바에 가리지 않도록 행동바 높이만큼 본문 여백을 맞춘다 (레이아웃만) */
+function fitBottomPad(){
+  const ab = document.querySelector("nav.actionbar");
+  if(!ab) return;
+  document.body.style.paddingBottom = Math.ceil(ab.getBoundingClientRect().height + 14) + "px";
+}
+window.addEventListener("resize", fitBottomPad);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitBottomPad(); });
+
 /* ================= 시작·재시작 ================= */
 function restartGame(){
   clearSave();
@@ -1594,6 +1603,7 @@ addLog("화학 전공 1학년 1학기가 시작됐습니다. 만 65세 은퇴까
 buildAdRewardBar();
 AdBridge.init();
 render();
+fitBottomPad();
 setInterval(function(){ if($("ad-reward-stamina")) updateAdBar(); }, 1000); // 쿨다운 남은 시간 표시
 if(_hadSave){
   const _s = loadSaveData().S;
