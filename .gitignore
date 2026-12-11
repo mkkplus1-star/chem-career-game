@@ -1,5 +1,8 @@
 .DS_Store
 evidence/
+ms-store/evidence/
+ms-store/package/
+ms-store/raw/
 livecheck.py
 preview_cta.py
 adcheck.py
