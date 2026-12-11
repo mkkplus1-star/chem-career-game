@@ -1224,12 +1224,15 @@ function showSpend(){
   const rows = SPEND_ITEMS.map(it=>{
     const done = owned(it.id);
     const afford = S.money>=it.cost;
-    const sub = (done?"구매 완료":(it.id==="invest"?"현재 투자금 "+fmt(S.invest||0)+"만원":""))+
-      (done?"":(afford?" · 보유 자금 "+fmt(S.money)+"만원":" · 자금 부족 (필요 "+fmt(it.cost)+"만원)"));
+    const state = [];
+    if (done) state.push("구매 완료");
+    if (it.id==="invest") state.push("현재 투자금 "+fmt(S.invest||0)+"만원");
+    if (!done) state.push(afford?"보유 자금 "+fmt(S.money)+"만원":"자금 부족 (필요 "+fmt(it.cost)+"만원)");
+    const sub = state.join(" · ");
     return '<button class="opt-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
       '<b>'+it.name+' · -'+fmt(it.cost)+'만원</b><br>'+
-      '<span class="text-[12px] text-slate-400">'+it.desc+'</span><br>'+
-      '<span class="text-[12px] text-amber-300 font-bold">'+it.fx+'</span>'+
+      '<span class="text-[12px] text-slate-400 leading-relaxed">'+it.desc+'</span><br>'+
+      '<span class="text-[12px] text-amber-300 font-bold">'+it.fx+'</span><br>'+
       '<span class="text-[12px] text-slate-500">'+sub+'</span></button>';
   }).join("");
   const sell = (S.invest>0)
