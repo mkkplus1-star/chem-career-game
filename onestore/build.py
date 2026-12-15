@@ -12,8 +12,11 @@
   3. 외부 광고(구글 애드센스) 로더·배너 렌더를 제거한다(원스토어는 인앱 광고만 허용).
   4. 원스토어 브리지(one-bridge.js) 태그를 넣고 PWA(매니페스트·서비스워커) 배선을 뺀다.
   5. canonical 을 실행 URL 로 바꾸고 assets/tailwind.js 를 함께 배치한다.
-- 전면광고: 게임 코드의 AdBridge.maybeInterstitial 이 5년마다 정산(endTurn) 시점에
-  초반 보호(만 24세 미만·세션 180초)·180초 쿨다운·하루 3회 제한 안에서만 호출한다.
+- 전면광고: 게임 본문 코드는 건드리지 않고, 이 빌드에서만 노출 시점을 후반부 나이
+  마일스톤(만 50세·62세 — 만 19세 시작 → 만 65세 은퇴의 67%·93%)으로 좁힌다.
+  게임 본문의 AdBridge.maybeInterstitial 은 정산(endTurn)마다 불리므로,
+  래퍼가 먼저 나이를 보고 후반부 두 번만 통과시킨다(쿨다운 180초·하루 3회·
+  세션 180초 보호·만 24세 미만 보호는 그대로 유지).
 - 실행 URL: https://mkkplus1-star.github.io/chem-career-game/onestore/
 """
 import os
@@ -31,6 +34,39 @@ FLAG = (
 BRIDGE = (
     "    <!-- 원스토어 Web 상품 전용 브리지 (원스토어 빌드에서만 로드) -->\n"
     '    <script type="module" src="./one-bridge.js"></script>\n'
+)
+
+# 전면광고 노출 시점 래퍼 — 웹판 원문(index.html)은 그대로 두고 원스토어 빌드에서만 덮어쓴다.
+# 2026-12-15 사용자 결정: 전면광고가 길고 닫기 불편해 초반에 뜨면 이탈이 크다 →
+#   초반·중반에는 절대 띄우지 않고 게임 후반부 두 번(만 50세·62세)만 요청한다.
+#   만 19세 시작 → 만 65세 은퇴 엔딩. 50세 = 67%, 62세 = 93%.
+#   게임 본문의 maybeInterstitial 은 '5년마다' 판정만 동기로 보고 나머지(쿨다운·하루 3회·
+#   세션 보호·모달 겹침·지면 ID)는 그대로 지킨다 — 래퍼는 그 동기 판정 구간에서만
+#   everyYears 를 1로 바꿔 '우리 마일스톤'이 시점을 정하게 한다(호출 뒤 즉시 복구).
+INT_OVERLAY = (
+    "    <!-- 원스토어 전면광고: 후반부 나이에서만 (빌드 전용 래퍼 · 게임 본문 무수정) -->\n"
+    "    <script>\n"
+    "      (function () {\n"
+    "        var AD = (typeof AdBridge !== 'undefined') ? AdBridge : null;\n"
+    "        if (!AD || typeof AD.maybeInterstitial !== 'function') return;\n"
+    "        AD.intMilestones = [50, 62];   // 만 19세 시작 → 만 65세 은퇴. 후반부 2회(67%·93%)\n"
+    "        var orig = AD.maybeInterstitial;\n"
+    "        AD.maybeInterstitial = function () {\n"
+    "          try {\n"
+    "            var list = AD.intMilestones || [];\n"
+    "            var age = Math.floor(S.age);\n"
+    "            if (list.indexOf(age) < 0) return Promise.resolve(false);\n"
+    "            var cfg = AD_CONFIG.interstitial || (AD_CONFIG.interstitial = {});\n"
+    "            var prev = cfg.everyYears;\n"
+    "            cfg.everyYears = 1;\n"
+    "            var p;\n"
+    "            try { p = orig.apply(AD, arguments); }\n"
+    "            finally { cfg.everyYears = prev; }\n"
+    "            return p;\n"
+    "          } catch (e) { return Promise.resolve(false); }\n"
+    "        };\n"
+    "      })();\n"
+    "    </script>\n"
 )
 
 # 웹 외부 광고 로더 — 이름만 남기고 본문을 비운다(호출부는 그대로 둔다).
@@ -137,12 +173,12 @@ for name, note in EXTERNAL_AD_FUNCS.items():
 html = cut_block(html, "<!-- PWA-STORE-HEAD:BEGIN", "<!-- PWA-STORE-HEAD:END", "PWA head")
 html = cut_block(html, "<!-- PWA-STORE:BEGIN", "<!-- PWA-STORE:END", "PWA script")
 
-# 5) 브리지 태그
+# 5) 브리지 태그 + 전면광고 후반부 래퍼
 if 'src="./one-bridge.js"' in html:
     sys.exit("one-bridge 태그가 이미 있습니다")
 if html.count("</body>") != 1:
     sys.exit("</body> 앵커를 찾지 못했습니다")
-html = html.replace("</body>", BRIDGE + "</body>", 1)
+html = html.replace("</body>", BRIDGE + INT_OVERLAY + "</body>", 1)
 
 # 6) canonical 은 실행 URL 로
 html = html.replace(
@@ -171,6 +207,8 @@ checks = [
     ("보상 수신 확인", "getRewardStatus" in html),
     ("배너·보상 숨김 정책", "function markLimited()" in html and "hideAllAdAreas" in html),
     ("전면광고 규칙", "maybeInterstitial" in html and "everyYears: 5" in html),
+    ("전면광고 후반부 래퍼", "AD.intMilestones = [50, 62];" in html and "AD.maybeInterstitial = function ()" in html),
+    ("전면광고 호출 지점(정산)", "AdBridge.maybeInterstitial()" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),
     ("광고 호스트 문자열 0", "googlesyndication" not in html and "daumcdn" not in html),
     ("PWA 배선 제거", "PWA-STORE" not in html and "manifest.webmanifest" not in html),

@@ -6,8 +6,8 @@
  3) 외부 광고(애드센스·애드핏) 네트워크 요청 0건, 콘솔 에러·pageerror 0건
  4) 게임 진행(행동 1회) 확인
  5) 가짜 브리지 보상 흐름 — 완시청 즉시 지급 · 중도 이탈 거부 · 지면 없으면 요청 안 함
- 6) 전면광고 규칙 — 초반 보호(만 24세 미만·세션 180초) · 5년 주기 · 180초 쿨다운 · 하루 3회 ·
-    지면/SDK 없으면 패스 · 웹 모드 미노출
+ 6) 전면광고 규칙 — 초반 보호(만 24세 미만·세션 180초) · 후반부 마일스톤(만 50·62세)만 호출 ·
+    180초 쿨다운 · 하루 3회 · 지면/SDK 없으면 패스 · 웹 모드 미노출
 사용: python3 onestore/check_build.py <URL> <출력PNG접두>
 """
 import asyncio
@@ -151,61 +151,78 @@ async def main():
       const real = window.__ONESTORE_ADS__;
       const realNow = Date.now;
       const calls = [];
+      let shift = 0;                       // 쿨다운을 건너뛰기 위한 테스트용 시간 이동
+      Date.now = () => realNow() + shift;
       const mk = (opt) => {
         opt = opt || {};
         return {
           placements: Object.assign({ stamina: 'TEST-REW', stress: 'TEST-REW', money: 'TEST-REW', interstitial: 'TEST-INT' }, opt.placements || {}),
           isSupported: () => opt.supported === false ? false : true,
           showRewarded: async () => ({ status: 'rewarded' }),
-          showInterstitial: (o) => { calls.push(o); return Promise.resolve({ status: 'shown' }); },
+          showInterstitial: (o) => { calls.push({ age: Math.floor(S.age), placementId: o && o.placementId }); return Promise.resolve({ status: 'shown' }); },
           getRewardStatus: async () => ({ status: 'pending' })
         };
       };
       const resetUsage = () => { adUsage = { date: adToday(), counts: { stamina:0, stress:0, money:0 }, lastAt: { stamina:0, stress:0, money:0 }, interstitial: { count:0, lastAt:0, lastAge:0 } }; };
       const adToday = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-      const saveState = { age: S.age, gameOver: S.gameOver, modal: document.getElementById('modalRoot').innerHTML };
+      const saved = { age: S.age, gameOver: S.gameOver, modal: document.getElementById('modalRoot').innerHTML,
+                      milestones: (AdBridge.intMilestones || []).slice(), everyYears: AD_CONFIG.interstitial.everyYears };
       const out = { phase: {} };
       try {
         document.getElementById('modalRoot').innerHTML = '';
         S.gameOver = false;
-        // A) 세션 180초 보호: 세션 시작 직후에는 5배수 나이여도 호출 없음
-        S.age = 25; resetUsage();
         window.__ONESTORE_ADS__ = mk();
+        // A) 세션 180초 보호 — 세션 시작 직후에는 후반부 나이여도 호출 없음
+        S.age = 50; resetUsage();
         out.phase.sessionProtected = await AdBridge.maybeInterstitial();
         out.phase.afterSession = calls.length;
-        // 세션 보호 통과를 위해 Date.now 를 200초 앞으로 (테스트에서만)
-        Date.now = () => realNow() + 200000;
+        shift = 200000;   // 세션 보호 통과(테스트에서만)
         // B) 만 24세 미만 보호
         S.age = 20; resetUsage();
         out.phase.ageProtected = await AdBridge.maybeInterstitial();
-        // C) 5배수 아님
-        S.age = 27; resetUsage();
-        out.phase.notFive = await AdBridge.maybeInterstitial();
-        // D) 만 25세 정산 — 1회 호출
+        // C) 마일스톤 아닌 나이(전반·중반)는 부르지 않는다
         S.age = 25; resetUsage();
         out.phase.age25 = await AdBridge.maybeInterstitial();
-        out.phase.after25 = calls.length;
-        out.phase.first = calls[0] ? { placementId: calls[0].placementId } : null;
+        S.age = 45; resetUsage();
+        out.phase.age45 = await AdBridge.maybeInterstitial();
+        S.age = 55; resetUsage();
+        out.phase.age55 = await AdBridge.maybeInterstitial();
+        out.phase.afterNotMilestone = calls.length;
+        // D) 전체 나이 스윗 — 만 19~64세 중 50·62세에서만 호출된다
+        const hits = [];
+        for (let a = 19; a <= 64; a++) {
+          S.age = a; resetUsage(); shift += 200000;
+          const n = calls.length;
+          await AdBridge.maybeInterstitial();
+          if (calls.length === n + 1) hits.push(a);
+        }
+        out.phase.hits = hits;
+        out.phase.total = hits.length;
+        out.phase.earlyCalls = hits.filter(a => a < 50).length;
+        out.phase.midCalls = hits.filter(a => a > 50 && a !== 62).length;
+        out.phase.first = calls[0] || null;
         // E) 같은 나이 중복 방지
+        S.age = 62; adUsage.interstitial = { count: 1, lastAt: Date.now() - 200000, lastAge: 62 };
         out.phase.sameAge = await AdBridge.maybeInterstitial();
-        out.phase.afterSameAge = calls.length;
-        // F) 180초 쿨다운 — 179초면 차단, 181초면 노출
-        S.age = 30; adUsage.interstitial = { count: 1, lastAt: Date.now() - 179000, lastAge: 25 };
+        // F) 180초 쿨다운 — 179초는 막히고 181초에 풀린다
+        S.age = 62; adUsage.interstitial = { count: 1, lastAt: Date.now() - 179000, lastAge: 50 };
+        const b1 = calls.length;
         out.phase.cooldownBlocked = await AdBridge.maybeInterstitial();
-        adUsage.interstitial = { count: 1, lastAt: Date.now() - 181000, lastAge: 25 };
-        out.phase.afterCooldown = calls.length;
-        out.phase.age30 = await AdBridge.maybeInterstitial();
-        out.phase.after30 = calls.length;
-        // G) 하루 3회 상한 — 2회 상태에서 3번째 허용, count 3 에서 4번째 차단
-        S.age = 35; adUsage.interstitial = { count: 2, lastAt: Date.now() - 200000, lastAge: 30 };
+        out.phase.afterCooldown = calls.length - b1;
+        adUsage.interstitial = { count: 1, lastAt: Date.now() - 181000, lastAge: 50 };
+        out.phase.age62 = await AdBridge.maybeInterstitial();
+        out.phase.after62 = calls.length - b1;
+        // G) 하루 3회 상한 — 3번째는 허용, 4번째는 차단 (테스트용 나이 추가)
+        AdBridge.intMilestones.push(63, 64);
+        S.age = 63; adUsage.interstitial = { count: 2, lastAt: Date.now() - 200000, lastAge: 62 };
+        const b2 = calls.length;
         out.phase.thirdOk = await AdBridge.maybeInterstitial();
-        out.phase.afterThird = calls.length;
-        S.age = 40; adUsage.interstitial = { count: 3, lastAt: Date.now() - 200000, lastAge: 35 };
+        S.age = 64; adUsage.interstitial = { count: 3, lastAt: Date.now() - 200000, lastAge: 63 };
         out.phase.capped = await AdBridge.maybeInterstitial();
-        out.phase.afterCap = calls.length;
+        out.phase.afterCap = calls.length - b2;
         // H) 지면 없음 / SDK 미지원 / 이벤트 모달 열림 → 호출 없음
-        S.age = 45;
-        adUsage.interstitial = { count: 0, lastAt: 0, lastAge: 0 };
+        const b3 = calls.length;
+        S.age = 50; resetUsage();
         window.__ONESTORE_ADS__ = mk({ placements: { interstitial: '' } });
         out.phase.noPlacement = await AdBridge.maybeInterstitial();
         window.__ONESTORE_ADS__ = mk({ supported: false });
@@ -214,16 +231,18 @@ async def main():
         document.getElementById('modalRoot').innerHTML = '<div class="modal-bg">이벤트</div>';
         out.phase.modalOpen = await AdBridge.maybeInterstitial();
         document.getElementById('modalRoot').innerHTML = '';
-        out.phase.afterGuards = calls.length;
+        out.phase.afterGuards = calls.length - b3;
         // I) 웹 모드에서는 호출하지 않는다
         const mode = AD_CONFIG.mode;
-        AD_CONFIG.mode = 'web'; adUsage.interstitial = { count: 0, lastAt: 0, lastAge: 0 };
+        AD_CONFIG.mode = 'web'; resetUsage();
         out.phase.webMode = await AdBridge.maybeInterstitial();
         AD_CONFIG.mode = mode;
+        out.phase.everyYears = AD_CONFIG.interstitial.everyYears;
       } catch (e) { out.error = String(e); }
       Date.now = realNow;
-      S.age = saveState.age; S.gameOver = saveState.gameOver;
-      document.getElementById('modalRoot').innerHTML = saveState.modal;
+      S.age = saved.age; S.gameOver = saved.gameOver;
+      document.getElementById('modalRoot').innerHTML = saved.modal;
+      AdBridge.intMilestones = saved.milestones; AD_CONFIG.interstitial.everyYears = saved.everyYears;
       window.__ONESTORE_ADS__ = real;
       out.calls = calls.length;
       return out;
@@ -307,15 +326,25 @@ async def main():
         ("가짜 브리지: 지면 없으면 요청 안 함", (flow.get("noPlacement") or {}).get("reason") == "no-placement", flow.get("noPlacement")),
         ("전면: 세션 180초 보호", ph.get("sessionProtected") is False and ph.get("afterSession") == 0, {"r": ph.get("sessionProtected"), "n": ph.get("afterSession")}),
         ("전면: 만 24세 미만 보호", ph.get("ageProtected") is False),
-        ("전면: 5년 주기 아님(27세) 미호출", ph.get("notFive") is False),
-        ("전면: 만 25세 정산 1회 호출", ph.get("age25") is True and ph.get("after25") == 1, {"r": ph.get("age25"), "n": ph.get("after25")}),
-        ("전면: 같은 나이 중복 방지", ph.get("sameAge") is False and ph.get("afterSameAge") == 1),
-        ("전면: 180초 쿨다운 차단(179초)", ph.get("cooldownBlocked") is False and ph.get("afterCooldown") == 1),
-        ("전면: 쿨다운 경과 후 만 30세 노출", ph.get("age30") is True and ph.get("after30") == 2, {"r": ph.get("age30"), "n": ph.get("after30")}),
-        ("전면: 하루 3회 상한(3번째 허용·4번째 차단)", ph.get("thirdOk") is True and ph.get("afterThird") == 3 and ph.get("capped") is False and ph.get("afterCap") == 3,
-         {"thirdOk": ph.get("thirdOk"), "n": ph.get("afterThird"), "capped": ph.get("capped"), "n4": ph.get("afterCap")}),
-        ("전면: 지면 없음/SDK 미지원/모달 열림 → 미호출", ph.get("noPlacement") is False and ph.get("unsupported") is False and ph.get("modalOpen") is False and ph.get("afterGuards") == 3),
+        ("전면: 초반·중반 나이(25·45·55세) 미호출", ph.get("age25") is False and ph.get("age45") is False
+         and ph.get("age55") is False and ph.get("afterNotMilestone") == 0,
+         {"25": ph.get("age25"), "45": ph.get("age45"), "55": ph.get("age55"), "calls": ph.get("afterNotMilestone")}),
+        ("전면: 만 19~64세 스윗 — 호출은 50·62세 2회뿐", ph.get("hits") == [50, 62] and ph.get("total") == 2,
+         {"hits": ph.get("hits"), "n": ph.get("total")}),
+        ("전면: 지면 ID = TEST-INT", (ph.get("first") or {}).get("placementId") == "TEST-INT", ph.get("first")),
+        ("전면: 같은 나이 중복 방지", ph.get("sameAge") is False),
+        ("전면: 180초 쿨다운 차단(179초)", ph.get("cooldownBlocked") is False and ph.get("afterCooldown") == 0,
+         {"r": ph.get("cooldownBlocked"), "n": ph.get("afterCooldown")}),
+        ("전면: 쿨다운 경과 후 만 62세 노출", ph.get("age62") is True and ph.get("after62") == 1,
+         {"r": ph.get("age62"), "n": ph.get("after62")}),
+        ("전면: 하루 3회 상한(3번째 허용·4번째 차단)", ph.get("thirdOk") is True and ph.get("capped") is False
+         and ph.get("afterCap") == 1,
+         {"thirdOk": ph.get("thirdOk"), "capped": ph.get("capped"), "n": ph.get("afterCap")}),
+        ("전면: 지면 없음/SDK 미지원/모달 열림 → 미호출", ph.get("noPlacement") is False and ph.get("unsupported") is False
+         and ph.get("modalOpen") is False and ph.get("afterGuards") == 0,
+         {"noPlacement": ph.get("noPlacement"), "unsupported": ph.get("unsupported"), "modal": ph.get("modalOpen"), "n": ph.get("afterGuards")}),
         ("전면: 웹 모드 미노출", ph.get("webMode") is False),
+        ("전면: 래퍼가 게임 본문 5년 주기를 되돌린다", ph.get("everyYears") == 5, ph.get("everyYears")),
         ("지면 발급 시 리워드 버튼 3종 표시", (ui or {}).get("barVisible") is True and len((ui or {}).get("buttons") or []) == 3, ui),
     ]
     for c in checks:

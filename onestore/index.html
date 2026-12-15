@@ -2947,5 +2947,28 @@ showModal('<div class="text-center">'+
 </script>
     <!-- 원스토어 Web 상품 전용 브리지 (원스토어 빌드에서만 로드) -->
     <script type="module" src="./one-bridge.js"></script>
+    <!-- 원스토어 전면광고: 후반부 나이에서만 (빌드 전용 래퍼 · 게임 본문 무수정) -->
+    <script>
+      (function () {
+        var AD = (typeof AdBridge !== 'undefined') ? AdBridge : null;
+        if (!AD || typeof AD.maybeInterstitial !== 'function') return;
+        AD.intMilestones = [50, 62];   // 만 19세 시작 → 만 65세 은퇴. 후반부 2회(67%·93%)
+        var orig = AD.maybeInterstitial;
+        AD.maybeInterstitial = function () {
+          try {
+            var list = AD.intMilestones || [];
+            var age = Math.floor(S.age);
+            if (list.indexOf(age) < 0) return Promise.resolve(false);
+            var cfg = AD_CONFIG.interstitial || (AD_CONFIG.interstitial = {});
+            var prev = cfg.everyYears;
+            cfg.everyYears = 1;
+            var p;
+            try { p = orig.apply(AD, arguments); }
+            finally { cfg.everyYears = prev; }
+            return p;
+          } catch (e) { return Promise.resolve(false); }
+        };
+      })();
+    </script>
 </body>
 </html>
