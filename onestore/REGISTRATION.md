@@ -1,6 +1,6 @@
 # 《화학 전공 인생 시뮬레이션》 원스토어(ONE store) Web 상품 등록 — 진행 현황
 
-최종 갱신 2026-12-15 09:50 (KST) · 담당: 핸드오프 `🇰🇷-화학-전공-인생-시뮬레이션-원스토어-등록`(등록) → `🚀-화학-전공-인생-시뮬레이션-원스토어-출시-광고신청`(검증·출시·광고 지면)
+최종 갱신 2026-12-15 오전 (KST) · 담당: 핸드오프 `📱-원스토어-4종-전면광고-후반부-전용-조정`(전면광고 후반부 만 50·62세) · 그 전 `🇰🇷-화학-전공-인생-시뮬레이션-원스토어-등록`(등록) → `🚀-화학-전공-인생-시뮬레이션-원스토어-출시-광고신청`(검증·출시·광고 지면)
 
 ## 1. 결과 요약
 
@@ -61,9 +61,12 @@
 ## 5. 배포 페이지 (`work/chem-career-game/onestore/`)
 
 - `index.html` — 웹판(`../index.html`)에서 `build.py`가 생성(커밋 산출물). 게임 로직·문항·밸런스 동일.
-- `build.py` 변환: ① `window.__ONESTORE_BUILD__ = true` ② `AD_CONFIG.mode='onestore'`(+지면 자리 빈 값) ③ `loadAdSense`·`renderBanner` 본문 제거 ④ 상·하단 배너 자리 숨김 ⑤ 지면 없으면 `markLimited()`(보상 버튼 숨김·안내, 광고 없는 보상 지급 금지) ⑥ PWA 배선 제거·canonical `/onestore/`·`one-bridge.js` 모듈 태그 삽입.
+- `build.py` 변환: ① `window.__ONESTORE_BUILD__ = true` ② `AD_CONFIG.mode='onestore'`(+지면 자리 빈 값) ③ `loadAdSense`·`renderBanner` 본문 제거 ④ 상·하단 배너 자리 숨김 ⑤ 지면 없으면 `markLimited()`(보상 버튼 숨김·안내, 광고 없는 보상 지급 금지) ⑥ PWA 배선 제거·canonical `/onestore/`·`one-bridge.js` 모듈 태그 삽입 ⑦ **전면광고 후반부 래퍼(`INT_OVERLAY`) 삽입**.
+- **전면광고 노출 규칙(2026-12-15 조정, 사용자 지시)** — 게임 본문은 건드리지 않고, `build.py`가 빌드 말미에 넣는 래퍼가 `AdBridge.maybeInterstitial`을 감싼다. 호출 지점은 게임 본문 `endTurn()`(정산) 끝이며, 래퍼가 **만 50세·62세 정산에서만** 통과시킨다(만 19세 시작 → 만 65세 은퇴의 67%·93%). 게임 본문의 `everyYears: 5`(만 25·30·…·60세) 판정은 래퍼가 통과시킨 호출에서만 동기 구간에 `1`로 바뀠다가 즉시 복구된다(본문 값 불변). 가드 유지: 세션 **180초** 보호 · 만 24세 미만 보호 · **180초** 쿨다운 · 하루 **3회** · 같은 나이 중복 방지 · 이벤트 모달 열림 시 패스 · 지면 ID 없으면 미호출. 마일스톤 목록은 `AdBridge.intMilestones = [50, 62]`.
+- **전면은 지면 ID가 발급되어야 실제로 뜼다** — `PLACEMENTS.interstitial`이 빈 값인 지금은 래퍼·가드까지 모두 통과해도 `showInterstitial`을 부르지 않는다(검증에서 확인).
 - `one-bridge.js` — 원스토어 H5 SDK v1.2.0 로드·초기화(`createSDK → initializeAsync → setLoadingProgress(100) → startGameAsync`), pause/resume/exit 저장 훅, `onBackPressed`, `window.__ONESTORE_ADS__` 노출. **`PLACEMENTS`(stamina/stress/money/interstitial)가 지면 ID 자리 — 발급 후 채우고 재빌드·푸시하면 된다.**
-- `check_build.py` — 로컬/라이브 검증(위 32항목). `python3 onestore/check_build.py <URL> <출력접두>`.
+- `check_build.py` — 로컬/라이브 검증(2026-12-15 전면 후반부 조정 후 **34/34**). `python3 onestore/check_build.py <URL> <출력접두>`.
+  - 전면(신규): 세션 180초 보호 · 만 24세 미만 보호 · 초반·중반 나이(25·45·55세) 미호출 · **만 19~64세 전체 스윗 → 호출 `[50, 62]` 딱 2회** · 같은 나이 중복 차단 · 179초 쿨다운 차단 · 181초 후 만 62세 노출 · 하루 3회 상한 · 지면 없음/SDK 미지원/모달 열림 미호출 · 웹 모드 미노출 · 래퍼가 본문 `everyYears`를 5로 되돌리는지.
 - `shoot.py` — 스토어 스크린샷(430×764 → 720×1280). `python3 onestore/shoot.py`.
 - 재생성: `python3 onestore/build.py` → `python3 onestore/check_build.py` → `git push`.
 
@@ -86,7 +89,7 @@
 
 1. **인앱 광고 지면 ID 발급 대기** — `발급 처리중`(신청 2026-12-15 09:41, 영업일 평균 1일). 발급되면 `onestore/one-bridge.js` `PLACEMENTS`에 `stamina`·`stress`·`money` = **리워드 ID**, `interstitial` = **전면 ID**를 넣고 `python3 onestore/build.py` → `python3 onestore/check_build.py` → 커밋·푸시. 실행 URL이 그대로라 재검증은 필요 없다. 지면 발급 전에는 보상 버튼이 숨고 전면광고가 나가지 않는 안전 상태.
 2. **폰에서 1회 확인** — 실제 광고 노출·보상 수신은 원스토어 앱 웹뷰 안에서만 일어난다(웹 스토어에는 Web 상품 상세페이지가 생기지 않음 — `m.onestore.co.kr`에서 확인 불가, 기존 3종과 동일). 지면 ID 반영 후 보상 버튼 3종(체력 +25·스트레스 −15·연구·생활비 +150만원)이 노출되는지 함께 확인.
-3. **전면광고 호출 지점** — 브리지 `showInterstitial`은 배선돼 있으나 게임 코드에 호출 지점이 없다(하루 3회·180초·만 25세 이상 조건은 검증 스크립트에 구현됨). 넣을 구간(예: 하루 마감·학기 종료)은 사용자 지정 필요.
+3. **전면광고 호출 지점** — ~~게임 코드에 호출 지점이 없다~~ **(2026-12-15 정정)** 게임 본문 `endTurn()`에 `AdBridge.maybeInterstitial()`이 이미 연결돼 있다(기존 5년 주기 = 만 25·30·…·60세, 회당 최대 9회). 이제 빌드 래퍼가 **만 50·62세 두 번**으로 좁혔다 — 게임 본문 추가 수정은 필요 없다. 실제 노출은 지면 ID 발급 후.
 
 ## 8. 재현용 계정·콘솔 메모
 
