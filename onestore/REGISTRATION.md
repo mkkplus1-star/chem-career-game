@@ -16,7 +16,7 @@
 | 연령등급 | **인증 완료** — MS 스토어 IARC Global Rating ID `d4c50c7c-7700-8ddd-85d0-3fd77c8d8ac0` (2026-12-11 자) → **GRAC 전체이용가** (ESRB E, IARC 3+, ClassInd L, DJSC 전체이용가) |
 | 검증 | **승인 (2026-12-15 09:44:20)** — 요청 09:44:14, 배포옵션 **`직접 적용`**. 공식 메일 `[ONEconsole] 앱 검증결과 안내` |
 | 판매 상태 | **판매중 (2026-12-15 09:46:29)** — 배포관리에서 `판매대기 → 판매중`. 국가/지역 대한민국. 상품현황 목록 `검증완료 · 판매중 · 2026.12.15` |
-| 인앱 광고 지면 | **신청 완료 · `발급 처리중`** — 전면광고·리워드 비디오 광고 ID 발급 요청(09:41), 평균 영업일 1일. 지면 ID 미발급이라 `one-bridge.js` PLACEMENTS는 빈 값 → 보상 버튼 숨김·전면 미호출의 안전 상태 |
+| 인앱 광고 지면 | **발급·반영 완료 (2026-12-16 12:07)** — 전면광고 `x96M2-XCVN-6FSJ-EWLW` · 리워드 비디오 광고 `xHWMG-V7NM-WE4T-8CRG`. `one-bridge.js` PLACEMENTS 반영(`stamina`·`stress`·`money` = 리워드, `interstitial` = 전면) → 보상 버튼 3종 노출·전면광고 호출 가능 상태 (커밋 `b7b23f0`) |
 
 상태 흐름: `등록중` → (검증요청) `검증중` → `판매대기` → (상태 버튼) `판매중`.
 
@@ -31,6 +31,19 @@
 5. **공개 상세페이지 확인** — `https://m.onestore.co.kr/v2/ko-kr/app/0001015064` 는 "판매가 중지되었거나 이용할 수 없는 상품입니다" — Web 상품은 모바일 스토어 상세페이지가 생성되지 않는다(기존 3종과 동일). 실제 노출은 원스토어 앱의 웹게임 목록·검색에서 확인.
 
 증빙: `evidence/onestore-chem-selling-adstatus-2026-12-15.png`(판매중 배지 + 전면·리워드 `발급 처리중`), `onestore-chem-basicinfo-selling-2026-12-15.png`(PID·판매중·실행 URL·세로·광고 예), `onestore-chem-status-history-2026-12-15.png`, `onestore-chem-product-list-selling-2026-12-15.png`(상품현황 4종 전부 판매중), `onestore-chem-adplacement-requested-2026-12-15.png`.
+
+## 2-1. 2026-12-16 12:07 — 지면 ID 발급 확인 · 게임 반영
+
+1. **로그인** — vault `dev.onestore.net`(`mkkplus1@naver.com`) + Gmail 2단계 인증번호(12:07 수신, 메시지 `1a27cd1c4255a196`).
+2. **지면 상태** — `수익화 > 인앱 광고`에서 두 지면 모두 `발급 처리중`이 아닌 **상용 ID 표시**:
+   - 전면광고 **`x96M2-XCVN-6FSJ-EWLW`**
+   - 리워드 비디오 광고 **`xHWMG-V7NM-WE4T-8CRG`** (콜백 서버 URL·API Key 는 SSV용 미입력 상태 그대로 둠 — 이번 작업 범위 아님)
+3. **반영** — `onestore/one-bridge.js` PLACEMENTS 4칸 채움(빌드 산출물 `AD_CONFIG.onestore.placements` 는 빈 값 유지 — 게임이 브리지 값을 우선). 커밋 `b7b23f0` → `git push`(65e4c15..b7b23f0).
+4. **모듈 브리지 로드 대기(빌드 전용 패치)** — `one-bridge.js`는 `type="module"`이라 `AdBridge.init()` 뒤에 실행되고, `init()`이 그 시점에 지면 ID가 없다고 `markLimited()`를 불러 **ID가 발급돼도 보상 버튼 3종이 영구히 숨는** 문제가 검증에서 드러났다(첫 실행 31/36). `build.py`가 원스토어 빌드에서만 `waitForPlacements(20)`(0.25초×20 = 5초)로 바꿔 넣도록 했다 — **웹판 `../index.html`·게임 본문은 무수정**.
+5. **검증 36/36** (`python3 onestore/check_build.py`) — 로컬 `127.0.0.1:8768`·라이브 `https://mkkplus1-star.github.io/chem-career-game/onestore/` 모두 통과. 지면 4종 주입·`one-bridge.js` 파일 값 일치·리워드 버튼 3종 노출·보상 바 표시·`markLimited` 해제·배지 `원스토어 · 리워드 광고`·대기 안내 없음 + 기존 광고/전면 규칙 항목 전부.
+6. **라이브 서빙 확인** — `.../onestore/one-bridge.js` 그대로 실행 URL에서 새 ID 4칸 서빙(재검증 요청 불필요 — 실행 URL·상품 정보 변경 없음).
+
+증빙: `evidence/onestore-chem-adstatus-2026-12-16.png`(두 지면 상용 ID), `evidence/live-*.png`(라이브 검증 스크린샷), `evidence/check-local.json`.
 
 ## 3. 등록 작업 기록 (2026-12-15 08:26~08:55)
 
@@ -65,7 +78,8 @@
 - **전면광고 노출 규칙(2026-12-15 조정, 사용자 지시)** — 게임 본문은 건드리지 않고, `build.py`가 빌드 말미에 넣는 래퍼가 `AdBridge.maybeInterstitial`을 감싼다. 호출 지점은 게임 본문 `endTurn()`(정산) 끝이며, 래퍼가 **만 50세·62세 정산에서만** 통과시킨다(만 19세 시작 → 만 65세 은퇴의 67%·93%). 게임 본문의 `everyYears: 5`(만 25·30·…·60세) 판정은 래퍼가 통과시킨 호출에서만 동기 구간에 `1`로 바뀠다가 즉시 복구된다(본문 값 불변). 가드 유지: 세션 **180초** 보호 · 만 24세 미만 보호 · **180초** 쿨다운 · 하루 **3회** · 같은 나이 중복 방지 · 이벤트 모달 열림 시 패스 · 지면 ID 없으면 미호출. 마일스톤 목록은 `AdBridge.intMilestones = [50, 62]`.
 - **전면은 지면 ID가 발급되어야 실제로 뜼다** — `PLACEMENTS.interstitial`이 빈 값인 지금은 래퍼·가드까지 모두 통과해도 `showInterstitial`을 부르지 않는다(검증에서 확인).
 - `one-bridge.js` — 원스토어 H5 SDK v1.2.0 로드·초기화(`createSDK → initializeAsync → setLoadingProgress(100) → startGameAsync`), pause/resume/exit 저장 훅, `onBackPressed`, `window.__ONESTORE_ADS__` 노출. **`PLACEMENTS`(stamina/stress/money/interstitial)가 지면 ID 자리 — 발급 후 채우고 재빌드·푸시하면 된다.**
-- `check_build.py` — 로컬/라이브 검증(2026-12-15 전면 후반부 조정 후 **34/34**). `python3 onestore/check_build.py <URL> <출력접두>`.
+- `check_build.py` — 로컬/라이브 검증(2026-12-16 지면 ID 반영 후 **36/36**). `python3 onestore/check_build.py <URL> <출력접두>`.
+  - 지면(신규): 지면 ID 4종 발급·주입 · `one-bridge.js` 파일 값 = 페이지 주입값 · 리워드 3버튼 노출 · 보상 바 표시 · `markLimited` 해제 · 배지 `원스토어 · 리워드 광고` · 대기 안내 문구 없음.
   - 전면(신규): 세션 180초 보호 · 만 24세 미만 보호 · 초반·중반 나이(25·45·55세) 미호출 · **만 19~64세 전체 스윗 → 호출 `[50, 62]` 딱 2회** · 같은 나이 중복 차단 · 179초 쿨다운 차단 · 181초 후 만 62세 노출 · 하루 3회 상한 · 지면 없음/SDK 미지원/모달 열림 미호출 · 웹 모드 미노출 · 래퍼가 본문 `everyYears`를 5로 되돌리는지.
 - `shoot.py` — 스토어 스크린샷(430×764 → 720×1280). `python3 onestore/shoot.py`.
 - 재생성: `python3 onestore/build.py` → `python3 onestore/check_build.py` → `git push`.
@@ -87,8 +101,8 @@
 
 ## 7. 남은 일
 
-1. **인앱 광고 지면 ID 발급 대기** — `발급 처리중`(신청 2026-12-15 09:41, 영업일 평균 1일). 발급되면 `onestore/one-bridge.js` `PLACEMENTS`에 `stamina`·`stress`·`money` = **리워드 ID**, `interstitial` = **전면 ID**를 넣고 `python3 onestore/build.py` → `python3 onestore/check_build.py` → 커밋·푸시. 실행 URL이 그대로라 재검증은 필요 없다. 지면 발급 전에는 보상 버튼이 숨고 전면광고가 나가지 않는 안전 상태.
-2. **폰에서 1회 확인** — 실제 광고 노출·보상 수신은 원스토어 앱 웹뷰 안에서만 일어난다(웹 스토어에는 Web 상품 상세페이지가 생기지 않음 — `m.onestore.co.kr`에서 확인 불가, 기존 3종과 동일). 지면 ID 반영 후 보상 버튼 3종(체력 +25·스트레스 −15·연구·생활비 +150만원)이 노출되는지 함께 확인.
+1. ~~**인앱 광고 지면 ID 발급 대기**~~ → **완료(2026-12-16)**. 지면 ID 반영·재빌드·검증(36/36)·푸시까지 끝났다(위 2-1절). 이제 게임 쪽에서 할 일은 없다.
+2. **폰에서 1회 확인(사용자)** — 실제 광고 노출·보상 수신은 원스토어 앱 웹뷰 안에서만 일어난다(웹 스토어에는 Web 상품 상세페이지가 생기지 않음 — `m.onestore.co.kr`에서 확인 불가, 기존 3종과 동일). 지면 ID 반영 후 보상 버튼 3종(체력 +25·스트레스 −15·연구·생활비 +150만원)이 노출되는지 함께 확인.
 3. **전면광고 호출 지점** — ~~게임 코드에 호출 지점이 없다~~ **(2026-12-15 정정)** 게임 본문 `endTurn()`에 `AdBridge.maybeInterstitial()`이 이미 연결돼 있다(기존 5년 주기 = 만 25·30·…·60세, 회당 최대 9회). 이제 빌드 래퍼가 **만 50·62세 두 번**으로 좁혔다 — 게임 본문 추가 수정은 필요 없다. 실제 노출은 지면 ID 발급 후.
 
 ## 8. 재현용 계정·콘솔 메모
