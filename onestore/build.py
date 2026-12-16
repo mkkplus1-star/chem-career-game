@@ -7,8 +7,8 @@
   1. window.__ONESTORE_BUILD__ = true 를 head 초입에 넣어 광고 어댑터가 원스토어 분기를 타게 한다.
   2. AD_CONFIG.mode 를 'onestore' 로 고정한다(웹 외부 광고 분기 진입 차단).
      지면 ID 자리는 AD_CONFIG.onestore.placements 와 one-bridge.js PLACEMENTS 에 있으며,
-     발급 전에는 빈 값이다 — 비어 있으면 게임이 배너 자리와 보상 버튼을 숨기고
-     광고 없는 보상을 지급하지 않는다(AdBridge.markLimited).
+     비어 있으면 게임이 배너 자리와 보상 버튼을 숨기고 광고 없는 보상을 지급하지 않는다
+     (AdBridge.markLimited). 2026-12-16 지면 ID 발급 후에는 PLACEMENTS 가 채워져 있다.
   3. 외부 광고(구글 애드센스) 로더·배너 렌더를 제거한다(원스토어는 인앱 광고만 허용).
   4. 원스토어 브리지(one-bridge.js) 태그를 넣고 PWA(매니페스트·서비스워커) 배선을 뺀다.
   5. canonical 을 실행 URL 로 바꾸고 assets/tailwind.js 를 함께 배치한다.
@@ -68,6 +68,22 @@ INT_OVERLAY = (
     "      })();\n"
     "    </script>\n"
 )
+
+# 지면 ID 발급(2026-12-16) 대응 — 모듈 브리지 로드 대기 (빌드 전용, 게임 본문 무수정).
+#  one-bridge.js 는 type="module" 이라 AdBridge.init() 이 끝난 뒤에 실행된다. init 시점에
+#  지면 ID 가 없다고 바로 markLimited() 를 부르면, ID 가 발급된 뒤에도 보상 버튼 3종이
+#  영구히 숨는다. 그래서 원스토어 빌드에서만 0.25초×20(5초) 동안 지면 ID 를 기다린다.
+WAIT_ANCHOR = "if(!onestoreHasPlacements()) markLimited(); // 지면 발급 전: 광고 없는 보상 지급 금지"
+WAIT_REPLACE = "if(!onestoreHasPlacements()) waitForPlacements(20); // 원스토어 빌드: 모듈 브리지 로드 대기(지면 ID 2026-12-16 발급)"
+WAIT_HELPER = (
+    "  // 원스토어 빌드 전용: one-bridge.js(모듈)가 init 뒤에 로드되므로 지면 ID 를 잠깐 기다린다.\n"
+    "  function waitForPlacements(left){\n"
+    "    if(onestoreHasPlacements()) return;\n"
+    "    if(left <= 0){ markLimited(); return; }\n"
+    "    setTimeout(function(){ waitForPlacements(left-1); }, 250);\n"
+    "  }\n"
+)
+INIT_ANCHOR = "  function init(){"
 
 # 웹 외부 광고 로더 — 이름만 남기고 본문을 비운다(호출부는 그대로 둔다).
 EXTERNAL_AD_FUNCS = {
@@ -180,6 +196,14 @@ if html.count("</body>") != 1:
     sys.exit("</body> 앵커를 찾지 못했습니다")
 html = html.replace("</body>", BRIDGE + INT_OVERLAY + "</body>", 1)
 
+# 5-1) 지면 ID 로드 대기 — init() 의 markLimited 를 잠깐 미룬다
+if html.count(WAIT_ANCHOR) != 1:
+    sys.exit("markLimited 호출 앵커를 찾지 못했습니다")
+if html.count(INIT_ANCHOR) != 1:
+    sys.exit("init() 앵커를 찾지 못했습니다")
+html = html.replace(INIT_ANCHOR, WAIT_HELPER + INIT_ANCHOR, 1)
+html = html.replace(WAIT_ANCHOR, WAIT_REPLACE, 1)
+
 # 6) canonical 은 실행 URL 로
 html = html.replace(
     '<link rel="canonical" href="https://mkkplus1-star.github.io/chem-career-game/">',
@@ -206,6 +230,7 @@ checks = [
     ("원스토어 지면 배선", "onestorePlacement" in html and "onestoreRewarded" in html),
     ("보상 수신 확인", "getRewardStatus" in html),
     ("배너·보상 숨김 정책", "function markLimited()" in html and "hideAllAdAreas" in html),
+    ("지면 ID 로드 대기", "function waitForPlacements(" in html and "waitForPlacements(20)" in html),
     ("전면광고 규칙", "maybeInterstitial" in html and "everyYears: 5" in html),
     ("전면광고 후반부 래퍼", "AD.intMilestones = [50, 62];" in html and "AD.maybeInterstitial = function ()" in html),
     ("전면광고 호출 지점(정산)", "AdBridge.maybeInterstitial()" in html),

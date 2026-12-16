@@ -6,13 +6,13 @@
 //   발급 전에는 비워 둔다 — 값이 없으면 게임이 광고 보상 버튼을 숨기고 광고를 요청하지 않는다.
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 
-// 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급 후 채운다 (현재 발급 전, 빈 값).
+// 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 2026-12-16 발급.
 // 리워드 지면 1개를 체력·스트레스·연구생활비 3버튼이 공용으로 써도 된다(시청 1회 = 노출 1회).
 const PLACEMENTS = {
-  stamina: "",
-  stress: "",
-  money: "",
-  interstitial: ""
+  stamina: "xHWMG-V7NM-WE4T-8CRG",
+  stress: "xHWMG-V7NM-WE4T-8CRG",
+  money: "xHWMG-V7NM-WE4T-8CRG",
+  interstitial: "x96M2-XCVN-6FSJ-EWLW"
 };
 
 const sdk = createSDK();

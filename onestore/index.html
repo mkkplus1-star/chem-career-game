@@ -2758,13 +2758,19 @@ const AdBridge = (function(){
       setTimeout(function(){ done({ok:false, reason:"timeout"}); }, 45000);
     });
   }
+  // 원스토어 빌드 전용: one-bridge.js(모듈)가 init 뒤에 로드되므로 지면 ID 를 잠깐 기다린다.
+  function waitForPlacements(left){
+    if(onestoreHasPlacements()) return;
+    if(left <= 0){ markLimited(); return; }
+    setTimeout(function(){ waitForPlacements(left-1); }, 250);
+  }
   function init(){
     const badge = document.getElementById("adEnvBadge");
     if(isOnestore()){
       // 원스토어 Web SDK에는 배너 지면이 없다 — 상·하단 배너 자리를 숨긴다.
       hideAllAdAreas();
       if(badge) badge.textContent = "원스토어 · 리워드 광고";
-      if(!onestoreHasPlacements()) markLimited(); // 지면 발급 전: 광고 없는 보상 지급 금지
+      if(!onestoreHasPlacements()) waitForPlacements(20); // 원스토어 빌드: 모듈 브리지 로드 대기(지면 ID 2026-12-16 발급)
       return;
     }
     if(badge) badge.textContent = AD_CONFIG.adsenseClient ? "웹 · 배너 광고" : "웹 · 광고 자리(승인 전)";

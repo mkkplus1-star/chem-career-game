@@ -1,8 +1,8 @@
 """원스토어 빌드 검증 — 로컬/라이브 공용 (《화학 전공 인생 시뮬레이션》).
 
 확인 항목
- 1) __ONESTORE_BUILD__ 플래그 · one-bridge(모듈) 로드 · 원스토어 광고 지면 상태(발급 전 = 빈 값)
- 2) 상·하단 배너 자리 숨김, 지면 발급 전 리워드 3버튼 숨김 + 대기 안내, 환경 배지 문구
+ 1) __ONESTORE_BUILD__ 플래그 · one-bridge(모듈) 로드 · 원스토어 광고 지면 ID(2026-12-16 발급값과 일치)
+ 2) 상·하단 배너 자리 숨김, 지면 발급 후 리워드 3버튼 노출(markLimited 해제), 환경 배지 문구
  3) 외부 광고(애드센스·애드핏) 네트워크 요청 0건, 콘솔 에러·pageerror 0건
  4) 게임 진행(행동 1회) 확인
  5) 가짜 브리지 보상 흐름 — 완시청 즉시 지급 · 중도 이탈 거부 · 지면 없으면 요청 안 함
@@ -300,19 +300,30 @@ async def main():
 
         await browser.close()
 
-    EMPTY = {"stamina": "", "stress": "", "money": "", "interstitial": ""}
+    # 기대 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 (2026-12-16 발급)
+    WANT = {"stamina": "xHWMG-V7NM-WE4T-8CRG", "stress": "xHWMG-V7NM-WE4T-8CRG",
+            "money": "xHWMG-V7NM-WE4T-8CRG", "interstitial": "x96M2-XCVN-6FSJ-EWLW"}
+    # one-bridge.js 파일 값과 페이지 주입값이 같은지 함께 본다(빌드 누락 조기 발견)
+    try:
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "one-bridge.js"), encoding="utf-8").read()
+        FILE = {k: (re.search(r'%s:\s*"([^"]*)"' % k, src) or [None, None])[1] for k in WANT}
+    except Exception:
+        FILE = {}
+    boot_pl = (boot.get("bridge") or {}).get("placements") or {}
     ph = (ad or {}).get("phase", {}) or {}
     checks = [
         ("원스토어 빌드 플래그", boot.get("buildFlag") is True),
         ("one-bridge 로드", boot.get("bridgeScript") is True),
-        ("지면 ID 4종 미발급(빈 값)", (boot.get("bridge") or {}).get("placements") == EMPTY, (boot.get("bridge") or {}).get("placements")),
+        ("지면 ID 4종 발급·주입", boot_pl == WANT, boot_pl),
+        ("one-bridge.js 파일 = 기대 ID", FILE == WANT, FILE),
         ("브리지 메서드 4종", (boot.get("bridge") or {}).get("methods") == ["isSupported", "showRewarded", "showInterstitial", "getRewardStatus"]),
         ("광고 모드 onestore 고정", boot.get("onestoreMode") == "onestore", boot.get("onestoreMode")),
         ("배너 자리 숨김", boot.get("adTopVisible") is False and boot.get("adBottomVisible") is False),
-        ("지면 발급 전 리워드 3버튼 숨김", boot.get("adButtonsHidden") is True, [(b.get("text"), b.get("visible")) for b in (boot.get("adButtons") or [])]),
-        ("지면 대기 안내 표시", boot.get("noteShown") is True, boot.get("note")),
-        ("배지 문구(광고 준비 중)", boot.get("badge") == "원스토어 · 광고 준비 중", boot.get("badge")),
-        ("limited 상태", boot.get("limited") is True),
+        ("리워드 3버튼 노출", boot.get("adButtonsHidden") is False and len(boot.get("adButtons") or []) == 3, [(b.get("text"), b.get("visible")) for b in (boot.get("adButtons") or [])]),
+        ("보상 바 표시", boot.get("rewardBarVisible") is True),
+        ("대기 안내 문구 없음", boot.get("noteShown") is False, boot.get("note")),
+        ("배지 문구(원스토어 · 리워드 광고)", boot.get("badge") == "원스토어 · 리워드 광고", boot.get("badge")),
+        ("markLimited 해제", boot.get("limited") is False),
         ("외부 광고 문자열 0건", boot.get("adStringsInDom") == 0, boot.get("adStringsInDom")),
         ("외부 광고 요청 0건", len(ad_requests) == 0, ad_requests),
         ("콘솔 에러 0건", len([c for c in console if c.startswith("error")]) == 0, [c for c in console if c.startswith("error")][:3]),
