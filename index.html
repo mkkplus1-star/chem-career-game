@@ -117,6 +117,26 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <!-- PWA-STORE-HEAD:END -->
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+@media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:1320px!important}
+body{padding-bottom:110px!important}
+header.hud{padding-left:20px!important;padding-right:20px!important}
+main{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:16px!important;align-items:start}
+main>*{margin-top:0!important}
+#ad-top{grid-column:1/-1}
+#storyCard{grid-row:span 2;padding:28px!important}
+#routeGrid{grid-template-columns:repeat(4,1fr)!important}
+#collectBox{grid-template-columns:repeat(4,1fr)!important}
+main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type(6){grid-column:1/-1}
+#actionBar{max-width:1320px!important;gap:12px!important}
+.act-btn{min-height:64px;font-size:15px!important}
+.act-btn:hover,.route-card:hover,.opt-btn:hover{filter:brightness(1.15)}
+.modal-bg{align-items:center!important}
+.modal-card{max-width:760px!important;padding:30px!important}
+#logBox{max-height:300px;overflow-y:auto}
+}
+</style>
 </head>
 <body>
 <div class="wrap max-w-2xl mx-auto px-3 sm:px-4">
