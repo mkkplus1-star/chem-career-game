@@ -140,6 +140,16 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
 }
 </style>
 <style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
+<style id="cross-promo-fold-2026-12-20">/* 하단 '다른 게임' 링크 접기(2026-12-20): 기본 1줄 칩(약 38px)로 두고 누르면 펼침 */
+details.cross-promo-fold{display:block;text-align:center;font-size:12px!important;line-height:1.35!important;padding:6px 0 0!important;margin:0 auto!important;color:#94a3b8}
+details.cross-promo-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 14px;border:1px solid rgba(148,163,184,.45);border-radius:999px;background:rgba(15,23,42,.55);color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+details.cross-promo-fold>summary::-webkit-details-marker{display:none}
+details.cross-promo-fold>summary::marker{content:""}
+details.cross-promo-fold[open]>summary{color:#cbd5e1;border-color:rgba(148,163,184,.65)}
+details.cross-promo-fold .cross-promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px;padding:0 2px}
+details.cross-promo-fold .cross-promo-row a{display:inline-block;padding:2px 9px!important;margin:0!important;font-size:11px!important;line-height:1.5!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:999px;text-decoration:none!important;white-space:nowrap;color:#cbd5e1}
+details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!important;line-height:1.5!important}
+</style>
 </head>
 <body>
 <div class="wrap max-w-2xl mx-auto px-3 sm:px-4">
@@ -241,10 +251,8 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
       <details>
         <summary>게임 방법</summary>
         <div class="text-[13.5px] text-slate-300 leading-relaxed space-y-2 mt-1">
-          <p>만 19세 화학 전공 신입생으로 시작해 <b class="text-slate-100">만 65세 은퇴</b>까지 이어지는 육성 게임입니다. 대학 4년은 학기당 2턴, 졸업·진로 확정 후에는 1턴이 1년입니다.</p>
-          <p>한 기간(대학 반학기·직장 1년)에 행동 3회를 쓸 수 있고, 행동을 할 때마다 시간이 흘러 행동을 다 쓰면 기간이 끝나 자동으로 마감·정산됩니다. 공부·연구·업무 같은 행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 토익 공부와 자격증 공부는 따로 나뉘어 있습니다. 정산 때 연봉·장학금이 들어오고 생활비가 나가며 체력이 회복됩니다. <b class="text-slate-100">체력 단련</b>을 하면 최대 체력이 늘어나고, 최대 체력이 130·170이 되면 한 기간 행동이 4회·5회로 늘어납니다. 최대 체력은 자연히 늘지 않고 체력 단련으로만 오르며, 만 40세부터는 매년 2씩 줄어듭니다. 휴식도 시간을 쓰는 행동이라 행동 1회를 소모하고, 스트레스 -18·체력 +20을 회복합니다. 행동마다 스트레스가 쌓이니 휴식·여행·가정생활로 관리하세요. 대기업(석유화학·반도체·디스플레이·배터리)은 기본 연봉도 다르고 시즌마다 성과급이 달라집니다. 공무원·공기업·제약회사·의사·변호사·변리사·교수·연구소·스타트업·해외 등 다른 직업도 각자 맞는 성과급·인센티브가 있습니다. 소비·재테크 버튼으로 내 집·자동차·해외여행·명품 수집·자기계발·기부·부동산·투자를 할 수 있습니다. 직장 생활 중에는 연애·결혼·출산 같은 인생 이벤트도 찾아옵니다.</p>
-          <p>약사·의사·변호사·변리사는 편입·로스쿨·국가고시 같은 별도 관문 시험이 있고, 기업·제약회사·공무원·공기업·대학원·연구소·창업·해외 진로도 각각 다른 스펙 조건을 요구합니다. 취업 후에는 승진 심사, 이직·스카우트 제안, 창업·특허·구조조정 같은 커리어 이벤트가 이어집니다.</p>
-          <p>스트레스가 100에 닿으면 번아웃, 자금이 크게 마이너스가 되면 중도 하차 엔딩입니다. 최고위 엔딩(CEO·석좌교수·명의 등)은 만 62세 이후에야 도전할 수 있고, 요구 실적이 매우 높습니다. 만 40세부터는 매년 최대 체력이 2씩 줄어듭니다(하한 70). 체력 단련으로 상쇄할 수 있습니다. 노벨화학상은 학계 루트에서 논문 40편·연구 525·평판 495을 채우면 만 50세 이후 자동으로 수상합니다.</p>
+          <p>만 19세 화학 전공 신입생으로 시작해 <b class="text-slate-100">만 65세 은퇴</b>까지 이어지는 육성 게임입니다. 대학 4년은 학기당 2턴, 진로 확정 후에는 1턴이 1년입니다. 한 기간에 행동 3회(최대 체력 130·170이면 4·5회)를 쓰고 다 쓰면 자동 마감·정산됩니다. <b class="text-slate-100">체력 단련</b>으로만 최대 체력이 오르며 만 40세부터 매년 2씩 줄고(하한 70), 휴식은 행동 1회를 소모하고 스트레스 -18·체력 +20을 회복합니다.</p>
+          <p>행동은 퀴즈를 풀어야 온전한 보상을 받고, 오답이면 보상이 크게 줄어듭니다. 진로마다 스펙 조건과 관문 시험이 다르며, 취업 후에는 승진 심사·이직·창업 이벤트가 이어집니다. 스트레스 100이면 번아웃, 자금이 크게 마이너스면 중도 하차 엔딩입니다. 최고위 엔딩은 만 62세 이후 도전할 수 있고, 노벨화학상은 학계 루트에서 논문 40편·연구 525·평판 495를 채우면 만 50세 이후 자동 수상됩니다. 소비·재테크 버튼으로 내 집·자동차·여행·명품·기부·투자 등을 할 수 있습니다.</p>
         </div>
       </details>
     </section>
@@ -252,7 +260,10 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
     <div id="ad-bottom" class="ad-slot" role="complementary" aria-label="광고"></div>
 
     <p class="text-center text-[11px] text-slate-500 pb-2">퀴즈 <span id="qCount"></span>문항 · 엔딩 <span id="eCount"></span>종</p>
-    <p class="cross-promo text-center text-slate-400 pb-2">🎮 다른 게임도 해보기<br> <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/pro-reporter-game/">프로신고러 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/hazmat-expert-game/">위험물 전문가 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/human-or-ai-game/">인간인가 AI인가</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/cafe-owner-game/">카페 사장 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/family-legacy-game/">충신이냐 역적이냐: 2000년 가문 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/#games">웹게임 모음</a></p>
+    <details class="cross-promo cross-promo-fold text-center text-slate-400 pb-2">
+      <summary>🎮 다른 게임 보기 (5종)</summary>
+      <div class="cross-promo-row"><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/pro-reporter-game/">프로신고러 키우기</a><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/hazmat-expert-game/">위험물 전문가 키우기</a><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/human-or-ai-game/">인간인가 AI인가</a><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/cafe-owner-game/">카페 사장 키우기</a><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/family-legacy-game/">충신이냐 역적이냐: 2000년 가문 키우기</a><a target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/#games">웹게임 모음</a></div>
+    </details>
   </main>
 </div>
 
@@ -1456,8 +1467,8 @@ function getActions(){
   const acad = !uni && isAcademic(S);
   const start = !uni && S.track==="startup";
   const ov=isOverseas(S); // 해외 루트: 문제·업무 표시를 영어로
-  const qSub = ov?"Quiz · Stamina -30":"퀴즈 · 체력 -30";
-  const nSub = ov?"Stamina -30":"체력 -30";
+  const qSub = ov?"Quiz · Stamina -30":"퀴즈·-30";
+  const nSub = ov?"Stamina -30":"체력-30";
   return [
     {id:"study", t: ov?"Work":(uni?"수업·전공공부":(acad?"강의·연구지도":(start?"제품 개발":"업무·실적"))), s:qSub, cost:30, bank:ov?"eng":"chem"},
     {id:"research", t: ov?"Research":(uni?"연구실":(acad?"논문 연구":"연구·특허")), s:qSub, cost:30, bank:ov?"eng":"chem"},
@@ -1465,9 +1476,9 @@ function getActions(){
     {id:"cert", t: ov?"Cert. Study":"자격증 공부", s:qSub, cost:30, bank: ov?"eng":(uni?"chem":"job")},
     {id:"network", t: ov?"Networking":(uni?"동아리·네트워킹":"네트워킹·이직준비"), s:nSub, cost:30, bank:null},
     {id:"career", t: ov?"Career Dev.":(uni?"취업·진로 준비":(start?"투자 유치·영업":"특허·창업 준비")), s:qSub, cost:30, bank: ov?"eng":"job"},
-    {id:"side", t: ov?"Side Job":(uni?"알바":"부업·투자"), s: ov?"Money · Stamina -35":"돈 · 체력 -35", cost:35, bank:null},
-    {id:"train", t: ov?"Workout":"체력 단련", s: ov?"Max Stamina +2 · Stamina -30":"최대 체력 +2 · 체력 -30", cost:30, bank:null},
-    {id:"rest", t: ov?"Rest":"휴식", s: ov?"Stress -18 · Stamina +20 · Uses 1 action":"스트레스 -18 · 체력 +20 · 행동 1회 소모", cost:0, bank:null}
+    {id:"side", t: ov?"Side Job":(uni?"알바":"부업·투자"), s: ov?"Money · Stamina -35":"돈·-35", cost:35, bank:null},
+    {id:"train", t: ov?"Workout":"체력 단련", s: ov?"Max Stamina +2 · Stamina -30":"최대체력+2·-30", cost:30, bank:null},
+    {id:"rest", t: ov?"Rest":"휴식", s: ov?"Stress -18 · Stamina +20 · Uses 1 action":"스트레스-18·체력+20·행동1회", cost:0, bank:null}
   ];
 }
 function applyAction(id, correct){
@@ -1884,8 +1895,8 @@ function routeAvailable(key){
   const t=TRACKS[key];
   if(S.track===key) return {ok:false,why:"현재 진로"};
   if(S.pendingTrack) return {ok:false,why:S.pendingTrack===key?((S.pendingOrg?S.pendingOrg+" ":"")+"입사 확정 (졸업 후 입사)"):((S.pendingOrg?S.pendingOrg+" · ":"")+TRACKS[S.pendingTrack].name+" 입사 확정 상태")};
-  if(S.phase==="uni" && S.semester<t.sem) return {ok:false,why:t.sem+"학기부터 도전 가능"+(CORP_TRACKS.includes(key)?" (입사는 졸업 후)":"")};
-  if(S.examCooldown>0) return {ok:false,why:"관문 시험 재도전은 다음 턴부터"};
+  if(S.phase==="uni" && S.semester<t.sem) return {ok:false,why:t.sem+"학기부터"+(CORP_TRACKS.includes(key)?" (졸업 후 입사)":"")};
+  if(S.examCooldown>0) return {ok:false,why:"다음 턴 재도전"};
   if(!reqMet(t.req)) return {ok:false,why:"스펙 조건 미달"};
   return {ok:true,why:"도전 가능"};
 }
@@ -2412,14 +2423,16 @@ function render(){
   $("stressBar").style.width=Math.min(100,S.stress)+"%";
   $("stressBar").style.background=S.stress>=80?"#ef4444":(S.stress>=55?"#f97316":"#f59e0b");
   $("hudActions").textContent=S.gameOver?"게임 종료":(S.actionsLeft+"회 남음");
-  const chips=[["학점",S.gpa.toFixed(2)],["토익",S.toeic],["자격증",S.certs.length+"개"],
-    ["연구",S.research],["논문",S.papers+"편"],["인턴",S.intern+"회"],["실적",fmt(S.perf)],
-    ["평판",fmt(S.rep)],["네트워크",fmt(S.network)],["특허",S.patent+"건"],
-    ["전공실력",S.knowledge],["진로준비",S.prep]];
-  if(orgLabel(S)) chips.unshift([S.phase==="uni"?"소속 대학":"소속",orgLabel(S)]);
-  if(S.pendingTrack&&S.pendingOrg) chips.push(["입사 확정",S.pendingOrg]);
-  if(S.partner>0&&S.partnerInfo) chips.push([S.partner===2?"배우자":"연인",S.partnerInfo.name]);
-  $("hudChips").innerHTML=chips.map(c=>'<span class="chip">'+c[0]+' <b>'+c[1]+'</b></span>').join("");
+  /* HUD 스탯 칩: 낱개 13개 → 4묶음(표시 전용). 소속은 상단 phaseLabel에 이미 표시되므로 낱개 칩에서 뺀다. */
+  const chipRow=items=>'<span class="chip">'+items.map(c=>c[0]+' <b>'+c[1]+'</b>').join(' · ')+'</span>';
+  const chips1=[["학점",S.gpa.toFixed(2)],["토익",S.toeic],["자격증",S.certs.length]],
+    chips2=[["연구",S.research],["논문",S.papers],["인턴",S.intern],["특허",S.patent]],
+    chips3=[["실적",fmt(S.perf)],["평판",fmt(S.rep)],["네트워크",fmt(S.network)]],
+    chips4=[["전공",S.knowledge],["진로",S.prep]];
+  let chipsHtml=chipRow(chips1)+chipRow(chips2)+chipRow(chips3)+chipRow(chips4);
+  if(S.pendingTrack&&S.pendingOrg) chipsHtml+=chipRow([["입사 확정",S.pendingOrg]]);
+  if(S.partner>0&&S.partnerInfo) chipsHtml+=chipRow([[S.partner===2?"배우자":"연인",S.partnerInfo.name]]);
+  $("hudChips").innerHTML=chipsHtml;
   renderStory(); renderActions(); renderRoutes(); renderCollect(); renderLog();
   saveGame(); // 자동 저장: 상태가 바뀔 때마다 전체 진행 상황 저장
 }
@@ -2427,9 +2440,9 @@ function renderStory(){
   const uni=S.phase==="uni";
   const t=uni?null:TRACKS[S.track];
   $("storyKicker").textContent=uni?"대학 생활":(S.ultimate?"최고위 달성":"커리어");
-  $("storyTitle").textContent=uni?((S.uniName?S.uniName+" ":"")+"화학 전공 신입생에서, 어디까지 갈 수 있을까"):((S.orgName?S.orgName+" · ":"")+t.ranks[S.rank]+(S.ultimate?" → "+t.ultimate:""));
+  $("storyTitle").textContent=uni?((S.uniName?S.uniName+" ":"")+"화학 전공 신입생, 어디까지 갈까"):((S.orgName?S.orgName+" · ":"")+t.ranks[S.rank]+(S.ultimate?" → "+t.ultimate:""));
   $("storyDesc").textContent=uni
-    ? "학점·토익·연구·자격증을 쌓아 원하는 진로의 관문을 여세요. 약사·의사 같은 전공 외 진로는 2학년부터, 대학원·공무원·기업 진로는 4학년부터 도전할 수 있고, 기업에 합격하면 입사 확정 후 졸업과 함께 입사합니다."
+    ? "학점·토익·연구·자격증을 쌓아 진로의 관문을 여세요. 약사·의사 등은 2학년부터, 대학원·공무원·기업은 4학년부터 도전(기업 합격 시 졸업 후 입사)."
     : (S.orgName?S.orgName+" — ":"")+t.desc;
   $("storySalary").textContent=uni?"-":(currentSalary()>0?fmt(currentSalary())+"만원":"0원");
   $("storyYears").textContent=uni?("졸업까지 "+(9-S.semester)+"학기"):(S.yearsInTrack+1)+"년차";
@@ -2439,7 +2452,7 @@ function renderStory(){
     const ready=Object.keys(TRACKS).filter(k=>k!=="unemployed"&&routeAvailable(k).ok);
     goal='<div class="text-[12px] font-bold text-cyan-300">다음 목표</div><p class="text-[13.5px] text-slate-200 mt-1">'+
       (ready.length? "지금 도전 가능한 진로: <b>"+ready.map(k=>TRACKS[k].name).join(", ")+"</b>"
-                   : "진로 도전 칸에서 목표 진로의 부족한 스펙을 확인하고 채워보세요.")+'</p>';
+                   : "진로 도전에서 부족한 스펙을 채워보세요.")+'</p>';
   } else if(S.track==="unemployed"){
     goal='<div class="text-[12px] font-bold text-red-300">다음 목표</div><p class="text-[13.5px] text-slate-200 mt-1">진로 도전에서 취업·시험·창업 중 하나를 여세요. 시간이 지날수록 스트레스와 생활비가 쌓입니다.</p>';
   } else if(promoReq){
@@ -2478,7 +2491,7 @@ function renderActions(){
   }).join("");
   html+='<button class="act-btn" '+(S.gameOver?"disabled":"")+' onclick="showSpend()" aria-label="소비·재테크" '+
     'style="background:#1e3a5f;border-color:#2563eb;"><span class="t" style="color:#93c5fd;">소비·재테크</span>'+
-    '<span class="s" style="color:#7aa7d9;">내 집·여행·수집·투자 · 자금 '+fmt(S.money)+'만원</span></button>';
+    '<span class="s" style="color:#7aa7d9;">투자·여행 등 · '+fmt(S.money)+'만원</span></button>';
   html+='<button class="act-btn" '+(S.gameOver?"disabled":"")+' onclick="endTurn()" aria-label="마감" '+
     'style="background:#92400e;border-color:#b45309;"><span class="t" style="color:#fde68a;">마감</span>'+
     '<span class="s" style="color:#fcd34d;">'+(S.phase==="uni"?"다음 반학기":"다음 해")+' · 정산</span></button>';
@@ -2516,20 +2529,19 @@ function renderRoutes(){
     const detail = !open ? "" :
       '<p class="text-[12px] text-slate-400 leading-relaxed mt-2">'+t.desc+'</p>'+
       '<div class="text-[11.5px] text-slate-400 mt-1.5">연봉 '+(SALARY[k]||SALARY[t.cat]).map(fmt).join(' → ')+'만원</div>'+
-      (SEASON_BONUS[k]?'<div class="text-[11.5px] font-bold text-emerald-300 mt-0.5">성과급 연봉의 0~'+Math.round(Math.max.apply(null,SEASON_BONUS[k].cycle)*100)+'% · 시즌마다 변동 ('+SEASON_BONUS[k].label+')</div>':'')+
-      '<div class="text-[11.5px] text-slate-500 mt-1">'+t.ranks.join(" → ")+' → '+t.ultimate+'</div>'+
-      (CORP_TRACKS.includes(k)?'<div class="text-[11.5px] font-bold text-cyan-300 mt-0.5">4학년부터 도전 가능 · 입사는 졸업 후</div>':'');
+      (SEASON_BONUS[k]?'<div class="text-[11.5px] font-bold text-emerald-300 mt-0.5">성과급 0~'+Math.round(Math.max.apply(null,SEASON_BONUS[k].cycle)*100)+'% · 시즌 변동('+SEASON_BONUS[k].label+')</div>':'')+
+      '<div class="text-[11.5px] text-slate-500 mt-1">'+t.ranks.join(" → ")+' → '+t.ultimate+'</div>';
     return '<div class="route-card '+(cur?"current":(av.ok?"ready":""))+'">'+
       '<div class="flex items-start justify-between gap-2"><div class="font-black text-[15px]">'+t.name+'</div>'+
       '<span class="text-[11px] font-bold shrink-0 '+(cur?"text-amber-300":(av.ok?"text-emerald-300":"text-slate-500"))+'">'+(cur?"현재 진로":av.why)+'</span></div>'+
       '<div class="flex items-baseline justify-between gap-2 mt-1">'+
       '<span class="text-[12.5px] font-bold text-amber-300">초봉 '+fmt((SALARY[k]||SALARY[t.cat])[0])+'만원</span>'+
-      '<span class="text-[11px] text-slate-500">조건 '+met+'/'+reqs.length+' 충족</span></div>'+
+      '<span class="text-[11px] text-slate-500">조건 '+met+'/'+reqs.length+'</span></div>'+
       '<div class="flex flex-wrap gap-1 mt-1.5">'+(shownReqs.length?shownReqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join(""):'<span class="chip req-ok" style="font-size:11px;">✓ 조건 모두 충족</span>')+'</div>'+
       detail+
       '<div class="flex gap-2 mt-2.5">'+
       '<button class="flex-1 py-2.5 rounded-xl font-black text-[14px] '+(av.ok?"bg-cyan-700":"bg-slate-800 text-slate-400")+'" '+
-      (av.ok&&!S.gameOver?"":"disabled")+' onclick="challengeRoute(\''+k+'\')">관문 시험 도전 ('+t.exam[0]+'문항 중 '+t.exam[1]+'개)</button>'+
+      (av.ok&&!S.gameOver?"":"disabled")+' title="'+t.exam[0]+'문항 중 '+t.exam[1]+'개 이상 통과" onclick="challengeRoute(\''+k+'\')">관문 시험 '+t.exam[1]+'/'+t.exam[0]+'</button>'+
       '<button class="shrink-0 px-3 py-2.5 rounded-xl border border-slate-600 text-slate-300 text-[13px] font-bold" aria-expanded="'+open+'" onclick="toggleRouteDetail(\''+k+'\')">'+(open?"접기":"상세")+'</button>'+
       '</div></div>';
   }).join("");
@@ -2992,12 +3004,12 @@ if(_hadSave){
 showModal('<div class="text-center">'+
   '<div class="text-[12px] font-bold text-cyan-300">입학부터 은퇴까지</div>'+
   '<h3 class="text-[26px] font-black leading-tight mt-1">화학 전공 인생 시뮬레이션</h3>'+
-  '<p class="text-[14px] text-slate-300 leading-relaxed mt-3 text-left">만 19세 신입생으로 시작해 <b class="text-slate-100">만 65세 은퇴</b>까지 이어집니다. 약사·의사·변호사·변리사, 석유화학·반도체·디스플레이·배터리·제약회사, 공무원·공기업, 교수·연구소·창업·해외 진로까지 — 관문 시험과 승진 심사를 통과하며 최고위 엔딩에 도전하세요.</p>'+
+  '<p class="text-[14px] text-slate-300 leading-relaxed mt-3 text-left">만 19세 신입생부터 <b class="text-slate-100">만 65세 은퇴</b>까지. 다양한 진로의 관문 시험과 승진 심사를 통과해 최고위 엔딩에 도전하세요.</p>'+
   '<div class="grid grid-cols-3 gap-2 mt-4">'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+totalQ+'</div><div class="text-[11px] text-slate-400">퀴즈 문항</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+(Object.keys(TRACKS).length-1)+'</div><div class="text-[11px] text-slate-400">진로 루트</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+Object.keys(ENDINGS).length+'</div><div class="text-[11px] text-slate-400">엔딩</div></div></div>'+
-  '<details class="mt-2 text-left"><summary class="text-[13px] text-cyan-300" style="justify-content:center">플레이 방법 보기</summary><p class="text-[12.5px] text-slate-400 leading-relaxed mt-1">행동을 할 때마다 시간이 흘러, 한 기간 행동 3회(최대 체력에 따라 4·5회)를 다 쓰면 자동으로 마감·정산됩니다. 휴식도 행동 1회를 소모합니다. 대학은 학기당 2기간, 진로 확정 후에는 1기간이 1년입니다. 기업 진로는 4학년부터 도전할 수 있고, 합격하면 입사 확정 후 졸업과 함께 입사합니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p></details>'+
+  '<details class="mt-2 text-left"><summary class="text-[13px] text-cyan-300" style="justify-content:center">플레이 방법 보기</summary><p class="text-[12.5px] text-slate-400 leading-relaxed mt-1">행동을 하면 시간이 흘러 한 기간 행동 3회를 다 쓰면 자동 마감·정산됩니다. 휴식도 행동 1회 소모. 대학은 학기당 2기간, 진로 확정 후 1기간이 1년. 기업은 4학년부터 도전해 합격하면 졸업 후 입사. 스트레스 100이면 번아웃.</p></details>'+
   '<button class="w-full mt-5 py-4 rounded-2xl bg-cyan-700 font-black text-[17px]" onclick="startPrologue()">입학하기</button></div>');
 }
 </script>
