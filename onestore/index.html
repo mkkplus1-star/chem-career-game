@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark" />
 
 <title>화학 전공 인생 시뮬레이션 — 신입생부터 노벨화학상까지 | 무료 웹게임</title>
-<meta name="keywords" content="화학, 화학공학과, 화학공학, 인생시뮬레이션, 육성게임, 취업, 퀴즈, 대학생, 진로, 노벨상">
+<meta name="keywords" content="화학, 화학공학과, 화학공학, 인생시뮬레이션, 육성게임, 취업, 퀴즈, 대학생, 진로, 노벨상, 화학 전공, 화학 전공 인생 시뮬레이션, 진로 시뮬레이션, 화학 전공 게임, 무료 웹게임">
 <meta name="description" content="화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 인생 시뮬레이션 게임. 화학·토익 퀴즈 522문항으로 학점·자격증·실적을 쌓고 진로 16루트·엔딩 34종을 여는 무료 웹게임.">
 <meta property="og:title" content="화학 전공 인생 시뮬레이션">
 <meta property="og:description" content="화학 전공 신입생 → 취업·대학원·전문직 → CEO·석좌교수·노벨화학상. 퀴즈 522문항·진로 16루트·엔딩 34종 무료 인생 시뮬레이션.">
@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="화학 전공 인생 시뮬레이션">
 <meta name="twitter:description" content="화학 전공 신입생 → 취업·대학원·전문직 → CEO·석좌교수·노벨화학상. 퀴즈 522문항·진로 16루트·엔딩 34종 무료 인생 시뮬레이션.">
 <meta name="twitter:image" content="https://mkkplus1-star.github.io/chem-career-game/og-image.png">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "화학 전공 인생 시뮬레이션", "url": "https://mkkplus1-star.github.io/chem-career-game/", "description": "화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 인생 시뮬레이션 게임. 일반화학·유기화학·물리화학·화공양론 퀴즈로 학점·자격증·실적을 쌓는다.", "image": "https://mkkplus1-star.github.io/chem-career-game/og-image.png", "inLanguage": "ko-KR", "genre": ["시뮬레이션", "퀴즈"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
 <meta name="theme-color" content="#0a101d">
 <link rel="canonical" href="https://mkkplus1-star.github.io/chem-career-game/onestore/">
@@ -2415,6 +2415,7 @@ function endWith(key){
     '<p class="text-[12px] text-slate-400 mt-3">수집한 엔딩 '+unlockedEndings.size+' / '+Object.keys(ENDINGS).length+'종</p>'+
     '<button class="w-full mt-4 py-3.5 rounded-2xl bg-amber-600 font-black text-[16px]" onclick="restartGame()">새 인생 시작하기</button>'+
     '<button id="shareBtn" class="w-full mt-2 py-3 rounded-2xl border border-cyan-700 text-cyan-200 font-bold" onclick="shareEnding()">결과 공유하기</button>'+
+    '<button id="shareCardBtn" class="w-full mt-2 py-3 rounded-2xl border border-cyan-800 text-cyan-200 font-bold" onclick="shareEndingCard()">🖼️ 결과 카드 저장</button>'+
     '<button class="w-full mt-2 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal();collectTab=\'endings\';var cd=document.getElementById(\'collectDetails\');if(cd)cd.open=true;render()">엔딩 도감 보기</button></div>');
   render();
 }
@@ -2657,6 +2658,27 @@ async function shareEnding(){
     const b=$("shareBtn");
     if(b){ const orig=b.textContent; b.textContent="공유 문구가 복사됐어요"; setTimeout(()=>{ b.textContent=orig; },2000); }
   }catch(err){ toast(full); }
+}
+async function shareEndingCard(){
+  const e=_lastEnding?ENDINGS[_lastEnding]:null;
+  const url="https://mkkplus1-star.github.io/chem-career-game/";
+  const ag=S?assetGrade(S):null;
+  const t=S&&S.track?TRACKS[S.track]:null;
+  const track=t?((S.orgName?S.orgName+" · ":"")+t.name+" · "+t.ranks[S.rank]):((S&&S.uniName?S.uniName+" ":"")+"대학생");
+  const text="화학 전공 인생 시뮬레이션에서 「"+(e?e.title:"엔딩")+"」 엔딩"+(e?" (등급 "+e.grade+")":"")+(ag?" · 자산 등급 "+ag.grade+" "+ag.name+" (순자산 "+fmtEok(ag.net)+")":"")+"을 달성했어요!";
+  const c=drawResultCard({
+    accent:'#06b6d4', badge:'🧪', kicker:'무료 웹게임 · 인생 시뮬레이션',
+    gameTitle:'화학 전공 인생 시뮬레이션',
+    label:'최종 엔딩'+(e?' · 등급 '+e.grade:''),
+    headline:(e?e.title:'화학 전공 인생'),
+    stats:[['최종 나이','만 '+Math.floor(S.age)+'세'], ['최종 진로',track], ['자산 등급', ag?(ag.grade+' · '+ag.name):'-'], ['순자산', ag?fmtEok(ag.net):'-']],
+    link:'mkkplus1-star.github.io/chem-career-game/'
+  });
+  const b=$("shareCardBtn");
+  const orig=b?b.textContent:"";
+  const r=await shareResultCard(c,{fileName:'화학-전공-인생-시뮬레이션-결과카드.png', gameTitle:'화학 전공 인생 시뮬레이션', text:text, url:url});
+  if(r&&r.canceled) return;
+  if(b){ b.textContent=r&&r.ok?(r.how==='share'?'✅ 카드 공유 완료':'✅ 카드 저장 완료'):'카드 저장에 실패했어요'; setTimeout(()=>{ b.textContent=orig; },2200); }
 }
 
 /* ================= 광고: 애드센스 배너 · H5 보상형(adBreak) =================
@@ -3072,6 +3094,156 @@ document.getElementById('save-transfer-import').addEventListener('click',functio
 })();
 </script>
 <!-- save-transfer:end -->
+<script id="share-card-module">
+/* ===== 결과 공유 카드 (2026-12-20) — Canvas 1080×1350 PNG =====
+   게임 상태는 읽기만 하고 바꾸지 않는다. 브라우저에 Canvas·Blob 이 있으면 동작한다. */
+function _scRound(x, bx, by, bw, bh, r) {
+  x.beginPath();
+  x.moveTo(bx + r, by);
+  x.arcTo(bx + bw, by, bx + bw, by + bh, r);
+  x.arcTo(bx + bw, by + bh, bx, by + bh, r);
+  x.arcTo(bx, by + bh, bx, by, r);
+  x.arcTo(bx, by, bx + bw, by, r);
+  x.closePath();
+}
+function _scHexA(hex, a) {
+  var h = String(hex || '#2f6cf0').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function _scLighten(hex) {
+  var h = String(hex || '#2f6cf0').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  function mix(c) { return Math.round(c + (255 - c) * 0.55); }
+  return 'rgb(' + mix(r) + ',' + mix(g) + ',' + mix(b) + ')';
+}
+function _scFont(w, s) {
+  return w + ' ' + s + 'px "Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",sans-serif';
+}
+function _scWrap(x, text, size, maxW) {
+  x.font = _scFont(900, size);
+  var out = [], lines = String(text || '').split('\n');
+  for (var li = 0; li < lines.length; li++) {
+    var p = lines[li];
+    if (p === '') { out.push(''); continue; }
+    var line = '';
+    for (var i = 0; i < p.length; i++) {
+      var ch = p[i];
+      if (x.measureText(line + ch).width > maxW && line && !/[)\]!?.,:%;」』】〉》]/.test(ch)) {
+        out.push(line.replace(/\s+$/, ''));
+        line = ch === ' ' ? '' : ch;
+      } else line += ch;
+    }
+    if (line) out.push(line.replace(/\s+$/, ''));
+  }
+  return out;
+}
+function drawResultCard(o) {
+  o = o || {};
+  var W = 1080, H = 1350;
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d');
+  var acc = o.accent || '#2f6cf0';
+  var g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a1221'); g.addColorStop(1, '#16223c');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,0.05)'; x.lineWidth = 2;
+  for (var gx = 0; gx < W; gx += 48) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+  for (var gy = 0; gy < H; gy += 48) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+  var rg = x.createRadialGradient(140, 80, 40, 140, 80, 640);
+  rg.addColorStop(0, _scHexA(acc, 0.5)); rg.addColorStop(1, _scHexA(acc, 0));
+  x.fillStyle = rg; x.fillRect(0, 0, W, 900);
+  x.fillStyle = acc; x.fillRect(0, 0, W, 14);
+
+  var pad = 84;
+  x.fillStyle = acc; _scRound(x, pad, 84, 120, 120, 30); x.fill();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  var badge = String(o.badge || '🎮');
+  x.font = _scFont(900, /[\uac00-\ud7a3]/.test(badge) ? 66 : 62);
+  x.fillText(badge, pad + 60, 84 + 64);
+
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#f7faff'; x.font = _scFont(900, 40);
+  x.fillText(String(o.kicker || '무료 웹게임'), pad + 152, 136);
+  x.fillStyle = '#a6b6cc'; x.font = _scFont(500, 24);
+  x.fillText('CHEMTECH WEBTOOLS · ' + String(o.gameTitle || ''), pad + 152, 182);
+
+  var y = 300;
+  if (o.label) {
+    x.font = _scFont(700, 30);
+    var lw = Math.min(W - pad * 2, x.measureText(String(o.label)).width + 48);
+    x.fillStyle = _scHexA(acc, 0.28); _scRound(x, pad, y - 46, lw, 62, 31); x.fill();
+    x.fillStyle = _scLighten(acc); x.fillText(String(o.label), pad + 24, y - 2);
+    y += 94;
+  }
+  var hs = o.headlineSize || 86, lines = [];
+  for (;;) {
+    lines = _scWrap(x, o.headline || '', hs, W - pad * 2);
+    if ((lines.length <= 3) || hs <= 46) break;
+    hs -= 4;
+  }
+  x.fillStyle = '#ffffff'; x.font = _scFont(900, hs);
+  for (var i = 0; i < Math.min(lines.length, 3); i++) { x.fillText(lines[i], pad, y + hs - 8); y += Math.round(hs * 1.16); }
+  y += 22; x.fillStyle = acc; x.fillRect(pad, y, 110, 10); y += 56;
+
+  var st = (o.stats || []).slice(0, 4);
+  var gap = 22, bw = (W - pad * 2 - gap) / 2, bh = 150;
+  for (var j = 0; j < st.length; j++) {
+    var col = j % 2, row = Math.floor(j / 2);
+    var bx = pad + col * (bw + gap), by = y + row * (bh + gap);
+    x.fillStyle = 'rgba(255,255,255,0.06)'; _scRound(x, bx, by, bw, bh, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; _scRound(x, bx, by, bw, bh, 26); x.stroke();
+    x.fillStyle = '#9fb1c9'; x.font = _scFont(500, 27);
+    var k = String(st[j][0]), val = String(st[j][1]);
+    while (x.measureText(k).width > bw - 56 && x.font) { x.font = _scFont(500, parseInt(x.font.match(/(\d+)px/)[1], 10) - 2); }
+    x.fillText(k, bx + 28, by + 52);
+    var vs = 44; x.font = _scFont(900, vs);
+    while (x.measureText(val).width > bw - 56 && vs > 24) { vs -= 2; x.font = _scFont(900, vs); }
+    x.fillStyle = '#f7faff'; x.fillText(val, bx + 28, by + 118);
+  }
+
+  x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(pad, H - 124); x.lineTo(W - pad, H - 124); x.stroke();
+  x.fillStyle = '#a6b6cc'; x.font = _scFont(500, 30);
+  x.fillText(String(o.link || 'mkkplus1-star.github.io'), pad, H - 72);
+  x.textAlign = 'right'; x.fillStyle = _scLighten(acc); x.font = _scFont(900, 30);
+  x.fillText('무료 · 설치 없음', W - pad, H - 72);
+  x.textAlign = 'left';
+  return c;
+}
+function shareResultCard(canvas, o) {
+  o = o || {};
+  return new Promise(function (resolve) {
+    try {
+      canvas.toBlob(async function (blob) {
+        if (!blob) { resolve({ ok: false, reason: 'no-blob' }); return; }
+        var file = null;
+        try { file = new File([blob], o.fileName || 'result-card.png', { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            var shareText = (o.text || '') + (o.url ? '\n' + o.url : '');
+            await navigator.share({ files: [file], title: o.shareTitle || o.gameTitle || '', text: shareText });
+            resolve({ ok: true, how: 'share' }); return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') { resolve({ ok: false, canceled: true }); return; }
+          }
+        }
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = o.fileName || 'result-card.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+          resolve({ ok: true, how: 'download' });
+        } catch (e) { resolve({ ok: false, reason: String(e) }); }
+      }, 'image/png');
+    } catch (e) { resolve({ ok: false, reason: String(e) }); }
+  });
+}
+
+</script>
     <!-- 원스토어 Web 상품 전용 브리지 (원스토어 빌드에서만 로드) -->
     <script type="module" src="./one-bridge.js"></script>
     <!-- 원스토어 전면광고: 후반부 나이에서만 (빌드 전용 래퍼 · 게임 본문 무수정) -->
