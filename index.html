@@ -127,20 +127,31 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <!-- PWA-STORE-HEAD:END -->
-<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged — 2026-12-20 PC 메뉴 최적화(왼쪽 행동 메뉴) */
 @media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
-.wrap{max-width:1320px!important}
-body{padding-bottom:110px!important}
-header.hud{padding-left:20px!important;padding-right:20px!important}
-main{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:16px!important;align-items:start}
+body{padding-left:236px!important;padding-bottom:0!important}
+.wrap{max-width:1160px!important}
+nav.actionbar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:236px;z-index:35;
+  display:flex;flex-direction:column;overflow-y:auto;background:rgba(10,16,29,.97)!important;border-right:1px solid #1c2a44;border-top:none!important;
+  padding:14px 12px 16px!important;backdrop-filter:blur(8px)}
+nav.actionbar::before{content:"행동 메뉴";display:block;flex:none;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#64748b;padding:2px 4px 10px}
+#actionBar{display:flex!important;flex-direction:column;gap:8px;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+.act-btn{min-height:48px!important;padding:6px 12px!important;text-align:left;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px}
+.act-btn .t{font-size:14px!important;line-height:1.25}
+.act-btn .s{font-size:11px!important;margin-top:0;line-height:1.25}
+header.hud{padding-left:16px!important;padding-right:16px!important}
+header.hud>div:first-child>div:first-child{flex:1 1 auto;min-width:0}
+header.hud>div:first-child>div:nth-child(2){margin-left:auto}
+main{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:16px!important;align-items:start}
 main>*{margin-top:0!important}
 #ad-top{grid-column:1/-1}
-#storyCard{grid-row:span 2;padding:28px!important}
-#routeGrid{grid-template-columns:repeat(4,1fr)!important}
+#storyCard{grid-row:span 2;padding:26px!important}
+#routeGrid{grid-template-columns:repeat(3,1fr)!important}
+#routeGrid .route-card{word-break:keep-all}
 #collectBox{grid-template-columns:repeat(4,1fr)!important}
 main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type(6){grid-column:1/-1}
-#actionBar{max-width:1320px!important;gap:12px!important}
-.act-btn{min-height:64px;font-size:15px!important}
+#ad-bottom,main>p,main>details.cross-promo-fold{grid-column:1/-1;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+#save-transfer{max-width:1128px!important;width:calc(100% - 32px)!important;margin:10px auto 24px!important}
 .act-btn:hover,.route-card:hover,.opt-btn:hover{filter:brightness(1.15)}
 .modal-bg{align-items:center!important}
 .modal-card{max-width:760px!important;padding:30px!important}
