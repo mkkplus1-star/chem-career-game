@@ -43,30 +43,35 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
 </script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; background:#0a101d; color:#e8eef7; font-family:"Noto Sans KR",sans-serif;
+  html { scroll-behavior: smooth; overflow-x:hidden; }
+  body { margin:0; max-width:100%; overflow-x:hidden; background:#0a101d; color:#e8eef7; font-family:"Noto Sans KR",sans-serif;
          padding-bottom: calc(148px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  button { min-height:36px; font-family:inherit; cursor:pointer; }
+  button { min-height:40px; font-family:inherit; cursor:pointer; }
   button:disabled { cursor:not-allowed; opacity:.45; }
   .wrap { max-width:42rem; margin-left:auto; margin-right:auto; }
   .panel { background:#111a2b; border:1px solid #22314d; border-radius:18px; }
   .chip { background:#0d1626; border:1px solid #243650; border-radius:999px; padding:3px 8px; font-size:11px; white-space:nowrap; }
+  /* HUD 스탯 칩: sticky 헤더가 여러 줄로 불어나지 않게 한 줄 가로 스크롤 (페이지 가로 스크롤 아님) */
+  .hud-chips { display:flex; flex-wrap:nowrap; gap:6px; margin-top:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .hud-chips::-webkit-scrollbar { display:none; }
+  .hud-chips .chip { flex:0 0 auto; }
   .chip b { color:#7dd3fc; font-weight:800; }
   .bar { height:9px; background:#0a1220; border:1px solid #243650; border-radius:999px; overflow:hidden; }
   .bar > div { height:100%; border-radius:999px; transition:width .45s ease; }
   .act-btn { background:#16233a; border:1px solid #2b4066; border-radius:14px; color:#e8eef7;
              padding:7px 4px 6px; line-height:1.15; transition:transform .08s ease, background .15s ease;
-             min-width:0; width:100%; overflow-wrap:break-word; word-break:break-word; }
+             min-width:0; width:100%; min-height:48px; overflow-wrap:break-word; word-break:break-word; }
   .act-btn:active { transform:scale(.96); background:#1d2f4f; }
   .act-btn .t { display:block; font-size:13px; font-weight:800; overflow-wrap:break-word; word-break:break-word; }
   .act-btn .s { display:block; font-size:10px; color:#93a7c4; margin-top:2px; overflow-wrap:break-word; word-break:break-word; }
   #actionBar > * { min-width:0; }
-  .route-card { background:#0d1626; border:1px solid #22314d; border-radius:16px; padding:12px; }
+  .route-card { background:#0d1626; border:1px solid #22314d; border-radius:16px; padding:10px; min-width:0; }
   .route-card.ready { border-color:#0e7490; box-shadow:0 0 0 1px #0e7490 inset; }
   .route-card.current { border-color:#b45309; box-shadow:0 0 0 1px #b45309 inset; }
   .req-ok { color:#4ade80; } .req-no { color:#f87171; }
-  .opt-btn { width:100%; text-align:left; background:#16233a; border:1px solid #2b4066; border-radius:14px;
-             padding:13px 14px; font-size:15px; color:#e8eef7; line-height:1.45; }
+  .opt-btn { width:100%; min-height:48px; text-align:left; background:#16233a; border:1px solid #2b4066; border-radius:14px;
+             padding:12px 14px; font-size:15px; color:#e8eef7; line-height:1.45; overflow-wrap:break-word; }
+  .spend-btn { padding:9px 12px; font-size:14px; line-height:1.35; }
   .opt-btn:active { background:#1d2f4f; }
   .opt-btn.correct { background:#052e22; border-color:#10b981; }
   .opt-btn.wrong { background:#3b0f16; border-color:#ef4444; }
@@ -75,23 +80,23 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
               align-items:flex-end; justify-content:center; padding:12px;
               padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   @media (min-width:640px){ .modal-bg{ align-items:center; } }
-  .modal-card { background:#111a2b; border:1px solid #2b4066; border-radius:22px; width:100%;
-                max-width:560px; max-height:92vh; overflow-y:auto; padding:22px; animation:pop .22s ease; }
+  .modal-card { background:#111a2b; border:1px solid #2b4066; border-radius:22px; width:100%; min-width:0;
+                max-width:560px; max-height:92vh; max-height:92dvh; overflow-y:auto; overflow-x:hidden; padding:16px; animation:pop .22s ease; }
   .story-body { max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px; }
   @keyframes pop { from{ transform:translateY(14px); opacity:0; } to{ transform:none; opacity:1; } }
   @keyframes flash { 0%{ background:#164e63; } 100%{ background:#111a2b; } }
   .flash { animation:flash .8s ease; }
-  .log-item { border-left:3px solid #2b4066; padding:6px 0 6px 10px; font-size:13.5px; line-height:1.55; color:#c7d4e8; }
+  .log-item { border-left:3px solid #2b4066; padding:4px 0 4px 10px; font-size:13px; line-height:1.45; color:#c7d4e8; overflow-wrap:break-word; }
   .log-item.good { border-color:#10b981; } .log-item.bad { border-color:#ef4444; } .log-item.gold { border-color:#f59e0b; }
-  .tab-btn { border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; }
+  .tab-btn { min-height:40px; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; }
   .tab-btn.on { background:#0e7490; color:#fff; border-color:#0e7490; }
   .route-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .route-tabs::-webkit-scrollbar { display:none; }
-  .route-tab-btn { flex:0 0 auto; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; white-space:nowrap; }
+  .route-tab-btn { flex:0 0 auto; min-height:40px; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; white-space:nowrap; }
   .route-tab-btn.on { background:#0e7490; color:#fff; border-color:#0e7490; }
   .route-badge { display:inline-block; min-width:18px; text-align:center; border-radius:999px; padding:0 5px; margin-left:4px; font-size:11px; font-weight:900; background:#065f46; color:#a7f3d0; vertical-align:1px; }
   .route-tab-btn.on .route-badge { background:#ecfdf5; color:#065f46; }
-  .collect-item { background:#0d1626; border:1px solid #22314d; border-radius:12px; padding:10px 12px; font-size:13px; }
+  .collect-item { background:#0d1626; border:1px solid #22314d; border-radius:12px; padding:8px 10px; font-size:13px; min-width:0; overflow-wrap:break-word; }
   .collect-item.locked { opacity:.5; }
   nav.actionbar { position:fixed; bottom:0; left:0; right:0; z-index:40; }
   #actionBar { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
@@ -109,7 +114,8 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
   .ad-reward-btn:disabled { cursor:not-allowed; opacity:.5; }
   .ad-reward-btn .ad-r-label { display:block; font-size:12px; font-weight:800; }
   .ad-reward-btn .ad-r-left { display:block; font-size:10px; font-weight:700; margin-top:2px; color:#7dd3fc; }
-  details summary { cursor:pointer; min-height:36px; display:flex; align-items:center; font-weight:800; }
+  details summary { cursor:pointer; min-height:40px; display:flex; align-items:center; font-weight:800; }
+  .story-desc-details summary { min-height:32px; font-size:12px; font-weight:700; color:#7dd3fc; }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
 <!-- PWA-STORE-HEAD:BEGIN (ms-store/inject_pwa.py 자동 삽입. 손으로 고치지 말 것) -->
@@ -174,20 +180,20 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
         <div id="hudActions" class="text-[15px] font-black text-cyan-300">3회 남음</div>
       </div>
     </div>
-    <div id="hudChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+    <div id="hudChips" class="hud-chips" aria-label="스탯 (옆으로 밀어 보기)"></div>
   </header>
 
-  <main class="pt-3 space-y-3">
+  <main class="pt-2 space-y-2.5">
     <!-- 광고 슬롯(상단): 승인 전에는 플레이스홀더, AD_CONFIG를 채우면 애드센스 배너 -->
     <div id="ad-top" class="ad-slot" role="complementary" aria-label="광고"></div>
 
     <!-- Story / current position -->
-    <section id="storyCard" class="panel p-4" style="background:linear-gradient(135deg,#0c2436 0%,#111a2b 55%,#1a1a2e 100%);">
+    <section id="storyCard" class="panel p-3" style="background:linear-gradient(135deg,#0c2436 0%,#111a2b 55%,#1a1a2e 100%);">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div id="storyKicker" class="text-[12px] font-bold text-cyan-300">대학 생활</div>
           <h1 id="storyTitle" class="text-[22px] leading-tight font-black mt-0.5">화학 전공 신입생</h1>
-          <p id="storyDesc" class="text-[13.5px] text-slate-300 leading-relaxed mt-1.5"></p>
+          <details class="story-desc-details"><summary>설명 보기</summary><p id="storyDesc" class="text-[13px] text-slate-300 leading-relaxed"></p></details>
         </div>
         <div class="shrink-0 text-center rounded-2xl px-3 py-2" style="background:#0d1626;border:1px solid #243650;">
           <div class="text-[10px] text-slate-400">연봉·수입</div>
@@ -195,7 +201,7 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
           <div id="storyYears" class="text-[10px] text-slate-400 mt-0.5">입학 1년차</div>
         </div>
       </div>
-      <div id="goalBox" class="mt-3 rounded-2xl p-3" style="background:rgba(13,22,38,.75);border:1px solid #243650;"></div>
+      <div id="goalBox" class="mt-2 rounded-2xl p-3" style="background:rgba(13,22,38,.75);border:1px solid #243650;"></div>
       <div id="storyBtns" class="flex flex-wrap gap-2 mt-3"></div>
     </section>
 
@@ -210,33 +216,36 @@ main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type
     </section>
 
     <!-- Log -->
-    <section class="panel p-4">
-      <h2 class="text-[15px] font-black mb-2">기록</h2>
-      <div id="logBox" class="space-y-1.5"></div>
+    <section class="panel p-3">
+      <h2 class="text-[15px] font-black mb-1.5">기록</h2>
+      <div id="logBox" class="space-y-1"></div>
+      <button id="logToggleBtn" class="w-full mt-2 rounded-xl border border-slate-600 text-slate-300 text-[13px] font-bold" onclick="toggleLog()" aria-expanded="false">이전 기록 더보기</button>
     </section>
 
     <!-- Routes -->
-    <section class="panel p-4">
+    <section class="panel p-3">
       <div class="flex items-baseline justify-between gap-2 flex-wrap">
         <h2 class="text-[17px] font-black">진로 도전</h2>
-        <span class="text-[12px] text-slate-400">조건을 채우고 관문 시험에 합격하면 진로가 열립니다</span>
+        <span class="hidden sm:inline text-[12px] text-slate-400">조건을 채우고 관문 시험에 합격하면 진로가 열립니다</span>
       </div>
-      <div id="routeTabs" class="route-tabs mt-3" role="tablist" aria-label="진로 분류"></div>
-      <div id="routeGrid" class="grid sm:grid-cols-2 gap-2.5 mt-2.5"></div>
+      <div id="routeTabs" class="route-tabs mt-2" role="tablist" aria-label="진로 분류"></div>
+      <div id="routeGrid" class="grid sm:grid-cols-2 gap-2 mt-2"></div>
     </section>
 
     <!-- Collections -->
-    <section class="panel p-4">
-      <h2 class="text-[17px] font-black">도감</h2>
-      <div class="flex gap-2 mt-2.5" role="tablist" aria-label="도감 종류">
+    <section class="panel p-3">
+      <details id="collectDetails">
+      <summary class="text-[17px] font-black">도감 <span class="text-[12px] font-bold text-slate-400 ml-1">자격증·업적·엔딩</span></summary>
+      <div class="flex gap-2 mt-2" role="tablist" aria-label="도감 종류">
         <button class="tab-btn on" data-tab="certs">자격증</button>
         <button class="tab-btn" data-tab="achieve">업적</button>
         <button class="tab-btn" data-tab="endings">엔딩</button>
       </div>
-      <div id="collectBox" class="grid sm:grid-cols-2 gap-2 mt-3"></div>
+      <div id="collectBox" class="grid grid-cols-2 gap-1.5 mt-2"></div>
+      </details>
     </section>
 
-    <section class="panel p-4">
+    <section class="panel p-3">
       <details>
         <summary>게임 방법</summary>
         <div class="text-[13.5px] text-slate-300 leading-relaxed space-y-2 mt-1">
@@ -2111,9 +2120,9 @@ function showSpend(){
     const extra = it.subOf?it.subOf(S):(it.id==="invest"?"현재 투자금 "+fmt(S.invest||0)+"만원":"");
     const sub = (done?"구매 완료":extra)+
       (done?"":(afford?" · 보유 자금 "+fmt(S.money)+"만원":" · 자금 부족 (필요 "+fmt(cost)+"만원)"));
-    return '<button class="opt-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
-      '<b>'+name+' · -'+fmt(cost)+'만원</b><br>'+
-      '<span class="text-[12px] text-slate-400">'+it.desc+'</span><br>'+
+    return '<button class="opt-btn spend-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
+      '<b>'+name+' · -'+fmt(cost)+'만원</b> '+
+      '<span class="text-[11.5px] text-slate-400">'+it.desc+'</span><br>'+
       '<span class="text-[12px] text-amber-300 font-bold">'+fx+'</span>'+
       '<span class="text-[12px] text-slate-500"> '+sub+'</span></button>';
   }).join("");
@@ -2392,7 +2401,7 @@ function endWith(key){
     '<p class="text-[12px] text-slate-400 mt-3">수집한 엔딩 '+unlockedEndings.size+' / '+Object.keys(ENDINGS).length+'종</p>'+
     '<button class="w-full mt-4 py-3.5 rounded-2xl bg-amber-600 font-black text-[16px]" onclick="restartGame()">새 인생 시작하기</button>'+
     '<button id="shareBtn" class="w-full mt-2 py-3 rounded-2xl border border-cyan-700 text-cyan-200 font-bold" onclick="shareEnding()">결과 공유하기</button>'+
-    '<button class="w-full mt-2 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal();collectTab=\'endings\';render()">엔딩 도감 보기</button></div>');
+    '<button class="w-full mt-2 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal();collectTab=\'endings\';var cd=document.getElementById(\'collectDetails\');if(cd)cd.open=true;render()">엔딩 도감 보기</button></div>');
   render();
 }
 
@@ -2511,6 +2520,7 @@ function renderRoutes(){
   $("routeGrid").innerHTML = group.keys.map(k=>{
     const t=TRACKS[k], av=routeAvailable(k), cur=S.track===k, open=routeOpen.has(k);
     const reqs=reqList(t.req), met=reqs.filter(r=>r.ok).length;
+    const shownReqs=open?reqs:reqs.filter(r=>!r.ok); // 접힌 카드: 부족한 조건만 (전체는 상세에서)
     const detail = !open ? "" :
       '<p class="text-[12px] text-slate-400 leading-relaxed mt-2">'+t.desc+'</p>'+
       '<div class="text-[11.5px] text-slate-400 mt-1.5">연봉 '+(SALARY[k]||SALARY[t.cat]).map(fmt).join(' → ')+'만원</div>'+
@@ -2523,7 +2533,7 @@ function renderRoutes(){
       '<div class="flex items-baseline justify-between gap-2 mt-1">'+
       '<span class="text-[12.5px] font-bold text-amber-300">초봉 '+fmt((SALARY[k]||SALARY[t.cat])[0])+'만원</span>'+
       '<span class="text-[11px] text-slate-500">조건 '+met+'/'+reqs.length+' 충족</span></div>'+
-      '<div class="flex flex-wrap gap-1 mt-1.5">'+reqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
+      '<div class="flex flex-wrap gap-1 mt-1.5">'+(shownReqs.length?shownReqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join(""):'<span class="chip req-ok" style="font-size:11px;">✓ 조건 모두 충족</span>')+'</div>'+
       detail+
       '<div class="flex gap-2 mt-2.5">'+
       '<button class="flex-1 py-2.5 rounded-xl font-black text-[14px] '+(av.ok?"bg-cyan-700":"bg-slate-800 text-slate-400")+'" '+
@@ -2554,9 +2564,14 @@ function renderCollect(){
   }
   $("collectBox").innerHTML=html;
 }
+let logExpanded=false; // UI 전용: 기본 최근 5줄, 더보기로 12줄
+function toggleLog(){ logExpanded=!logExpanded; renderLog(); }
 function renderLog(){
-  $("logBox").innerHTML=S.log.slice(0,12).map(l=>'<div class="log-item '+l.kind+'">'+l.text+'</div>').join("") ||
+  $("logBox").innerHTML=S.log.slice(0,logExpanded?12:5).map(l=>'<div class="log-item '+l.kind+'">'+l.text+'</div>').join("") ||
     '<div class="log-item">기록이 없습니다.</div>';
+  const b=$("logToggleBtn");
+  if(b){ b.style.display=S.log.length>5?"":"none"; b.textContent=logExpanded?"기록 접기":"이전 기록 더보기";
+         b.setAttribute("aria-expanded",logExpanded?"true":"false"); }
 }
 
 /* ================= 일일 보상·도전 과제·결과 공유 (밸런스·문항과 무관) ================= */
@@ -2999,7 +3014,7 @@ showModal('<div class="text-center">'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+totalQ+'</div><div class="text-[11px] text-slate-400">퀴즈 문항</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+(Object.keys(TRACKS).length-1)+'</div><div class="text-[11px] text-slate-400">진로 루트</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+Object.keys(ENDINGS).length+'</div><div class="text-[11px] text-slate-400">엔딩</div></div></div>'+
-  '<p class="text-[12.5px] text-slate-400 leading-relaxed mt-3 text-left">행동을 할 때마다 시간이 흘러, 한 기간 행동 3회(최대 체력에 따라 4·5회)를 다 쓰면 자동으로 마감·정산됩니다. 휴식도 행동 1회를 소모합니다. 대학은 학기당 2기간, 진로 확정 후에는 1기간이 1년입니다. 기업 진로는 4학년부터 도전할 수 있고, 합격하면 입사 확정 후 졸업과 함께 입사합니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p>'+
+  '<details class="mt-2 text-left"><summary class="text-[13px] text-cyan-300" style="justify-content:center">플레이 방법 보기</summary><p class="text-[12.5px] text-slate-400 leading-relaxed mt-1">행동을 할 때마다 시간이 흘러, 한 기간 행동 3회(최대 체력에 따라 4·5회)를 다 쓰면 자동으로 마감·정산됩니다. 휴식도 행동 1회를 소모합니다. 대학은 학기당 2기간, 진로 확정 후에는 1기간이 1년입니다. 기업 진로는 4학년부터 도전할 수 있고, 합격하면 입사 확정 후 졸업과 함께 입사합니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p></details>'+
   '<button class="w-full mt-5 py-4 rounded-2xl bg-cyan-700 font-black text-[17px]" onclick="startPrologue()">입학하기</button></div>');
 }
 </script>

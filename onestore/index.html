@@ -5,12 +5,26 @@
     <script>window.__ONESTORE_BUILD__ = true;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
-<title>화학 전공 인생 시뮬레이션</title>
-<meta name="description" content="화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 인생 시뮬레이션 게임. 일반화학·유기화학·물리화학·화공양론 퀴즈로 학점·자격증·실적을 쌓고 취업·대학원·로스쿨·국가고시 관문을 뚫어 브라우저에서 무료로 플레이.">
+
+<title>화학 전공 인생 시뮬레이션 — 신입생부터 노벨화학상까지 | 무료 웹게임</title>
+<meta name="keywords" content="화학, 화학공학과, 화학공학, 인생시뮬레이션, 육성게임, 취업, 퀴즈, 대학생, 진로, 노벨상">
+<meta name="description" content="화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 인생 시뮬레이션 게임. 화학·토익 퀴즈 522문항으로 학점·자격증·실적을 쌓고 진로 16루트·엔딩 34종을 여는 무료 웹게임.">
 <meta property="og:title" content="화학 전공 인생 시뮬레이션">
-<meta property="og:description" content="화학 전공 신입생 → 취업·대학원·전문직 → CEO·석좌교수·명의. 화학 퀴즈로 키우는 무료 인생 시뮬레이션 웹게임.">
+<meta property="og:description" content="화학 전공 신입생 → 취업·대학원·전문직 → CEO·석좌교수·노벨화학상. 퀴즈 522문항·진로 16루트·엔딩 34종 무료 인생 시뮬레이션.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="케미테크 웹툴">
+<meta property="og:url" content="https://mkkplus1-star.github.io/chem-career-game/">
+<meta property="og:image" content="https://mkkplus1-star.github.io/chem-career-game/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="화학 전공 인생 시뮬레이션 — 무료 웹게임">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="화학 전공 인생 시뮬레이션">
+<meta name="twitter:description" content="화학 전공 신입생 → 취업·대학원·전문직 → CEO·석좌교수·노벨화학상. 퀴즈 522문항·진로 16루트·엔딩 34종 무료 인생 시뮬레이션.">
+<meta name="twitter:image" content="https://mkkplus1-star.github.io/chem-career-game/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "화학 전공 인생 시뮬레이션", "url": "https://mkkplus1-star.github.io/chem-career-game/", "description": "화학 전공 신입생으로 시작해 노벨화학상·그룹 CEO·석좌교수·명의까지 키우는 인생 시뮬레이션 게임. 일반화학·유기화학·물리화학·화공양론 퀴즈로 학점·자격증·실적을 쌓는다.", "image": "https://mkkplus1-star.github.io/chem-career-game/og-image.png", "inLanguage": "ko-KR", "genre": ["시뮬레이션", "퀴즈"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
 <meta name="theme-color" content="#0a101d">
 <link rel="canonical" href="https://mkkplus1-star.github.io/chem-career-game/onestore/">
 
@@ -30,30 +44,35 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
 </script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; background:#0a101d; color:#e8eef7; font-family:"Noto Sans KR",sans-serif;
+  html { scroll-behavior: smooth; overflow-x:hidden; }
+  body { margin:0; max-width:100%; overflow-x:hidden; background:#0a101d; color:#e8eef7; font-family:"Noto Sans KR",sans-serif;
          padding-bottom: calc(148px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  button { min-height:36px; font-family:inherit; cursor:pointer; }
+  button { min-height:40px; font-family:inherit; cursor:pointer; }
   button:disabled { cursor:not-allowed; opacity:.45; }
   .wrap { max-width:42rem; margin-left:auto; margin-right:auto; }
   .panel { background:#111a2b; border:1px solid #22314d; border-radius:18px; }
   .chip { background:#0d1626; border:1px solid #243650; border-radius:999px; padding:3px 8px; font-size:11px; white-space:nowrap; }
+  /* HUD 스탯 칩: sticky 헤더가 여러 줄로 불어나지 않게 한 줄 가로 스크롤 (페이지 가로 스크롤 아님) */
+  .hud-chips { display:flex; flex-wrap:nowrap; gap:6px; margin-top:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .hud-chips::-webkit-scrollbar { display:none; }
+  .hud-chips .chip { flex:0 0 auto; }
   .chip b { color:#7dd3fc; font-weight:800; }
   .bar { height:9px; background:#0a1220; border:1px solid #243650; border-radius:999px; overflow:hidden; }
   .bar > div { height:100%; border-radius:999px; transition:width .45s ease; }
   .act-btn { background:#16233a; border:1px solid #2b4066; border-radius:14px; color:#e8eef7;
              padding:7px 4px 6px; line-height:1.15; transition:transform .08s ease, background .15s ease;
-             min-width:0; width:100%; overflow-wrap:break-word; word-break:break-word; }
+             min-width:0; width:100%; min-height:48px; overflow-wrap:break-word; word-break:break-word; }
   .act-btn:active { transform:scale(.96); background:#1d2f4f; }
   .act-btn .t { display:block; font-size:13px; font-weight:800; overflow-wrap:break-word; word-break:break-word; }
   .act-btn .s { display:block; font-size:10px; color:#93a7c4; margin-top:2px; overflow-wrap:break-word; word-break:break-word; }
   #actionBar > * { min-width:0; }
-  .route-card { background:#0d1626; border:1px solid #22314d; border-radius:16px; padding:12px; }
+  .route-card { background:#0d1626; border:1px solid #22314d; border-radius:16px; padding:10px; min-width:0; }
   .route-card.ready { border-color:#0e7490; box-shadow:0 0 0 1px #0e7490 inset; }
   .route-card.current { border-color:#b45309; box-shadow:0 0 0 1px #b45309 inset; }
   .req-ok { color:#4ade80; } .req-no { color:#f87171; }
-  .opt-btn { width:100%; text-align:left; background:#16233a; border:1px solid #2b4066; border-radius:14px;
-             padding:13px 14px; font-size:15px; color:#e8eef7; line-height:1.45; }
+  .opt-btn { width:100%; min-height:48px; text-align:left; background:#16233a; border:1px solid #2b4066; border-radius:14px;
+             padding:12px 14px; font-size:15px; color:#e8eef7; line-height:1.45; overflow-wrap:break-word; }
+  .spend-btn { padding:9px 12px; font-size:14px; line-height:1.35; }
   .opt-btn:active { background:#1d2f4f; }
   .opt-btn.correct { background:#052e22; border-color:#10b981; }
   .opt-btn.wrong { background:#3b0f16; border-color:#ef4444; }
@@ -62,23 +81,23 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
               align-items:flex-end; justify-content:center; padding:12px;
               padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   @media (min-width:640px){ .modal-bg{ align-items:center; } }
-  .modal-card { background:#111a2b; border:1px solid #2b4066; border-radius:22px; width:100%;
-                max-width:560px; max-height:92vh; overflow-y:auto; padding:22px; animation:pop .22s ease; }
+  .modal-card { background:#111a2b; border:1px solid #2b4066; border-radius:22px; width:100%; min-width:0;
+                max-width:560px; max-height:92vh; max-height:92dvh; overflow-y:auto; overflow-x:hidden; padding:16px; animation:pop .22s ease; }
   .story-body { max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px; }
   @keyframes pop { from{ transform:translateY(14px); opacity:0; } to{ transform:none; opacity:1; } }
   @keyframes flash { 0%{ background:#164e63; } 100%{ background:#111a2b; } }
   .flash { animation:flash .8s ease; }
-  .log-item { border-left:3px solid #2b4066; padding:6px 0 6px 10px; font-size:13.5px; line-height:1.55; color:#c7d4e8; }
+  .log-item { border-left:3px solid #2b4066; padding:4px 0 4px 10px; font-size:13px; line-height:1.45; color:#c7d4e8; overflow-wrap:break-word; }
   .log-item.good { border-color:#10b981; } .log-item.bad { border-color:#ef4444; } .log-item.gold { border-color:#f59e0b; }
-  .tab-btn { border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; }
+  .tab-btn { min-height:40px; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; }
   .tab-btn.on { background:#0e7490; color:#fff; border-color:#0e7490; }
   .route-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .route-tabs::-webkit-scrollbar { display:none; }
-  .route-tab-btn { flex:0 0 auto; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; white-space:nowrap; }
+  .route-tab-btn { flex:0 0 auto; min-height:40px; border-radius:999px; padding:7px 12px; font-size:13px; font-weight:700; background:#0d1626; border:1px solid #243650; color:#93a7c4; white-space:nowrap; }
   .route-tab-btn.on { background:#0e7490; color:#fff; border-color:#0e7490; }
   .route-badge { display:inline-block; min-width:18px; text-align:center; border-radius:999px; padding:0 5px; margin-left:4px; font-size:11px; font-weight:900; background:#065f46; color:#a7f3d0; vertical-align:1px; }
   .route-tab-btn.on .route-badge { background:#ecfdf5; color:#065f46; }
-  .collect-item { background:#0d1626; border:1px solid #22314d; border-radius:12px; padding:10px 12px; font-size:13px; }
+  .collect-item { background:#0d1626; border:1px solid #22314d; border-radius:12px; padding:8px 10px; font-size:13px; min-width:0; overflow-wrap:break-word; }
   .collect-item.locked { opacity:.5; }
   nav.actionbar { position:fixed; bottom:0; left:0; right:0; z-index:40; }
   #actionBar { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
@@ -96,9 +115,31 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
   .ad-reward-btn:disabled { cursor:not-allowed; opacity:.5; }
   .ad-reward-btn .ad-r-label { display:block; font-size:12px; font-weight:800; }
   .ad-reward-btn .ad-r-left { display:block; font-size:10px; font-weight:700; margin-top:2px; color:#7dd3fc; }
-  details summary { cursor:pointer; min-height:36px; display:flex; align-items:center; font-weight:800; }
+  details summary { cursor:pointer; min-height:40px; display:flex; align-items:center; font-weight:800; }
+  .story-desc-details summary { min-height:32px; font-size:12px; font-weight:700; color:#7dd3fc; }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+@media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:1320px!important}
+body{padding-bottom:110px!important}
+header.hud{padding-left:20px!important;padding-right:20px!important}
+main{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:16px!important;align-items:start}
+main>*{margin-top:0!important}
+#ad-top{grid-column:1/-1}
+#storyCard{grid-row:span 2;padding:28px!important}
+#routeGrid{grid-template-columns:repeat(4,1fr)!important}
+#collectBox{grid-template-columns:repeat(4,1fr)!important}
+main>section:nth-of-type(4),main>section:nth-of-type(5),main>section:nth-of-type(6){grid-column:1/-1}
+#actionBar{max-width:1320px!important;gap:12px!important}
+.act-btn{min-height:64px;font-size:15px!important}
+.act-btn:hover,.route-card:hover,.opt-btn:hover{filter:brightness(1.15)}
+.modal-bg{align-items:center!important}
+.modal-card{max-width:760px!important;padding:30px!important}
+#logBox{max-height:300px;overflow-y:auto}
+}
+</style>
+<style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
 </head>
 <body>
 <div class="wrap max-w-2xl mx-auto px-3 sm:px-4">
@@ -131,20 +172,20 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
         <div id="hudActions" class="text-[15px] font-black text-cyan-300">3회 남음</div>
       </div>
     </div>
-    <div id="hudChips" class="flex flex-wrap gap-1.5 mt-2"></div>
+    <div id="hudChips" class="hud-chips" aria-label="스탯 (옆으로 밀어 보기)"></div>
   </header>
 
-  <main class="pt-3 space-y-3">
+  <main class="pt-2 space-y-2.5">
     <!-- 광고 슬롯(상단): 승인 전에는 플레이스홀더, AD_CONFIG를 채우면 애드센스 배너 -->
     <div id="ad-top" class="ad-slot" role="complementary" aria-label="광고"></div>
 
     <!-- Story / current position -->
-    <section id="storyCard" class="panel p-4" style="background:linear-gradient(135deg,#0c2436 0%,#111a2b 55%,#1a1a2e 100%);">
+    <section id="storyCard" class="panel p-3" style="background:linear-gradient(135deg,#0c2436 0%,#111a2b 55%,#1a1a2e 100%);">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div id="storyKicker" class="text-[12px] font-bold text-cyan-300">대학 생활</div>
           <h1 id="storyTitle" class="text-[22px] leading-tight font-black mt-0.5">화학 전공 신입생</h1>
-          <p id="storyDesc" class="text-[13.5px] text-slate-300 leading-relaxed mt-1.5"></p>
+          <details class="story-desc-details"><summary>설명 보기</summary><p id="storyDesc" class="text-[13px] text-slate-300 leading-relaxed"></p></details>
         </div>
         <div class="shrink-0 text-center rounded-2xl px-3 py-2" style="background:#0d1626;border:1px solid #243650;">
           <div class="text-[10px] text-slate-400">연봉·수입</div>
@@ -152,7 +193,7 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
           <div id="storyYears" class="text-[10px] text-slate-400 mt-0.5">입학 1년차</div>
         </div>
       </div>
-      <div id="goalBox" class="mt-3 rounded-2xl p-3" style="background:rgba(13,22,38,.75);border:1px solid #243650;"></div>
+      <div id="goalBox" class="mt-2 rounded-2xl p-3" style="background:rgba(13,22,38,.75);border:1px solid #243650;"></div>
       <div id="storyBtns" class="flex flex-wrap gap-2 mt-3"></div>
     </section>
 
@@ -167,33 +208,36 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
     </section>
 
     <!-- Log -->
-    <section class="panel p-4">
-      <h2 class="text-[15px] font-black mb-2">기록</h2>
-      <div id="logBox" class="space-y-1.5"></div>
+    <section class="panel p-3">
+      <h2 class="text-[15px] font-black mb-1.5">기록</h2>
+      <div id="logBox" class="space-y-1"></div>
+      <button id="logToggleBtn" class="w-full mt-2 rounded-xl border border-slate-600 text-slate-300 text-[13px] font-bold" onclick="toggleLog()" aria-expanded="false">이전 기록 더보기</button>
     </section>
 
     <!-- Routes -->
-    <section class="panel p-4">
+    <section class="panel p-3">
       <div class="flex items-baseline justify-between gap-2 flex-wrap">
         <h2 class="text-[17px] font-black">진로 도전</h2>
-        <span class="text-[12px] text-slate-400">조건을 채우고 관문 시험에 합격하면 진로가 열립니다</span>
+        <span class="hidden sm:inline text-[12px] text-slate-400">조건을 채우고 관문 시험에 합격하면 진로가 열립니다</span>
       </div>
-      <div id="routeTabs" class="route-tabs mt-3" role="tablist" aria-label="진로 분류"></div>
-      <div id="routeGrid" class="grid sm:grid-cols-2 gap-2.5 mt-2.5"></div>
+      <div id="routeTabs" class="route-tabs mt-2" role="tablist" aria-label="진로 분류"></div>
+      <div id="routeGrid" class="grid sm:grid-cols-2 gap-2 mt-2"></div>
     </section>
 
     <!-- Collections -->
-    <section class="panel p-4">
-      <h2 class="text-[17px] font-black">도감</h2>
-      <div class="flex gap-2 mt-2.5" role="tablist" aria-label="도감 종류">
+    <section class="panel p-3">
+      <details id="collectDetails">
+      <summary class="text-[17px] font-black">도감 <span class="text-[12px] font-bold text-slate-400 ml-1">자격증·업적·엔딩</span></summary>
+      <div class="flex gap-2 mt-2" role="tablist" aria-label="도감 종류">
         <button class="tab-btn on" data-tab="certs">자격증</button>
         <button class="tab-btn" data-tab="achieve">업적</button>
         <button class="tab-btn" data-tab="endings">엔딩</button>
       </div>
-      <div id="collectBox" class="grid sm:grid-cols-2 gap-2 mt-3"></div>
+      <div id="collectBox" class="grid grid-cols-2 gap-1.5 mt-2"></div>
+      </details>
     </section>
 
-    <section class="panel p-4">
+    <section class="panel p-3">
       <details>
         <summary>게임 방법</summary>
         <div class="text-[13.5px] text-slate-300 leading-relaxed space-y-2 mt-1">
@@ -208,7 +252,7 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
     <div id="ad-bottom" class="ad-slot" role="complementary" aria-label="광고"></div>
 
     <p class="text-center text-[11px] text-slate-500 pb-2">퀴즈 <span id="qCount"></span>문항 · 엔딩 <span id="eCount"></span>종</p>
-    <p class="text-center text-[11px] text-slate-500 pb-2 -mt-1">다른 게임 · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/pro-reporter-game/">프로신고러 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/hazmat-expert-game/">위험물 전문가 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/human-or-ai-game/">인간인가 AI인가</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/cafe-owner-game/">카페 사장 키우기</a></p>
+    <p class="cross-promo text-center text-slate-400 pb-2">🎮 다른 게임도 해보기<br> <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/pro-reporter-game/">프로신고러 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/hazmat-expert-game/">위험물 전문가 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/human-or-ai-game/">인간인가 AI인가</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/cafe-owner-game/">카페 사장 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/family-legacy-game/">충신이냐 역적이냐: 2000년 가문 키우기</a> · <a class="underline underline-offset-2 hover:text-slate-300" target="_blank" rel="noopener" href="https://mkkplus1-star.github.io/#games">웹게임 모음</a></p>
   </main>
 </div>
 
@@ -2068,9 +2112,9 @@ function showSpend(){
     const extra = it.subOf?it.subOf(S):(it.id==="invest"?"현재 투자금 "+fmt(S.invest||0)+"만원":"");
     const sub = (done?"구매 완료":extra)+
       (done?"":(afford?" · 보유 자금 "+fmt(S.money)+"만원":" · 자금 부족 (필요 "+fmt(cost)+"만원)"));
-    return '<button class="opt-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
-      '<b>'+name+' · -'+fmt(cost)+'만원</b><br>'+
-      '<span class="text-[12px] text-slate-400">'+it.desc+'</span><br>'+
+    return '<button class="opt-btn spend-btn" '+((done||!afford)?"disabled":"")+' onclick="doSpend(\''+it.id+'\')">'+
+      '<b>'+name+' · -'+fmt(cost)+'만원</b> '+
+      '<span class="text-[11.5px] text-slate-400">'+it.desc+'</span><br>'+
       '<span class="text-[12px] text-amber-300 font-bold">'+fx+'</span>'+
       '<span class="text-[12px] text-slate-500"> '+sub+'</span></button>';
   }).join("");
@@ -2349,7 +2393,7 @@ function endWith(key){
     '<p class="text-[12px] text-slate-400 mt-3">수집한 엔딩 '+unlockedEndings.size+' / '+Object.keys(ENDINGS).length+'종</p>'+
     '<button class="w-full mt-4 py-3.5 rounded-2xl bg-amber-600 font-black text-[16px]" onclick="restartGame()">새 인생 시작하기</button>'+
     '<button id="shareBtn" class="w-full mt-2 py-3 rounded-2xl border border-cyan-700 text-cyan-200 font-bold" onclick="shareEnding()">결과 공유하기</button>'+
-    '<button class="w-full mt-2 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal();collectTab=\'endings\';render()">엔딩 도감 보기</button></div>');
+    '<button class="w-full mt-2 py-3 rounded-2xl border border-slate-600 font-bold" onclick="closeModal();collectTab=\'endings\';var cd=document.getElementById(\'collectDetails\');if(cd)cd.open=true;render()">엔딩 도감 보기</button></div>');
   render();
 }
 
@@ -2468,6 +2512,7 @@ function renderRoutes(){
   $("routeGrid").innerHTML = group.keys.map(k=>{
     const t=TRACKS[k], av=routeAvailable(k), cur=S.track===k, open=routeOpen.has(k);
     const reqs=reqList(t.req), met=reqs.filter(r=>r.ok).length;
+    const shownReqs=open?reqs:reqs.filter(r=>!r.ok); // 접힌 카드: 부족한 조건만 (전체는 상세에서)
     const detail = !open ? "" :
       '<p class="text-[12px] text-slate-400 leading-relaxed mt-2">'+t.desc+'</p>'+
       '<div class="text-[11.5px] text-slate-400 mt-1.5">연봉 '+(SALARY[k]||SALARY[t.cat]).map(fmt).join(' → ')+'만원</div>'+
@@ -2480,7 +2525,7 @@ function renderRoutes(){
       '<div class="flex items-baseline justify-between gap-2 mt-1">'+
       '<span class="text-[12.5px] font-bold text-amber-300">초봉 '+fmt((SALARY[k]||SALARY[t.cat])[0])+'만원</span>'+
       '<span class="text-[11px] text-slate-500">조건 '+met+'/'+reqs.length+' 충족</span></div>'+
-      '<div class="flex flex-wrap gap-1 mt-1.5">'+reqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join("")+'</div>'+
+      '<div class="flex flex-wrap gap-1 mt-1.5">'+(shownReqs.length?shownReqs.map(r=>'<span class="chip '+(r.ok?"req-ok":"req-no")+'" style="font-size:11px;">'+(r.ok?"✓ ":"✗ ")+r.text+'</span>').join(""):'<span class="chip req-ok" style="font-size:11px;">✓ 조건 모두 충족</span>')+'</div>'+
       detail+
       '<div class="flex gap-2 mt-2.5">'+
       '<button class="flex-1 py-2.5 rounded-xl font-black text-[14px] '+(av.ok?"bg-cyan-700":"bg-slate-800 text-slate-400")+'" '+
@@ -2511,9 +2556,14 @@ function renderCollect(){
   }
   $("collectBox").innerHTML=html;
 }
+let logExpanded=false; // UI 전용: 기본 최근 5줄, 더보기로 12줄
+function toggleLog(){ logExpanded=!logExpanded; renderLog(); }
 function renderLog(){
-  $("logBox").innerHTML=S.log.slice(0,12).map(l=>'<div class="log-item '+l.kind+'">'+l.text+'</div>').join("") ||
+  $("logBox").innerHTML=S.log.slice(0,logExpanded?12:5).map(l=>'<div class="log-item '+l.kind+'">'+l.text+'</div>').join("") ||
     '<div class="log-item">기록이 없습니다.</div>';
+  const b=$("logToggleBtn");
+  if(b){ b.style.display=S.log.length>5?"":"none"; b.textContent=logExpanded?"기록 접기":"이전 기록 더보기";
+         b.setAttribute("aria-expanded",logExpanded?"true":"false"); }
 }
 
 /* ================= 일일 보상·도전 과제·결과 공유 (밸런스·문항과 무관) ================= */
@@ -2947,10 +2997,58 @@ showModal('<div class="text-center">'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+totalQ+'</div><div class="text-[11px] text-slate-400">퀴즈 문항</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+(Object.keys(TRACKS).length-1)+'</div><div class="text-[11px] text-slate-400">진로 루트</div></div>'+
   '<div class="collect-item"><div class="font-black text-[18px] text-cyan-300">'+Object.keys(ENDINGS).length+'</div><div class="text-[11px] text-slate-400">엔딩</div></div></div>'+
-  '<p class="text-[12.5px] text-slate-400 leading-relaxed mt-3 text-left">행동을 할 때마다 시간이 흘러, 한 기간 행동 3회(최대 체력에 따라 4·5회)를 다 쓰면 자동으로 마감·정산됩니다. 휴식도 행동 1회를 소모합니다. 대학은 학기당 2기간, 진로 확정 후에는 1기간이 1년입니다. 기업 진로는 4학년부터 도전할 수 있고, 합격하면 입사 확정 후 졸업과 함께 입사합니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p>'+
+  '<details class="mt-2 text-left"><summary class="text-[13px] text-cyan-300" style="justify-content:center">플레이 방법 보기</summary><p class="text-[12.5px] text-slate-400 leading-relaxed mt-1">행동을 할 때마다 시간이 흘러, 한 기간 행동 3회(최대 체력에 따라 4·5회)를 다 쓰면 자동으로 마감·정산됩니다. 휴식도 행동 1회를 소모합니다. 대학은 학기당 2기간, 진로 확정 후에는 1기간이 1년입니다. 기업 진로는 4학년부터 도전할 수 있고, 합격하면 입사 확정 후 졸업과 함께 입사합니다. 스트레스 100이면 번아웃 엔딩이니 휴식으로 관리하세요.</p></details>'+
   '<button class="w-full mt-5 py-4 rounded-2xl bg-cyan-700 font-black text-[17px]" onclick="startPrologue()">입학하기</button></div>');
 }
 </script>
+<!-- save-transfer:begin -->
+<details id="save-transfer" style="max-width:720px;width:calc(100% - 24px);margin:10px auto 110px;border:1px solid rgba(148,163,184,.35);border-radius:12px;background:rgba(15,23,42,.55);color:#e2e8f0;font-family:inherit;overflow:hidden">
+<summary style="padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;text-align:center;opacity:.85">기기 간 이어하기 (세이브 코드) ▸</summary>
+<div style="padding:4px 16px 16px">
+<p style="margin:0 0 10px;font-size:13px;opacity:.85;line-height:1.55">이 기기 세이브를 코드로 내보내 다른 기기(PC·모바일) 같은 게임에서 불러올 수 있습니다. 같은 주소에서는 화면만 기기에 맞게 바뀝니다.</p>
+<textarea id="save-transfer-code" rows="3" placeholder="여기에 세이브 코드를 붙여넣으세요" style="width:100%;box-sizing:border-box;border-radius:10px;padding:10px;font-size:12px;word-break:break-all"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<button type="button" id="save-transfer-export" style="padding:11px 16px;border-radius:10px;border:0;font-weight:800;cursor:pointer">세이브 코드 내보내기</button>
+<button type="button" id="save-transfer-import" style="padding:11px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;font-weight:800;cursor:pointer">코드 불러오기</button>
+<span id="save-transfer-msg" style="align-self:center;font-size:13px"></span>
+</div>
+</div>
+</details>
+<script>
+(function(){
+var GAME="chem-career",PREFIXES=["chemCareerSave"],KO=true;
+function msg(s){document.getElementById('save-transfer-msg').textContent=s;}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(PREFIXES.some(function(p){return k.indexOf(p)===0;})&&!/Ads|\.int\.|Int\./.test(k))d[k]=localStorage.getItem(k);}return d;}
+document.getElementById('save-transfer-export').addEventListener('click',function(){
+ var d=collect();if(!Object.keys(d).length){msg(KO?'내보낼 세이브가 없습니다. 게임을 먼저 진행하세요.':'No save found yet. Play first.');return;}
+ var body=btoa(unescape(encodeURIComponent(JSON.stringify({g:GAME,v:1,t:Date.now(),d:d}))));
+ var code='SAVE1:'+body+'.'+hash(body);var ta=document.getElementById('save-transfer-code');ta.value=code;ta.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){msg(KO?'복사했습니다. 다른 기기에 붙여넣으세요.':'Copied. Paste it on the other device.');},function(){msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');});
+ else msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');
+});
+document.getElementById('save-transfer-import').addEventListener('click',function(){
+ var code=document.getElementById('save-transfer-code').value.trim();
+ try{
+  if(code.indexOf('SAVE1:')!==0)throw 0;
+  var rest=code.slice(6),dot=rest.lastIndexOf('.'),body=rest.slice(0,dot);
+  if(hash(body)!==rest.slice(dot+1))throw 0;
+  var o=JSON.parse(decodeURIComponent(escape(atob(body))));
+  if(o.g!==GAME||!o.d||typeof o.d!=='object')throw 0;
+  if(!confirm(KO?'현재 기기 세이브를 이 코드로 덮어쓸까요?':'Overwrite this device save with this code?'))return;
+  Object.keys(o.d).forEach(function(k){
+   if(!PREFIXES.some(function(p){return k.indexOf(p)===0;}))return;
+   var key=k;
+   if(GAME==='human-or-ai'){key=KO?k.replace(/_en$/,''):(/_en$/.test(k)?k:k+'_en');}
+   localStorage.setItem(key,o.d[k]);
+  });
+  msg(KO?'불러왔습니다. 새로고침합니다.':'Imported. Reloading.');setTimeout(function(){location.reload();},400);
+ }catch(e){msg(KO?'코드가 올바르지 않습니다.':'Invalid save code.');}
+});
+})();
+</script>
+<!-- save-transfer:end -->
     <!-- 원스토어 Web 상품 전용 브리지 (원스토어 빌드에서만 로드) -->
     <script type="module" src="./one-bridge.js"></script>
     <!-- 원스토어 전면광고: 후반부 나이에서만 (빌드 전용 래퍼 · 게임 본문 무수정) -->
