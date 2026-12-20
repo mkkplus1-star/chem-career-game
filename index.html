@@ -55,6 +55,18 @@ if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: 
   .hud-chips { display:flex; flex-wrap:nowrap; gap:6px; margin-top:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .hud-chips::-webkit-scrollbar { display:none; }
   .hud-chips .chip { flex:0 0 auto; }
+  /* HUD 상단 제목·부제(2026-12-21): 말줄임(...) 대신 줄바꿈으로 전체 표시 — 긴 대학·회사·직급명도 잘리지 않게 */
+  #hudPhase, #hudSub { white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; }
+  #hudPhase { line-height:1.25; }
+  #hudSub { line-height:1.3; }
+  @media (max-width:639px){
+    #hudPhase.hud-long { font-size:12px; line-height:1.2; }
+    #hudSub.hud-long { font-size:10.5px; line-height:1.25; }
+  }
+  @media (max-width:420px){
+    #hudPhase { font-size:14px; }
+    #hudSub { font-size:11px; }
+  }
   .chip b { color:#7dd3fc; font-weight:800; }
   .bar { height:9px; background:#0a1220; border:1px solid #243650; border-radius:999px; overflow:hidden; }
   .bar > div { height:100%; border-radius:999px; transition:width .45s ease; }
@@ -177,8 +189,8 @@ details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!im
   <header class="hud sticky top-0 z-40 -mx-3 sm:-mx-4 px-3 sm:px-4 pt-3 pb-2" style="background:rgba(10,16,29,.94); backdrop-filter:blur(8px); border-bottom:1px solid #1c2a44;">
     <div class="flex items-center justify-between gap-2">
       <div class="min-w-0">
-        <div id="hudPhase" class="text-[15px] font-black truncate">화학공학과 1학년 1학기</div>
-        <div id="hudSub" class="text-[12px] text-slate-400 truncate">만 19세 · 신입생</div>
+        <div id="hudPhase" class="text-[15px] font-black">화학공학과 1학년 1학기</div>
+        <div id="hudSub" class="text-[12px] text-slate-400">만 19세 · 신입생</div>
       </div>
       <div class="text-right shrink-0">
         <div class="text-[11px] text-slate-400">보유 자금</div>
@@ -1390,7 +1402,8 @@ function newState(){
     house:false, car:false, invest:0,
     partner:0, partnerInfo:null, childBirthAges:[], children:0, lifeCooldown:0, loveYears:0, marriedYears:0,
     travelCount:0, luxuryLv:0, mbaCount:0, donateCount:0, realtyLv:0, houseLv:0, carLv:0,
-    examCooldown:0, promoCooldown:0, scoutCooldown:0, nobelCooldown:0, achievements:new Set(), log:[], storySeen:{} };
+    examCooldown:0, promoCooldown:0, scoutCooldown:0, nobelCooldown:0, achievements:new Set(), log:[], storySeen:{},
+    warnStress:false, warnMoneyTier:-1 }; // 위기 경고 1회 플래그 (스트레스·자금)
 }
 const $ = id => document.getElementById(id);
 /* ================= 저장·이어하기 (localStorage, 게임 로직·밸런스·문항과 무관) ================= */
@@ -1422,6 +1435,8 @@ function restoreSave(){
   if(S.pendingTrack===undefined) S.pendingTrack=null; // 이전 저장 파일 호환 (입사 확정)
   ensureOrgNames(S); // 이전 저장 파일 호환 (대학명·소속 회사명 자동 부여)
   if(S.houseLv===undefined){ S.houseLv=S.house?1:0; S.carLv=S.car?3:0; } // 이전 저장 파일 호환 (부동산·자동차 단계형)
+  if(S.warnStress===undefined) S.warnStress=false; // 이전 저장 파일 호환 (위기 경고 플래그)
+  if(S.warnMoneyTier===undefined) S.warnMoneyTier=-1;
   if(S.storySeen===undefined){ // 서사 팝업 도입 전 저장본: 이미 지난 지점은 본 것으로 처리해 한꺼번에 몰리지 않게
     S.storySeen={prologue:true};
     if(S.phase==="career") S.storySeen.graduate=true;
@@ -1552,7 +1567,8 @@ function applyAction(id, correct){
 }
 let pendingAutoEnd=false; // 행동 슬롯(시간)을 다 쓰면 기간이 끝나 자동 마감
 function maybeAutoEnd(){
-  if(!S.gameOver && S.actionsLeft<=0){ addLog("이번 기간의 시간을 다 썼습니다. 다음 기간으로 넘어갑니다."); endTurn(); }
+  if(!S.gameOver && S.actionsLeft<=0){ addLog("이번 기간의 시간을 다 썼습니다. 다음 기간으로 넘어갑니다."); endTurn(); return true; }
+  return false;
 }
 function closeResult(){ closeModal(); if(pendingAutoEnd){ pendingAutoEnd=false; maybeAutoEnd(); } else if(!S.gameOver) showStoryQueue(); }
 function doAction(id){
@@ -1563,7 +1579,7 @@ function doAction(id){
   S.actionsLeft-=1; S.stamina-=act.cost; // 행동 1회 = 시간 흐름 (휴식 포함)
   if(id==="rest"){
     const msg=applyAction("rest",true);
-    addLog("휴식을 취했습니다. "+msg); render(); checkBadEnd(); maybeAutoEnd(); return;
+    addLog("휴식을 취했습니다. "+msg); render(); if(checkBadEnd()) return; if(!maybeAutoEnd()) showStoryQueue(); return;
   }
   if(act.bank){
     startQuiz({title:act.t, bank:act.bank, count:1, pass:1,
@@ -1575,7 +1591,7 @@ function doAction(id){
         return msg; }});
   } else {
     const msg=applyAction(id,true);
-    addLog(act.t+". "+msg); render(); checkBadEnd(); maybeAutoEnd();
+    addLog(act.t+". "+msg); render(); if(checkBadEnd()) return; if(!maybeAutoEnd()) showStoryQueue();
   }
 }
 
@@ -1585,6 +1601,68 @@ function closeModal(){ $("modalRoot").innerHTML=""; }
 function toast(text){
   showModal('<p class="text-[16px] font-bold leading-relaxed">'+text+'</p>'+
     '<button class="w-full mt-4 py-3 rounded-2xl bg-cyan-700 font-black" onclick="closeModal()">확인</button>');
+}
+
+/* ================= 위기 경고 팝업 (스트레스·자금, 표시 전용 — 밸런스·수치 무관) =================
+   · 스트레스: 80 이상(HUD 스트레스 게이지가 빨간색으로 바뀌는 기존 기준). 100이면 번아웃 엔딩.
+   · 자금: 0원 이하(바닥)부터 -500·-1,000·-1,500 단계별 — -2,000 이하 파산 엔딩 직전까지 경고.
+   · 같은 상태에서 매 행동마다 반복되지 않게 S.warnStress / S.warnMoneyTier 플래그로 1회만 띄우고,
+     회복(스트레스 75 미만 · 자금 0원 초과)되면 플래그를 풀어 다시 위험해질 때 재경고한다. */
+const WARN_STRESS_ON=80, WARN_STRESS_OFF=75;
+const WARN_MONEY_TIERS=[0,-500,-1000,-1500];
+let _warnResume=null;
+function _warnMoneyTier(){
+  if(S.money>0) return -1;
+  let t=0;
+  for(let i=0;i<WARN_MONEY_TIERS.length;i++) if(S.money<=WARN_MONEY_TIERS[i]) t=i;
+  return t;
+}
+function nextDueWarning(){
+  if(!S || S.gameOver) return null;
+  if(S.warnStress===undefined) S.warnStress=false;
+  if(S.warnMoneyTier===undefined) S.warnMoneyTier=-1;
+  if(S.stress<WARN_STRESS_OFF) S.warnStress=false; // 회복하면 재무장
+  if(S.money>0) S.warnMoneyTier=-1;
+  if(S.stress>=WARN_STRESS_ON && !S.warnStress){ S.warnStress=true; return {kind:"stress"}; }
+  const mt=_warnMoneyTier();
+  if(mt>=0 && mt>S.warnMoneyTier){ S.warnMoneyTier=mt; return {kind:"money", tier:mt}; }
+  return null;
+}
+function warnHtml(w){
+  if(w.kind==="stress"){
+    return '<div class="text-[12px] font-bold text-red-300">⚠️ 위기 경고 · 스트레스</div>'+
+      '<h3 class="text-[21px] font-black leading-tight mt-1">스트레스가 위험 수준입니다</h3>'+
+      '<p class="text-[14px] text-slate-200 leading-relaxed mt-2">현재 스트레스 <b class="text-red-300">'+Math.round(S.stress)+'</b> / 100. 100에 도달하면 <b>번아웃·자퇴</b> 엔딩으로 인생이 끝납니다.</p>'+
+      '<div class="mt-3 rounded-2xl p-3 text-[13px] text-slate-300 leading-relaxed" style="background:#0d1626;border:1px solid #7f1d1d">'+
+      '<b class="text-slate-100">지금 할 수 있는 대처</b><br>'+
+      '· <b class="text-slate-100">휴식</b>(행동 1회)으로 스트레스 -18<br>'+
+      '· 여행·휴가 같은 <b class="text-slate-100">스트레스 해소</b> 선택지 활용<br>'+
+      '· 스트레스가 오르는 무리한 선택은 피하고, 필요하면 다음 기간을 기다리세요</div>'+
+      '<button class="w-full mt-4 py-3 rounded-2xl bg-red-700 font-black text-[16px]" onclick="closeWarn()">확인</button>';
+  }
+  const debt=S.money<0, left=Math.max(0,S.money+2000);
+  return '<div class="text-[12px] font-bold text-amber-300">⚠️ 위기 경고 · 자금</div>'+
+    '<h3 class="text-[21px] font-black leading-tight mt-1">'+(w.tier===0?"보유 자금이 바닥났습니다":"빚이 늘고 있습니다")+'</h3>'+
+    '<p class="text-[14px] text-slate-200 leading-relaxed mt-2">현재 보유 자금 <b class="'+(debt?"text-red-300":"text-amber-300")+'">'+fmt(S.money)+'만원</b>. 자금이 <b>-2,000만원</b> 이하가 되면 <b>파산·중도 하차</b> 엔딩입니다.'+(debt?" (파산까지 "+fmt(left)+"만원 남음)":"")+'</p>'+
+    '<div class="mt-3 rounded-2xl p-3 text-[13px] text-slate-300 leading-relaxed" style="background:#0d1626;border:1px solid #78350f">'+
+    '<b class="text-slate-100">지금 할 수 있는 대처</b><br>'+
+    '· <b class="text-slate-100">알바·부업</b>(행동 1회)으로 자금 확보<br>'+
+    '· 집·차·여행 같은 큰 지출은 잠시 미루세요'+(S.invest>0?'<br>· 투자금 <b class="text-slate-100">'+fmt(S.invest)+'만원</b>은 전액 회수할 수 있습니다 (소비·재테크)':'')+'<br>'+
+    (S.phase==="uni"?'· 대학생은 매 학기 용돈·생활비가 상쇄되고, 성적 장학금으로 보충할 수 있습니다':'· 취업준비생은 매년 생활비 1,500만원이 빠져나갑니다')+'</div>'+
+    '<button class="w-full mt-4 py-3 rounded-2xl bg-amber-600 font-black text-[16px]" onclick="closeWarn()">확인</button>';
+}
+function tryShowWarn(after){
+  const w=nextDueWarning();
+  if(!w) return false;
+  _warnResume=after||null;
+  showModal(warnHtml(w));
+  saveGame(); // 같은 경고가 새로고침 뒤 다시 뜨지 않게 플래그 저장
+  return true;
+}
+function closeWarn(){
+  closeModal();
+  const a=_warnResume; _warnResume=null;
+  showStoryQueue(a||undefined); // 동시 위기(스트레스+자금)면 다음 경고로, 아니면 이어서 할 일(스카우트·이벤트 등)로 연결
 }
 
 /* ================= 서사 팝업 (프롤로그·마일스톤·엔딩 에필로그, 밸런스·수치와 무관) =================
@@ -1682,14 +1760,14 @@ function storyMilestonesDue(){
 }
 function showStoryQueue(after){
   storyMilestonesDue().forEach(queueStory);
-  if(!_storyQueue.length){ if(after) after(); return false; }
+  if(!_storyQueue.length){ if(tryShowWarn(after)) return true; if(after) after(); return false; } // 서사가 없을 때 위기 경고(스트레스·자금) 표시
   _storyAfter=after||null;
   _showNextStory();
   return true;
 }
 function _showNextStory(){
   const id=_storyQueue.shift();
-  if(!id){ closeModal(); const a=_storyAfter; _storyAfter=null; if(a) a(); return; }
+  if(!id){ closeModal(); const a=_storyAfter; _storyAfter=null; if(!tryShowWarn(a)){ if(a) a(); } return; } // 서사가 끝나면 위기 경고 → 이어서 할 일
   if(!S.storySeen) S.storySeen={};
   let st;
   if(typeof id==="object"){ st=id; } // 연애·결혼 장면: 상대 이름이 담긴 동적 장면 (storySeen 미기록, 반복 가능)
@@ -2171,13 +2249,13 @@ function doSpend(kind){
   else if(kind==="invest"){ S.invest=(S.invest||0)+1000; }
   clampStats(); checkAchievements();
   addLog("[소비·재테크] "+name+" -"+fmt(cost)+"만원 ("+fx+")","gold");
-  closeModal(); render(); checkBadEnd();
+  closeModal(); render(); if(!checkBadEnd()) showStoryQueue(); // 지출로 자금이 바닥나면 위기 경고
 }
 function sellInvest(){
   if(S.gameOver || !(S.invest>0)) return;
   const amt=S.invest; S.money+=amt; S.invest=0;
   addLog("[소비·재테크] 투자금 회수 +"+fmt(amt)+"만원","gold");
-  closeModal(); render();
+  closeModal(); render(); showStoryQueue();
 }
 
 /* ================= 마감 ================= */
@@ -2434,6 +2512,8 @@ function render(){
   const ph=phaseLabel();
   $("hudPhase").textContent=ph.main;
   $("hudSub").textContent=ph.sub;
+  $("hudPhase").classList.toggle("hud-long", ph.main.length>22); // 긴 소속·직급명은 모바일에서만 글자를 줄여 줄 수를 억제
+  $("hudSub").classList.toggle("hud-long", ph.sub.length>20);
   $("hudMoney").textContent=fmt(S.money)+"만원";
   $("hudMoney").className="text-[16px] font-black "+(S.money<0?"text-red-400":"text-amber-300");
   $("stamNum").textContent=S.stamina+"/"+(S.maxStam||100);
